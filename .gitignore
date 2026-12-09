@@ -1,0 +1,15 @@
+/target/
+/logs/
+/data/
+/dataset/
+/export/
+/models/*.onnx
+/models/*.json
+*.db
+*.db-wal
+*.db-shm
+config/*.tmp
+.idea/
+*.iml
+.vscode/
+__pycache__/

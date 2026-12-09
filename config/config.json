@@ -1,0 +1,40 @@
+{
+  "capture" : {
+    "source" : "screen",
+    "targetFps" : 10.0,
+    "queueCapacity" : 4,
+    "loopFiniteSources" : false,
+    "maxReconnectAttempts" : 5,
+    "reconnectBackoffMillis" : 1000
+  },
+  "processing" : {
+    "analysisWidth" : 640,
+    "workerThreads" : 3,
+    "slowFrameMillis" : 250,
+    "previewEnabled" : true,
+    "previewWidth" : 640,
+    "templatesDir" : "templates",
+    "templateThreshold" : 0.8
+  },
+  "classifier" : {
+    "windowSize" : 8,
+    "minConfidence" : 0.55,
+    "ambiguityMargin" : 0.1,
+    "switchFrames" : 3,
+    "idleThreshold" : 0.25,
+    "idleMotionThreshold" : 0.01
+  },
+  "model" : {
+    "modelsDir" : "models",
+    "activeModel" : null,
+    "confidenceThreshold" : 0.35,
+    "nmsIouThreshold" : 0.45,
+    "intraOpThreads" : 2
+  },
+  "storage" : {
+    "databasePath" : "data/skyblock-vision.db",
+    "datasetDir" : "dataset",
+    "persistEveryNFrames" : 10
+  },
+  "colorOverrides" : { }
+}

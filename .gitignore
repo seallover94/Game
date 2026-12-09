@@ -14,3 +14,4 @@ config/*.tmp
 .vscode/
 __pycache__/
 /previews/
+/release/

@@ -9,9 +9,11 @@ import com.sbvision.intelligence.FishingIntelligence;
 import com.sbvision.intelligence.MiningIntelligence;
 import com.sbvision.knowledge.KnowledgeBase;
 import com.sbvision.learning.LearningEngine;
+import com.sbvision.market.AuctionSniper;
 import com.sbvision.market.MarketIntelligence;
 import com.sbvision.memory.MemoryStore;
 import com.sbvision.mod.ChatListener;
+import com.sbvision.mod.ChatParser;
 import com.sbvision.mod.GameStateReader;
 import com.sbvision.mod.HudOverlay;
 import com.sbvision.mod.ModCommands;
@@ -50,6 +52,8 @@ public class SkyBlockMod implements ClientModInitializer {
     private PlayerController playerController;
     private ModNavigator navigator;
     private HudOverlay hud;
+    private ChatParser chatParser;
+    private AuctionSniper auctionSniper;
     private AppConfig config;
 
     private KeyBinding dashboardKey;
@@ -97,6 +101,8 @@ public class SkyBlockMod implements ClientModInitializer {
         playerController = new PlayerController();
         navigator = new ModNavigator(knowledge);
         hud = new HudOverlay(this);
+        chatParser = new ChatParser();
+        auctionSniper = new AuctionSniper(market);
 
         if (config.market() != null && config.market().livePricing()) {
             market.startLiveFetching();
@@ -164,6 +170,7 @@ public class SkyBlockMod implements ClientModInitializer {
     public void shutdown() {
         LOG.info("SkyBlock AI shutting down...");
         brain.close();
+        auctionSniper.close();
         market.close();
         db.close();
     }
@@ -181,5 +188,7 @@ public class SkyBlockMod implements ClientModInitializer {
     public GameStateReader gameState() { return gameState; }
     public PlayerController playerController() { return playerController; }
     public ModNavigator navigator() { return navigator; }
+    public ChatParser chatParser() { return chatParser; }
+    public AuctionSniper auctionSniper() { return auctionSniper; }
     public AppConfig config() { return config; }
 }

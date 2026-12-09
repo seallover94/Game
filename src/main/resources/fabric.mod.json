@@ -16,7 +16,7 @@
   "accessWidener": "skyblock-ai.accesswidener",
   "depends": {
     "fabricloader": ">=0.16.0",
-    "minecraft": "~1.26",
+    "minecraft": "~26",
     "java": ">=21",
     "fabric-api": "*"
   }

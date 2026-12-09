@@ -13,3 +13,4 @@ config/*.tmp
 *.iml
 .vscode/
 __pycache__/
+/previews/

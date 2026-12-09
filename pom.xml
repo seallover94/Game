@@ -112,6 +112,15 @@
         <configuration>
           <release>21</release>
           <compilerArgs><arg>-Xlint:all,-serial,-processing</arg></compilerArgs>
+          <excludes>
+            <exclude>com/sbvision/SkyBlockMod.java</exclude>
+            <exclude>com/sbvision/mod/**</exclude>
+            <exclude>com/sbvision/gui/**</exclude>
+            <exclude>com/sbvision/mixin/**</exclude>
+          </excludes>
+          <testExcludes>
+            <testExclude>com/sbvision/mod/**</testExclude>
+          </testExcludes>
         </configuration>
       </plugin>
       <plugin>

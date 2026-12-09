@@ -1,6 +1,6 @@
 package com.sbvision.gui;
 
-import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.GuiGraphics;
 
 /**
  * Lunar/Badlion-inspired dark theme with clean color palette and drawing helpers.
@@ -52,32 +52,32 @@ public final class Theme {
     // ── Drawing helpers ──
 
     /** Draws a rounded-looking rectangle (1px corner cut). */
-    public static void roundedRect(DrawContext ctx, int x, int y, int w, int h, int color) {
+    public static void roundedRect(GuiGraphics ctx, int x, int y, int w, int h, int color) {
         ctx.fill(x + 1, y, x + w - 1, y + h, color);
         ctx.fill(x, y + 1, x + 1, y + h - 1, color);
         ctx.fill(x + w - 1, y + 1, x + w, y + h - 1, color);
     }
 
     /** Card with border. */
-    public static void card(DrawContext ctx, int x, int y, int w, int h) {
+    public static void card(GuiGraphics ctx, int x, int y, int w, int h) {
         roundedRect(ctx, x, y, w, h, BG_CARD);
         // Top accent line
         ctx.fill(x + 1, y, x + w - 1, y + 1, BORDER);
     }
 
     /** Card with colored accent top border. */
-    public static void accentCard(DrawContext ctx, int x, int y, int w, int h, int accentColor) {
+    public static void accentCard(GuiGraphics ctx, int x, int y, int w, int h, int accentColor) {
         roundedRect(ctx, x, y, w, h, BG_CARD);
         ctx.fill(x + 1, y, x + w - 1, y + 2, accentColor);
     }
 
     /** Horizontal separator line. */
-    public static void separator(DrawContext ctx, int x, int y, int w) {
+    public static void separator(GuiGraphics ctx, int x, int y, int w) {
         ctx.fill(x, y, x + w, y + 1, BORDER);
     }
 
     /** Progress bar. */
-    public static void progressBar(DrawContext ctx, int x, int y, int w, int h, double progress, int barColor) {
+    public static void progressBar(GuiGraphics ctx, int x, int y, int w, int h, double progress, int barColor) {
         roundedRect(ctx, x, y, w, h, BG_INPUT);
         int filled = (int) (w * Math.max(0, Math.min(1, progress)));
         if (filled > 2) {
@@ -86,7 +86,7 @@ public final class Theme {
     }
 
     /** Toggle switch (28x14). */
-    public static void toggle(DrawContext ctx, int x, int y, boolean on) {
+    public static void toggle(GuiGraphics ctx, int x, int y, boolean on) {
         int w = 28, h = 14;
         int bg = on ? TOGGLE_ON_BG : TOGGLE_OFF_BG;
         int dot = on ? TOGGLE_ON_DOT : TOGGLE_OFF_DOT;
@@ -96,13 +96,13 @@ public final class Theme {
     }
 
     /** Status dot (6x6). */
-    public static void statusDot(DrawContext ctx, int x, int y, int color) {
+    public static void statusDot(GuiGraphics ctx, int x, int y, int color) {
         ctx.fill(x + 1, y, x + 5, y + 6, color);
         ctx.fill(x, y + 1, x + 6, y + 5, color);
     }
 
     /** Horizontal gradient (approximated with vertical slices). */
-    public static void gradient(DrawContext ctx, int x, int y, int w, int h, int colorStart, int colorEnd) {
+    public static void gradient(GuiGraphics ctx, int x, int y, int w, int h, int colorStart, int colorEnd) {
         int steps = Math.min(w, 32);
         int sliceW = w / steps;
         for (int i = 0; i < steps; i++) {
@@ -115,7 +115,7 @@ public final class Theme {
     }
 
     /** Sidebar icon button background. */
-    public static void sidebarButton(DrawContext ctx, int x, int y, int size, boolean selected) {
+    public static void sidebarButton(GuiGraphics ctx, int x, int y, int size, boolean selected) {
         if (selected) {
             roundedRect(ctx, x + 4, y + 2, size - 8, size - 4, ACCENT_BLUE);
         }

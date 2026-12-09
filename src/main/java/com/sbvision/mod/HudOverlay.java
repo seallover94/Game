@@ -3,10 +3,10 @@ package com.sbvision.mod;
 import com.sbvision.SkyBlockMod;
 import com.sbvision.brain.AiBrain;
 import com.sbvision.strategy.Strategy;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.font.TextRenderer;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.render.RenderTickCounter;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.DeltaTracker;
 
 /**
  * Renders the SkyBlock AI HUD overlay in the top-left corner.
@@ -20,12 +20,12 @@ public class HudOverlay {
         this.mod = mod;
     }
 
-    public void render(DrawContext context, RenderTickCounter tickCounter) {
+    public void render(GuiGraphics context, DeltaTracker tickCounter) {
         if (!visible) return;
-        MinecraftClient client = MinecraftClient.getInstance();
+        Minecraft client = Minecraft.getInstance();
         if (client.player == null || client.options.hudHidden) return;
 
-        TextRenderer text = client.textRenderer;
+        Font text = client.font;
         int x = 4;
         int y = 4;
         int lineHeight = 10;

@@ -3,20 +3,20 @@ package com.sbvision.mod;
 import com.sbvision.brain.GameSituation;
 import com.sbvision.knowledge.KnowledgeBase;
 import com.sbvision.recognition.Activity;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.mob.HostileEntity;
-import net.minecraft.entity.passive.FishingBobberEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.registry.Registries;
-import net.minecraft.scoreboard.Scoreboard;
-import net.minecraft.scoreboard.ScoreboardObjective;
-import net.minecraft.scoreboard.Team;
-import net.minecraft.text.Text;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.projectile.FishingHook;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.scores.Scoreboard;
+import net.minecraft.world.scores.Objective;
+import net.minecraft.world.scores.PlayerTeam;
+import net.minecraft.network.chat.Component;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -45,13 +45,13 @@ public class GameStateReader {
         this.knowledge = Objects.requireNonNull(knowledge);
     }
 
-    public void update(MinecraftClient client) {
+    public void update(Minecraft client) {
         if (client.player == null || client.world == null) {
             currentSituation = GameSituation.unknown();
             return;
         }
 
-        ClientPlayerEntity player = client.player;
+        LocalPlayer player = client.player;
         World world = client.world;
 
         readScoreboard(player);
@@ -71,11 +71,11 @@ public class GameStateReader {
         );
     }
 
-    private void readScoreboard(ClientPlayerEntity player) {
+    private void readScoreboard(LocalPlayer player) {
         Scoreboard scoreboard = player.getScoreboard();
         if (scoreboard == null) return;
 
-        ScoreboardObjective sidebar = scoreboard.getObjectiveForSlot(
+        Objective sidebar = scoreboard.getObjectiveForSlot(
                 net.minecraft.scoreboard.ScoreboardDisplaySlot.SIDEBAR);
         if (sidebar == null) return;
 
@@ -107,7 +107,7 @@ public class GameStateReader {
         }
     }
 
-    private Activity detectActivity(ClientPlayerEntity player, World world) {
+    private Activity detectActivity(LocalPlayer player, World world) {
         ItemStack mainHand = player.getMainHandStack();
         if (mainHand.isEmpty()) return Activity.IDLE;
 
@@ -126,8 +126,8 @@ public class GameStateReader {
             return Activity.IDLE;
         }
         if (itemId.contains("sword") || itemId.contains("bow") || itemId.contains("axe")) {
-            List<HostileEntity> nearby = world.getEntitiesByClass(
-                    HostileEntity.class,
+            List<Monster> nearby = world.getEntitiesByClass(
+                    Monster.class,
                     player.getBoundingBox().expand(10),
                     e -> true);
             if (!nearby.isEmpty()) return Activity.COMBAT;
@@ -136,7 +136,7 @@ public class GameStateReader {
         return Activity.IDLE;
     }
 
-    private int countFilledSlots(ClientPlayerEntity player) {
+    private int countFilledSlots(LocalPlayer player) {
         int filled = 0;
         for (int i = 0; i < player.getInventory().size(); i++) {
             if (!player.getInventory().getStack(i).isEmpty()) filled++;
@@ -144,7 +144,7 @@ public class GameStateReader {
         return filled;
     }
 
-    private List<String> getEquipment(ClientPlayerEntity player) {
+    private List<String> getEquipment(LocalPlayer player) {
         List<String> equipment = new ArrayList<>();
         for (var stack : player.getArmorItems()) {
             if (!stack.isEmpty()) {

@@ -7,11 +7,11 @@ import com.sbvision.gui.widget.ToggleWidget;
 import com.sbvision.market.BazaarFlipper;
 import com.sbvision.strategy.Objective;
 import com.sbvision.strategy.Strategy;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.client.gui.widget.CyclingButtonWidget;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.CyclingButton;
+import net.minecraft.network.chat.Component;
 
 import java.util.List;
 
@@ -27,7 +27,7 @@ public class DashboardScreen extends Screen {
     private int contentX, contentY, contentW, contentH;
 
     public DashboardScreen() {
-        super(Text.literal("SkyBlock AI"));
+        super(Component.literal("SkyBlock AI"));
     }
 
     @Override
@@ -54,7 +54,7 @@ public class DashboardScreen extends Screen {
 
         for (int i = 0; i < tabs.length; i++) {
             final Tab tab = tabs[i];
-            addDrawableChild(ButtonWidget.builder(Text.literal(labels[i]), btn -> {
+            addDrawableChild(Button.builder(Component.literal(labels[i]), btn -> {
                 currentTab = tab;
                 clearAndInit();
             }).dimensions(px + 4, y + i * (btnH + 2), Theme.SIDEBAR_W - 8, btnH).build());
@@ -68,24 +68,24 @@ public class DashboardScreen extends Screen {
 
         switch (currentTab) {
             case OVERVIEW -> {
-                addDrawableChild(ButtonWidget.builder(
-                        Text.literal(mod.brain().state() == AiBrain.State.RUNNING ? "Stop Brain" : "Start Brain"),
+                addDrawableChild(Button.builder(
+                        Component.literal(mod.brain().state() == AiBrain.State.RUNNING ? "Stop Brain" : "Start Brain"),
                         btn -> {
                             if (mod.brain().state() == AiBrain.State.RUNNING) {
                                 mod.brain().stop();
-                                btn.setMessage(Text.literal("Start Brain"));
+                                btn.setMessage(Component.literal("Start Brain"));
                             } else {
                                 mod.brain().start();
-                                btn.setMessage(Text.literal("Stop Brain"));
+                                btn.setMessage(Component.literal("Stop Brain"));
                             }
                         }).dimensions(x, y, 100, 20).build());
 
-                addDrawableChild(CyclingButtonWidget.builder(
-                                (Objective obj) -> Text.literal(obj.name().replace('_', ' ')))
+                addDrawableChild(CyclingButton.builder(
+                                (Objective obj) -> Component.literal(obj.name().replace('_', ' ')))
                         .values(Objective.values())
                         .initially(mod.brain().objective())
                         .build(x + 108, y, 140, 20,
-                                Text.literal("Objective"),
+                                Component.literal("Objective"),
                                 (btn, obj) -> mod.brain().setObjective(obj)));
             }
             case AUTOMATION -> {
@@ -98,7 +98,7 @@ public class DashboardScreen extends Screen {
                         on -> { if (on) mod.playerController().startFarming(); else mod.playerController().stopFarming(); }));
                 addDrawableChild(new ToggleWidget(x, ty + 72, "Live Prices", false,
                         on -> { if (on) mod.market().startLiveFetching(); else mod.market().stopLiveFetching(); }));
-                addDrawableChild(ButtonWidget.builder(Text.literal("Stop All"), btn -> {
+                addDrawableChild(Button.builder(Component.literal("Stop All"), btn -> {
                     mod.playerController().stopAll();
                     clearAndInit();
                 }).dimensions(x, ty + 100, 80, 20).build());
@@ -108,7 +108,7 @@ public class DashboardScreen extends Screen {
     }
 
     @Override
-    public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
+    public void render(GuiGraphics ctx, int mouseX, int mouseY, float delta) {
         var mod = SkyBlockMod.getInstance();
         int panelW = Math.min(width - 20, 420);
         int panelH = Math.min(height - 20, 320);
@@ -131,10 +131,10 @@ public class DashboardScreen extends Screen {
                 Theme.GRAD_START, Theme.GRAD_END);
 
         // Title
-        ctx.drawTextWithShadow(textRenderer, "§lSkyBlock AI", px + Theme.SIDEBAR_W + 10, py + 11,
+        ctx.drawString(font, "§lSkyBlock AI", px + Theme.SIDEBAR_W + 10, py + 11,
                 Theme.TEXT_PRIMARY);
         // Tab name
-        ctx.drawTextWithShadow(textRenderer, " §7" + currentTab.name(), px + Theme.SIDEBAR_W + 85, py + 11,
+        ctx.drawString(font, " §7" + currentTab.name(), px + Theme.SIDEBAR_W + 85, py + 11,
                 Theme.TEXT_MUTED);
 
         // ── Status indicator in header ──
@@ -158,7 +158,7 @@ public class DashboardScreen extends Screen {
         super.render(ctx, mouseX, mouseY, delta);
     }
 
-    private void renderOverview(DrawContext ctx, SkyBlockMod mod) {
+    private void renderOverview(GuiGraphics ctx, SkyBlockMod mod) {
         int x = contentX, y = contentY;
         int cardW = (contentW - 8) / 2;
         int cardH = 42;
@@ -171,13 +171,13 @@ public class DashboardScreen extends Screen {
                 strat != null ? String.format("%,.0f", strat.estimatedCoinsPerHour()) : "—",
                 strat != null ? strat.name() : "idle",
                 Theme.ACCENT_BLUE
-        ).render(ctx, textRenderer, x, y, cardW, cardH);
+        ).render(ctx, font, x, y, cardW, cardH);
 
         new StatCard("PURSE",
                 String.format("%,.0f", gs.purseCoins()),
                 gs.currentArea().isEmpty() ? "Unknown" : gs.currentArea(),
                 Theme.ACCENT_CYAN
-        ).render(ctx, textRenderer, x + cardW + 8, y, cardW, cardH);
+        ).render(ctx, font, x + cardW + 8, y, cardW, cardH);
 
         y += cardH + 6;
 
@@ -185,20 +185,20 @@ public class DashboardScreen extends Screen {
                 brain.state().name(),
                 "Objective: " + brain.objective().name().replace('_', ' '),
                 brain.state() == AiBrain.State.RUNNING ? Theme.ACCENT_GREEN : Theme.TEXT_MUTED
-        ).render(ctx, textRenderer, x, y, cardW, cardH);
+        ).render(ctx, font, x, y, cardW, cardH);
 
         new StatCard("DECISIONS",
                 String.valueOf(mod.memory().totalDecisions()),
                 "Learning: " + mod.learning().totalSamples() + " samples",
                 Theme.ACCENT_PURPLE
-        ).render(ctx, textRenderer, x + cardW + 8, y, cardW, cardH);
+        ).render(ctx, font, x + cardW + 8, y, cardW, cardH);
 
         y += cardH + 10;
 
         // ── Confidence bar ──
         double confidence = strat != null ? strat.confidence() : 0;
-        ctx.drawTextWithShadow(textRenderer, "Confidence", x, y, Theme.TEXT_SECONDARY);
-        ctx.drawTextWithShadow(textRenderer, String.format("%.0f%%", confidence * 100),
+        ctx.drawString(font, "Confidence", x, y, Theme.TEXT_SECONDARY);
+        ctx.drawString(font, String.format("%.0f%%", confidence * 100),
                 x + contentW - 24, y, Theme.TEXT_ACCENT);
         y += 10;
         Theme.progressBar(ctx, x, y, contentW, 6, confidence, Theme.ACCENT_BLUE);
@@ -206,14 +206,14 @@ public class DashboardScreen extends Screen {
         y += 16;
 
         // ── Recent activity ──
-        ctx.drawTextWithShadow(textRenderer, "Activity: " + gs.detectedActivity().name(), x, y, Theme.TEXT_SECONDARY);
+        ctx.drawString(font, "Activity: " + gs.detectedActivity().name(), x, y, Theme.TEXT_SECONDARY);
     }
 
-    private void renderStrategies(DrawContext ctx, SkyBlockMod mod) {
+    private void renderStrategies(GuiGraphics ctx, SkyBlockMod mod) {
         int x = contentX, y = contentY;
         AiBrain brain = mod.brain();
 
-        ctx.drawTextWithShadow(textRenderer, "Top Strategies", x, y, Theme.TEXT_ACCENT);
+        ctx.drawString(font, "Top Strategies", x, y, Theme.TEXT_ACCENT);
         y += 14;
         Theme.separator(ctx, x, y, contentW);
         y += 4;
@@ -235,7 +235,7 @@ public class DashboardScreen extends Screen {
             }
 
             // Name
-            ctx.drawTextWithShadow(textRenderer, truncate(s.name(), 22), x + 6, y + 3, Theme.TEXT_PRIMARY);
+            ctx.drawString(font, truncate(s.name(), 22), x + 6, y + 3, Theme.TEXT_PRIMARY);
 
             // Activity badge
             int badgeColor = switch (s.activity()) {
@@ -246,10 +246,10 @@ public class DashboardScreen extends Screen {
                 default -> Theme.TEXT_MUTED;
             };
             Theme.statusDot(ctx, x + contentW - 80, y + 5, badgeColor);
-            ctx.drawTextWithShadow(textRenderer, s.activity().name(), x + contentW - 72, y + 3, Theme.TEXT_MUTED);
+            ctx.drawString(font, s.activity().name(), x + contentW - 72, y + 3, Theme.TEXT_MUTED);
 
             // Coins/hr
-            ctx.drawTextWithShadow(textRenderer,
+            ctx.drawString(font,
                     String.format("%,.0f/hr", s.estimatedCoinsPerHour()),
                     x + 6, y + 13, Theme.ACCENT_YELLOW);
 
@@ -262,18 +262,18 @@ public class DashboardScreen extends Screen {
         }
     }
 
-    private void renderMarket(DrawContext ctx, SkyBlockMod mod) {
+    private void renderMarket(GuiGraphics ctx, SkyBlockMod mod) {
         int x = contentX, y = contentY;
 
-        ctx.drawTextWithShadow(textRenderer, "Bazaar Flip Opportunities", x, y, Theme.TEXT_ACCENT);
+        ctx.drawString(font, "Bazaar Flip Opportunities", x, y, Theme.TEXT_ACCENT);
         y += 14;
         Theme.separator(ctx, x, y, contentW);
         y += 6;
 
         // Column headers
-        ctx.drawTextWithShadow(textRenderer, "Item", x, y, Theme.TEXT_MUTED);
-        ctx.drawTextWithShadow(textRenderer, "Spread", x + contentW / 2, y, Theme.TEXT_MUTED);
-        ctx.drawTextWithShadow(textRenderer, "Profit/hr", x + contentW - 55, y, Theme.TEXT_MUTED);
+        ctx.drawString(font, "Item", x, y, Theme.TEXT_MUTED);
+        ctx.drawString(font, "Spread", x + contentW / 2, y, Theme.TEXT_MUTED);
+        ctx.drawString(font, "Profit/hr", x + contentW - 55, y, Theme.TEXT_MUTED);
         y += 12;
         Theme.separator(ctx, x, y - 2, contentW);
 
@@ -286,60 +286,60 @@ public class DashboardScreen extends Screen {
         for (var flip : flips) {
             if (y + 12 > contentY + contentH) break;
 
-            ctx.drawTextWithShadow(textRenderer, truncate(flip.itemId(), 16), x, y, Theme.TEXT_PRIMARY);
-            ctx.drawTextWithShadow(textRenderer,
+            ctx.drawString(font, truncate(flip.itemId(), 16), x, y, Theme.TEXT_PRIMARY);
+            ctx.drawString(font,
                     String.format("%.1f (%.0f%%)", flip.spread(), flip.marginPercent() * 100),
                     x + contentW / 2, y, Theme.ACCENT_GREEN);
-            ctx.drawTextWithShadow(textRenderer,
+            ctx.drawString(font,
                     String.format("%,.0f", flip.estimatedProfitPerHour()),
                     x + contentW - 55, y, Theme.ACCENT_YELLOW);
             y += 11;
         }
 
         if (flips.isEmpty()) {
-            ctx.drawTextWithShadow(textRenderer, "No profitable flips found", x, y, Theme.TEXT_MUTED);
+            ctx.drawString(font, "No profitable flips found", x, y, Theme.TEXT_MUTED);
         }
     }
 
-    private void renderStats(DrawContext ctx, SkyBlockMod mod) {
+    private void renderStats(GuiGraphics ctx, SkyBlockMod mod) {
         int x = contentX, y = contentY;
 
-        ctx.drawTextWithShadow(textRenderer, "Session Statistics", x, y, Theme.TEXT_ACCENT);
+        ctx.drawString(font, "Session Statistics", x, y, Theme.TEXT_ACCENT);
         y += 14;
         Theme.separator(ctx, x, y, contentW);
         y += 6;
 
         // Mining
         var mStats = mod.mining().getStats();
-        ctx.drawTextWithShadow(textRenderer, "Mining", x, y, Theme.ACCENT_CYAN);
+        ctx.drawString(font, "Mining", x, y, Theme.ACCENT_CYAN);
         y += 11;
-        ctx.drawTextWithShadow(textRenderer,
+        ctx.drawString(font,
                 String.format("  Coins/hr: %s  |  XP/hr: %s", mStats.get("coinsPerHour"), mStats.get("xpPerHour")),
                 x, y, Theme.TEXT_SECONDARY);
         y += 14;
 
         // Fishing
         var fStats = mod.fishing().getStats();
-        ctx.drawTextWithShadow(textRenderer, "Fishing", x, y, Theme.ACCENT_BLUE);
+        ctx.drawString(font, "Fishing", x, y, Theme.ACCENT_BLUE);
         y += 11;
-        ctx.drawTextWithShadow(textRenderer,
+        ctx.drawString(font,
                 String.format("  Coins/hr: %s  |  XP/hr: %s", fStats.get("coinsPerHour"), fStats.get("xpPerHour")),
                 x, y, Theme.TEXT_SECONDARY);
         y += 14;
 
         // Farming
         var faStats = mod.farming().getStats();
-        ctx.drawTextWithShadow(textRenderer, "Farming", x, y, Theme.ACCENT_GREEN);
+        ctx.drawString(font, "Farming", x, y, Theme.ACCENT_GREEN);
         y += 11;
-        ctx.drawTextWithShadow(textRenderer,
+        ctx.drawString(font,
                 String.format("  Coins/hr: %s  |  XP/hr: %s", faStats.get("coinsPerHour"), faStats.get("xpPerHour")),
                 x, y, Theme.TEXT_SECONDARY);
         y += 18;
 
         // Learning
-        ctx.drawTextWithShadow(textRenderer, "Learning Engine", x, y, Theme.ACCENT_PURPLE);
+        ctx.drawString(font, "Learning Engine", x, y, Theme.ACCENT_PURPLE);
         y += 11;
-        ctx.drawTextWithShadow(textRenderer,
+        ctx.drawString(font,
                 "  Samples: " + mod.learning().totalSamples(), x, y, Theme.TEXT_SECONDARY);
         y += 11;
 
@@ -347,7 +347,7 @@ public class DashboardScreen extends Screen {
         for (var entry : adjustments.entrySet()) {
             if (y + 11 > contentY + contentH) break;
             int color = entry.getValue() >= 1.0 ? Theme.ACCENT_GREEN : Theme.ACCENT_RED;
-            ctx.drawTextWithShadow(textRenderer,
+            ctx.drawString(font,
                     String.format("  %s: %.2fx", truncate(entry.getKey(), 18), entry.getValue()),
                     x, y, color);
             y += 11;

@@ -24,8 +24,8 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import net.minecraft.client.option.KeyBinding;
-import net.minecraft.client.util.InputUtil;
+import net.minecraft.client.KeyMapping;
+import com.mojang.blaze3d.platform.InputConstants;
 import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -56,8 +56,8 @@ public class SkyBlockMod implements ClientModInitializer {
     private AuctionSniper auctionSniper;
     private AppConfig config;
 
-    private KeyBinding dashboardKey;
-    private KeyBinding toggleBrainKey;
+    private KeyMapping dashboardKey;
+    private KeyMapping toggleBrainKey;
 
     private int tickCounter;
 
@@ -110,15 +110,15 @@ public class SkyBlockMod implements ClientModInitializer {
     }
 
     private void registerKeybinds() {
-        dashboardKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+        dashboardKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.skyblock-ai.dashboard",
-                InputUtil.Type.KEYSYM,
+                InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_R,
                 "category.skyblock-ai"
         ));
-        toggleBrainKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+        toggleBrainKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.skyblock-ai.toggle_brain",
-                InputUtil.Type.KEYSYM,
+                InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_B,
                 "category.skyblock-ai"
         ));
@@ -129,10 +129,10 @@ public class SkyBlockMod implements ClientModInitializer {
             if (client.player == null) return;
 
             // Handle keybinds
-            while (dashboardKey.wasPressed()) {
+            while (dashboardKey.consumeClick()) {
                 client.setScreen(new com.sbvision.gui.DashboardScreen());
             }
-            while (toggleBrainKey.wasPressed()) {
+            while (toggleBrainKey.consumeClick()) {
                 if (brain.state() == AiBrain.State.RUNNING) {
                     brain.stop();
                     sendChat("SkyBlock AI brain stopped.");
@@ -160,10 +160,10 @@ public class SkyBlockMod implements ClientModInitializer {
     }
 
     private void sendChat(String message) {
-        var client = net.minecraft.client.MinecraftClient.getInstance();
+        var client = net.minecraft.client.Minecraft.getInstance();
         if (client.player != null) {
             client.player.sendMessage(
-                    net.minecraft.text.Text.literal("§b[SkyBlock AI]§r " + message), false);
+                    net.minecraft.text.Component.literal("§b[SkyBlock AI]§r " + message), false);
         }
     }
 

@@ -8,7 +8,7 @@ import com.sbvision.strategy.Objective;
 import com.sbvision.strategy.Strategy;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
-import net.minecraft.text.Text;
+import net.minecraft.network.chat.Component;
 
 import java.util.List;
 
@@ -176,6 +176,6 @@ public class ModCommands {
     }
 
     private static Text text(String s) {
-        return Text.literal(s);
+        return Component.literal(s);
     }
 }

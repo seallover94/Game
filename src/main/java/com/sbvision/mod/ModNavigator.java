@@ -2,8 +2,8 @@ package com.sbvision.mod;
 
 import com.sbvision.knowledge.KnowledgeBase;
 import com.sbvision.knowledge.SkyBlockLocation;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -40,7 +40,7 @@ public class ModNavigator {
 
     private final KnowledgeBase knowledge;
     private String targetLocation;
-    private Vec3d targetPos;
+    private Vec3 targetPos;
     private State state = State.IDLE;
 
     public enum State { IDLE, WARPING, WALKING, ARRIVED, FAILED }
@@ -54,7 +54,7 @@ public class ModNavigator {
         String warpCmd = WARP_COMMANDS.get(targetLocation);
         if (warpCmd != null) {
             state = State.WARPING;
-            var client = net.minecraft.client.MinecraftClient.getInstance();
+            var client = net.minecraft.client.Minecraft.getInstance();
             if (client.player != null) {
                 client.player.networkHandler.sendChatCommand(warpCmd);
                 LOG.info("Warping to {} via /{}", locationName, warpCmd);
@@ -65,26 +65,26 @@ public class ModNavigator {
         }
     }
 
-    public void navigateToPos(Vec3d pos) {
+    public void navigateToPos(Vec3 pos) {
         this.targetPos = pos;
         state = State.WALKING;
         LOG.info("Walking to {}", pos);
     }
 
-    public void tick(ClientPlayerEntity player) {
+    public void tick(LocalPlayer player) {
         if (state == State.WARPING) {
             // After warp command, check if we arrived (area changed)
             state = State.ARRIVED;
         }
 
         if (state == State.WALKING && targetPos != null) {
-            Vec3d current = player.getPos();
+            Vec3 current = player.getPos();
             double dist = current.squaredDistanceTo(targetPos);
             if (dist < 9) {
                 state = State.ARRIVED;
                 LOG.info("Arrived at target position");
             } else {
-                Vec3d dir = targetPos.subtract(current).normalize();
+                Vec3 dir = targetPos.subtract(current).normalize();
                 float yaw = (float) Math.toDegrees(Math.atan2(-dir.x, dir.z));
                 player.setYaw(yaw);
                 // Movement handled by PlayerController

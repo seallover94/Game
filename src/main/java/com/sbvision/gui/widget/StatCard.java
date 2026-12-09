@@ -1,8 +1,8 @@
 package com.sbvision.gui.widget;
 
 import com.sbvision.gui.Theme;
-import net.minecraft.client.font.TextRenderer;
-import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
 
 /**
  * A compact stat display card: title, big value, subtitle.
@@ -10,19 +10,19 @@ import net.minecraft.client.gui.DrawContext;
  */
 public record StatCard(String title, String value, String subtitle, int accentColor) {
 
-    public void render(DrawContext ctx, TextRenderer text, int x, int y, int w, int h) {
+    public void render(GuiGraphics ctx, Font text, int x, int y, int w, int h) {
         Theme.accentCard(ctx, x, y, w, h, accentColor);
 
         int pad = 6;
         // Title (small, muted)
-        ctx.drawTextWithShadow(text, title, x + pad, y + pad, Theme.TEXT_SECONDARY);
+        ctx.drawString(text, title, x + pad, y + pad, Theme.TEXT_SECONDARY);
 
         // Value (large)
-        ctx.drawTextWithShadow(text, value, x + pad, y + pad + 12, Theme.TEXT_PRIMARY);
+        ctx.drawString(text, value, x + pad, y + pad + 12, Theme.TEXT_PRIMARY);
 
         // Subtitle
         if (subtitle != null && !subtitle.isEmpty()) {
-            ctx.drawTextWithShadow(text, subtitle, x + pad, y + pad + 24, Theme.TEXT_MUTED);
+            ctx.drawString(text, subtitle, x + pad, y + pad + 24, Theme.TEXT_MUTED);
         }
     }
 }

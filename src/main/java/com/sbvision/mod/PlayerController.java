@@ -1,12 +1,12 @@
 package com.sbvision.mod;
 
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.option.GameOptions;
-import net.minecraft.util.Hand;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.Options;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -58,7 +58,7 @@ public class PlayerController {
         autoFarming = false;
     }
 
-    public void tick(MinecraftClient client) {
+    public void tick(Minecraft client) {
         if (client.player == null) return;
 
         if (autoMining) tickMining(client);
@@ -66,8 +66,8 @@ public class PlayerController {
         if (autoFarming) tickFarming(client);
     }
 
-    private void tickMining(MinecraftClient client) {
-        GameOptions options = client.options;
+    private void tickMining(Minecraft client) {
+        Options options = client.options;
         if (client.crosshairTarget instanceof BlockHitResult blockHit) {
             BlockPos pos = blockHit.getBlockPos();
             if (!client.world.getBlockState(pos).isAir()) {
@@ -78,11 +78,11 @@ public class PlayerController {
         }
     }
 
-    private void tickFishing(MinecraftClient client) {
-        ClientPlayerEntity player = client.player;
+    private void tickFishing(Minecraft client) {
+        LocalPlayer player = client.player;
         if (player.fishHook != null) {
             // Check if bobber has caught something (velocity spike)
-            Vec3d vel = player.fishHook.getVelocity();
+            Vec3 vel = player.fishHook.getVelocity();
             if (vel.y < -0.05) {
                 // Fish on the line — reel in
                 client.interactionManager.interactItem(player, Hand.MAIN_HAND);
@@ -93,8 +93,8 @@ public class PlayerController {
         }
     }
 
-    private void tickFarming(MinecraftClient client) {
-        GameOptions options = client.options;
+    private void tickFarming(Minecraft client) {
+        Options options = client.options;
         // Hold forward and attack to break crops ahead
         options.forwardKey.setPressed(true);
         if (client.crosshairTarget instanceof BlockHitResult blockHit) {
@@ -117,10 +117,10 @@ public class PlayerController {
                 || blockName.contains("cactus") || blockName.contains("mushroom");
     }
 
-    public void walkTo(MinecraftClient client, Vec3d target) {
+    public void walkTo(Minecraft client, Vec3 target) {
         if (client.player == null) return;
-        Vec3d pos = client.player.getPos();
-        Vec3d dir = target.subtract(pos).normalize();
+        Vec3 pos = client.player.getPos();
+        Vec3 dir = target.subtract(pos).normalize();
 
         float yaw = (float) Math.toDegrees(Math.atan2(-dir.x, dir.z));
         client.player.setYaw(yaw);
@@ -133,7 +133,7 @@ public class PlayerController {
     }
 
     public void sendCommand(String command) {
-        MinecraftClient client = MinecraftClient.getInstance();
+        Minecraft client = Minecraft.getInstance();
         if (client.player != null) {
             client.player.networkHandler.sendChatCommand(command);
         }

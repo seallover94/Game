@@ -1,31 +1,31 @@
 package com.sbvision.gui.widget;
 
 import com.sbvision.gui.Theme;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.narration.NarrationMessageBuilder;
-import net.minecraft.client.gui.widget.ClickableWidget;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.network.chat.Component;
 
 import java.util.function.Consumer;
 
 /**
  * Clean toggle switch widget — Lunar Client style.
  */
-public class ToggleWidget extends ClickableWidget {
+public class ToggleWidget extends AbstractWidget {
     private boolean toggled;
     private final Consumer<Boolean> onChange;
 
     public ToggleWidget(int x, int y, String label, boolean initial, Consumer<Boolean> onChange) {
-        super(x, y, 120, 20, Text.literal(label));
+        super(x, y, 120, 20, Component.literal(label));
         this.toggled = initial;
         this.onChange = onChange;
     }
 
     @Override
-    protected void renderWidget(DrawContext ctx, int mouseX, int mouseY, float delta) {
+    protected void renderWidget(GuiGraphics ctx, int mouseX, int mouseY, float delta) {
         // Label
-        ctx.drawTextWithShadow(
-                net.minecraft.client.MinecraftClient.getInstance().textRenderer,
+        ctx.drawString(
+                net.minecraft.client.Minecraft.getInstance().font,
                 getMessage().getString(),
                 getX(), getY() + 5, Theme.TEXT_PRIMARY);
 
@@ -45,5 +45,5 @@ public class ToggleWidget extends ClickableWidget {
     public void setToggled(boolean value) { this.toggled = value; }
 
     @Override
-    protected void appendClickableNarrations(NarrationMessageBuilder builder) {}
+    protected void appendClickableNarrations(NarrationElementOutput builder) {}
 }

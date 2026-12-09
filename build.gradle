@@ -12,14 +12,11 @@ base {
 repositories {
     mavenCentral()
     maven { url "https://m2.dv8tion.net/releases" }
-}
-
-configurations.named("mappings") {
-    resolutionStrategy.eachDependency { details ->
-        if (details.requested.group == "net.fabricmc" && details.requested.name == "intermediary") {
-            details.useVersion(details.requested.version)
-            details.because("intermediary POM declares 0.0.0 but artifact uses MC version")
-        }
+    maven {
+        name = "FabricIntermediaryArtifact"
+        url = "https://maven.fabricmc.net/"
+        metadataSources { artifact() }
+        content { includeModule("net.fabricmc", "intermediary") }
     }
 }
 

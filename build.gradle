@@ -15,7 +15,6 @@ repositories {
 }
 
 loom {
-    splitEnvironmentSourceSets()
     accessWidenerPath = file("src/main/resources/skyblock-ai.accesswidener")
 }
 
@@ -36,6 +35,10 @@ dependencies {
         exclude group: "club.minnced", module: "opus-java"
     }
 
+    // Compile-only: needed to compile vision/model code but not shipped (native libs)
+    compileOnly 'org.openpnp:opencv:4.9.0-0'
+    compileOnly 'com.microsoft.onnxruntime:onnxruntime:1.19.0'
+
     // Test
     testImplementation "net.fabricmc:fabric-loader-junit:${project.loader_version}"
     testImplementation "org.junit.jupiter:junit-jupiter:5.11.0"
@@ -50,14 +53,10 @@ processResources {
 
 sourceSets.main {
     java {
-        exclude 'com/sbvision/vision/**'
-        exclude 'com/sbvision/capture/**'
-        exclude 'com/sbvision/recognition/**'
-        exclude 'com/sbvision/models/**'
-        exclude 'com/sbvision/activities/**'
-        exclude 'com/sbvision/world/LocationReader.java'
+        // Exclude old standalone JavaFX UI and standalone entry points
         exclude 'com/sbvision/ui/**'
-        exclude 'com/sbvision/tools/**'
+        exclude 'com/sbvision/Launcher.java'
+        exclude 'com/sbvision/AppContext.java'
     }
 }
 

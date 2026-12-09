@@ -56,7 +56,7 @@ public class ModNavigator {
             state = State.WARPING;
             var client = net.minecraft.client.Minecraft.getInstance();
             if (client.player != null) {
-                client.player.networkHandler.sendChatCommand(warpCmd);
+                client.player.connection.sendCommand(warpCmd);
                 LOG.info("Warping to {} via /{}", locationName, warpCmd);
             }
         } else {
@@ -78,15 +78,15 @@ public class ModNavigator {
         }
 
         if (state == State.WALKING && targetPos != null) {
-            Vec3 current = player.getPos();
-            double dist = current.squaredDistanceTo(targetPos);
+            Vec3 current = player.position();
+            double dist = current.distanceToSqr(targetPos);
             if (dist < 9) {
                 state = State.ARRIVED;
                 LOG.info("Arrived at target position");
             } else {
                 Vec3 dir = targetPos.subtract(current).normalize();
                 float yaw = (float) Math.toDegrees(Math.atan2(-dir.x, dir.z));
-                player.setYaw(yaw);
+                player.setYRot(yaw);
                 // Movement handled by PlayerController
             }
         }

@@ -118,7 +118,7 @@ public class ModCommands {
         });
     }
 
-    private static void showStatus(java.util.function.Consumer<Text> send) {
+    private static void showStatus(java.util.function.Consumer<Component> send) {
         var mod = SkyBlockMod.getInstance();
         AiBrain brain = mod.brain();
         GameStateReader gs = mod.gameState();
@@ -138,7 +138,7 @@ public class ModCommands {
         send.accept(text("Activity: §f" + gs.detectedActivity().name()));
     }
 
-    private static void showMarket(java.util.function.Consumer<Text> send) {
+    private static void showMarket(java.util.function.Consumer<Component> send) {
         var market = SkyBlockMod.getInstance().market();
         send.accept(text("§b=== Market Prices ==="));
 
@@ -153,7 +153,7 @@ public class ModCommands {
         }
     }
 
-    private static void showStats(java.util.function.Consumer<Text> send) {
+    private static void showStats(java.util.function.Consumer<Component> send) {
         var mod = SkyBlockMod.getInstance();
         send.accept(text("§b=== Session Stats ==="));
         send.accept(text("Decisions: §f" + mod.memory().totalDecisions()));
@@ -175,7 +175,7 @@ public class ModCommands {
         };
     }
 
-    private static Text text(String s) {
+    private static Component text(String s) {
         return Component.literal(s);
     }
 }

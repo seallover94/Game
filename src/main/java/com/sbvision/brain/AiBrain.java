@@ -37,6 +37,7 @@ public final class AiBrain implements AutoCloseable {
     private final AtomicReference<Strategy> activeStrategy = new AtomicReference<>();
     private final AtomicReference<Objective> objective = new AtomicReference<>(Objective.MAX_COINS_PER_HOUR);
     private final AtomicReference<RecognitionResult> latestObservation = new AtomicReference<>();
+    private final AtomicReference<GameSituation> latestSituation = new AtomicReference<>();
 
     private volatile ScheduledFuture<?> tickFuture;
     private volatile Instant lastDecisionTime;
@@ -85,14 +86,21 @@ public final class AiBrain implements AutoCloseable {
         latestObservation.set(result);
     }
 
+    public void observe(GameSituation situation) {
+        latestSituation.set(situation);
+    }
+
     private void tick() {
         try {
             if (state.get() != State.RUNNING) return;
-            RecognitionResult obs = latestObservation.get();
-            if (obs == null) return;
 
             phase.set(Phase.OBSERVE);
-            GameSituation situation = understand(obs);
+            GameSituation situation = latestSituation.get();
+            if (situation == null) {
+                RecognitionResult obs = latestObservation.get();
+                if (obs == null) return;
+                situation = understand(obs);
+            }
 
             phase.set(Phase.ANALYZE);
             List<Strategy> candidates = strategyManager.evaluate(objective.get(), situation);
@@ -175,6 +183,7 @@ public final class AiBrain implements AutoCloseable {
     public State state() { return state.get(); }
     public Phase phase() { return phase.get(); }
     public Strategy activeStrategy() { return activeStrategy.get(); }
+    public Strategy currentStrategy() { return activeStrategy.get(); }
     public Objective objective() { return objective.get(); }
     public double confidence() { return confidence; }
     public String lastDecisionReason() { return lastDecisionReason; }

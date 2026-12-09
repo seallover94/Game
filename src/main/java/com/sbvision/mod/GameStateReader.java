@@ -5,15 +5,13 @@ import com.sbvision.knowledge.KnowledgeBase;
 import com.sbvision.recognition.Activity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.scores.Scoreboard;
+import net.minecraft.world.scores.DisplaySlot;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.PlayerTeam;
+import net.minecraft.world.scores.Scoreboard;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -24,11 +22,6 @@ import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * Reads game state directly from Minecraft client — no screen capture needed.
- * Extracts player location, activity, inventory, coins, and SkyBlock-specific
- * data from the scoreboard sidebar.
- */
 public class GameStateReader {
     private static final Logger LOG = LoggerFactory.getLogger(GameStateReader.class);
     private static final Pattern COINS_PATTERN = Pattern.compile("([\\d,]+(?:\\.\\d+)?)(?: Coins)?");
@@ -46,16 +39,16 @@ public class GameStateReader {
     }
 
     public void update(Minecraft client) {
-        if (client.player == null || client.world == null) {
+        if (client.player == null || client.level == null) {
             currentSituation = GameSituation.unknown();
             return;
         }
 
         LocalPlayer player = client.player;
-        World world = client.world;
+        Level level = client.level;
 
         readScoreboard(player);
-        detectedActivity = detectActivity(player, world);
+        detectedActivity = detectActivity(player, level);
         int filledSlots = countFilledSlots(player);
         boolean invFull = filledSlots >= 36;
 
@@ -63,7 +56,7 @@ public class GameStateReader {
                 detectedActivity,
                 0.95,
                 currentArea,
-                purseCoins,
+                (long) purseCoins,
                 0,
                 filledSlots,
                 invFull,
@@ -75,16 +68,17 @@ public class GameStateReader {
         Scoreboard scoreboard = player.getScoreboard();
         if (scoreboard == null) return;
 
-        Objective sidebar = scoreboard.getObjectiveForSlot(
-                net.minecraft.scoreboard.ScoreboardDisplaySlot.SIDEBAR);
+        Objective sidebar = scoreboard.getDisplayObjective(DisplaySlot.SIDEBAR);
         if (sidebar == null) return;
 
         List<String> lines = new ArrayList<>();
-        for (var entry : scoreboard.getScoreboardEntries(sidebar)) {
-            Team team = scoreboard.getScoreHolderTeam(entry.owner());
+        for (var entry : scoreboard.listPlayerScores(sidebar)) {
+            PlayerTeam team = scoreboard.getPlayersTeam(entry.owner());
             String line = "";
             if (team != null) {
-                line = team.getPrefix().getString() + team.getSuffix().getString();
+                Component prefix = team.getPlayerPrefix();
+                Component suffix = team.getPlayerSuffix();
+                line = prefix.getString() + suffix.getString();
             }
             line = stripColorCodes(line).trim();
             if (!line.isEmpty()) lines.add(line);
@@ -107,28 +101,28 @@ public class GameStateReader {
         }
     }
 
-    private Activity detectActivity(LocalPlayer player, World world) {
-        ItemStack mainHand = player.getMainHandStack();
+    private Activity detectActivity(LocalPlayer player, Level level) {
+        ItemStack mainHand = player.getMainHandItem();
         if (mainHand.isEmpty()) return Activity.IDLE;
 
-        String itemId = Registries.ITEM.getId(mainHand.getItem()).toString();
+        String itemId = BuiltInRegistries.ITEM.getKey(mainHand.getItem()).toString();
 
         if (itemId.contains("pickaxe") || itemId.contains("drill")) {
-            if (player.handSwinging) return Activity.MINING;
+            if (player.swinging) return Activity.MINING;
             return Activity.IDLE;
         }
         if (itemId.contains("fishing_rod") || itemId.contains("rod")) {
-            if (player.fishHook != null) return Activity.FISHING;
+            if (player.fishing != null) return Activity.FISHING;
             return Activity.IDLE;
         }
         if (itemId.contains("hoe")) {
-            if (player.handSwinging) return Activity.FARMING;
+            if (player.swinging) return Activity.FARMING;
             return Activity.IDLE;
         }
         if (itemId.contains("sword") || itemId.contains("bow") || itemId.contains("axe")) {
-            List<Monster> nearby = world.getEntitiesByClass(
+            List<Monster> nearby = level.getEntitiesOfClass(
                     Monster.class,
-                    player.getBoundingBox().expand(10),
+                    player.getBoundingBox().inflate(10),
                     e -> true);
             if (!nearby.isEmpty()) return Activity.COMBAT;
         }
@@ -138,22 +132,22 @@ public class GameStateReader {
 
     private int countFilledSlots(LocalPlayer player) {
         int filled = 0;
-        for (int i = 0; i < player.getInventory().size(); i++) {
-            if (!player.getInventory().getStack(i).isEmpty()) filled++;
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            if (!player.getInventory().getItem(i).isEmpty()) filled++;
         }
         return filled;
     }
 
     private List<String> getEquipment(LocalPlayer player) {
         List<String> equipment = new ArrayList<>();
-        for (var stack : player.getArmorItems()) {
+        for (var stack : player.getArmorSlots()) {
             if (!stack.isEmpty()) {
-                equipment.add(Registries.ITEM.getId(stack.getItem()).toString());
+                equipment.add(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
             }
         }
-        ItemStack main = player.getMainHandStack();
+        ItemStack main = player.getMainHandItem();
         if (!main.isEmpty()) {
-            equipment.add(Registries.ITEM.getId(main.getItem()).toString());
+            equipment.add(BuiltInRegistries.ITEM.getKey(main.getItem()).toString());
         }
         return equipment;
     }

@@ -10,10 +10,6 @@ import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Controls the player through direct Minecraft client actions —
- * replaces the old AWT Robot approach with real game inputs.
- */
 public class PlayerController {
     private static final Logger LOG = LoggerFactory.getLogger(PlayerController.class);
 
@@ -68,43 +64,39 @@ public class PlayerController {
 
     private void tickMining(Minecraft client) {
         Options options = client.options;
-        if (client.crosshairTarget instanceof BlockHitResult blockHit) {
+        if (client.hitResult instanceof BlockHitResult blockHit) {
             BlockPos pos = blockHit.getBlockPos();
-            if (!client.world.getBlockState(pos).isAir()) {
-                options.attackKey.setPressed(true);
+            if (!client.level.getBlockState(pos).isAir()) {
+                options.keyAttack.setDown(true);
             } else {
-                options.attackKey.setPressed(false);
+                options.keyAttack.setDown(false);
             }
         }
     }
 
     private void tickFishing(Minecraft client) {
         LocalPlayer player = client.player;
-        if (player.fishHook != null) {
-            // Check if bobber has caught something (velocity spike)
-            Vec3 vel = player.fishHook.getVelocity();
+        if (player.fishing != null) {
+            Vec3 vel = player.fishing.getDeltaMovement();
             if (vel.y < -0.05) {
-                // Fish on the line — reel in
-                client.interactionManager.interactItem(player, Hand.MAIN_HAND);
+                client.gameMode.useItem(player, InteractionHand.MAIN_HAND);
             }
         } else {
-            // No line out — cast
-            client.interactionManager.interactItem(player, Hand.MAIN_HAND);
+            client.gameMode.useItem(player, InteractionHand.MAIN_HAND);
         }
     }
 
     private void tickFarming(Minecraft client) {
         Options options = client.options;
-        // Hold forward and attack to break crops ahead
-        options.forwardKey.setPressed(true);
-        if (client.crosshairTarget instanceof BlockHitResult blockHit) {
+        options.keyUp.setDown(true);
+        if (client.hitResult instanceof BlockHitResult blockHit) {
             BlockPos pos = blockHit.getBlockPos();
-            var state = client.world.getBlockState(pos);
-            String blockName = state.getBlock().getTranslationKey();
+            var state = client.level.getBlockState(pos);
+            String blockName = state.getBlock().getDescriptionId();
             if (isCrop(blockName)) {
-                options.attackKey.setPressed(true);
+                options.keyAttack.setDown(true);
             } else {
-                options.attackKey.setPressed(false);
+                options.keyAttack.setDown(false);
             }
         }
     }
@@ -119,23 +111,23 @@ public class PlayerController {
 
     public void walkTo(Minecraft client, Vec3 target) {
         if (client.player == null) return;
-        Vec3 pos = client.player.getPos();
+        Vec3 pos = client.player.position();
         Vec3 dir = target.subtract(pos).normalize();
 
         float yaw = (float) Math.toDegrees(Math.atan2(-dir.x, dir.z));
-        client.player.setYaw(yaw);
+        client.player.setYRot(yaw);
 
-        client.options.forwardKey.setPressed(true);
+        client.options.keyUp.setDown(true);
 
-        if (pos.squaredDistanceTo(target) < 4) {
-            client.options.forwardKey.setPressed(false);
+        if (pos.distanceToSqr(target) < 4) {
+            client.options.keyUp.setDown(false);
         }
     }
 
     public void sendCommand(String command) {
         Minecraft client = Minecraft.getInstance();
         if (client.player != null) {
-            client.player.networkHandler.sendChatCommand(command);
+            client.player.connection.sendCommand(command);
         }
     }
 

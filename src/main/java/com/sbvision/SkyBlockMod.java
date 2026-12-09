@@ -26,6 +26,7 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.KeyMapping;
 import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -128,7 +129,6 @@ public class SkyBlockMod implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null) return;
 
-            // Handle keybinds
             while (dashboardKey.consumeClick()) {
                 client.setScreen(new com.sbvision.gui.DashboardScreen());
             }
@@ -142,7 +142,6 @@ public class SkyBlockMod implements ClientModInitializer {
                 }
             }
 
-            // AI tick (every 20 ticks = 1 second)
             tickCounter++;
             if (tickCounter % 20 == 0) {
                 gameState.update(client);
@@ -162,8 +161,8 @@ public class SkyBlockMod implements ClientModInitializer {
     private void sendChat(String message) {
         var client = net.minecraft.client.Minecraft.getInstance();
         if (client.player != null) {
-            client.player.sendMessage(
-                    net.minecraft.text.Component.literal("§b[SkyBlock AI]§r " + message), false);
+            client.player.displayClientMessage(
+                    Component.literal("§b[SkyBlock AI]§r " + message), false);
         }
     }
 

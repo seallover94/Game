@@ -23,9 +23,9 @@ public class HudOverlay {
     public void render(GuiGraphics context, DeltaTracker tickCounter) {
         if (!visible) return;
         Minecraft client = Minecraft.getInstance();
-        if (client.player == null || client.options.hudHidden) return;
+        if (client.player == null || client.options.hideGui) return;
 
-        Font text = client.font;
+        Font textRenderer = client.font;
         int x = 4;
         int y = 4;
         int lineHeight = 10;
@@ -40,7 +40,7 @@ public class HudOverlay {
         context.fill(x - 2, y - 2, x + panelWidth, y + panelHeight, bgColor);
 
         // Title
-        context.drawText(text, "§b§lSkyBlock AI", x, y, 0xFFFFFF, true);
+        context.drawString(textRenderer, "§b§lSkyBlock AI", x, y, 0xFFFFFF, true);
         y += lineHeight;
 
         // Brain state
@@ -50,18 +50,18 @@ public class HudOverlay {
             case ERROR -> "§c";
             default -> "§7";
         };
-        context.drawText(text, "Brain: " + stateColor + brain.state().name(), x, y, 0xAAAAAA, true);
+        context.drawString(textRenderer, "Brain: " + stateColor + brain.state().name(), x, y, 0xAAAAAA, true);
         y += lineHeight;
 
         // Current strategy
         Strategy strat = brain.currentStrategy();
         if (strat != null && !strat.name().equals("idle")) {
-            context.drawText(text, "Strat: §f" + truncate(strat.name(), 18), x, y, 0xAAAAAA, true);
+            context.drawString(textRenderer, "Strat: §f" + truncate(strat.name(), 18), x, y, 0xAAAAAA, true);
             y += lineHeight;
-            context.drawText(text, String.format("Est: §6%.0f§7 coins/hr", strat.estimatedCoinsPerHour()),
+            context.drawString(textRenderer, String.format("Est: §6%.0f§7 coins/hr", strat.estimatedCoinsPerHour()),
                     x, y, 0xAAAAAA, true);
         } else {
-            context.drawText(text, "Strat: §7idle", x, y, 0xAAAAAA, true);
+            context.drawString(textRenderer, "Strat: §7idle", x, y, 0xAAAAAA, true);
             y += lineHeight;
         }
         y += lineHeight;
@@ -69,12 +69,12 @@ public class HudOverlay {
         // Location
         String area = gs.currentArea();
         if (!area.isEmpty()) {
-            context.drawText(text, "Area: §a" + truncate(area, 20), x, y, 0xAAAAAA, true);
+            context.drawString(textRenderer, "Area: §a" + truncate(area, 20), x, y, 0xAAAAAA, true);
         }
         y += lineHeight;
 
         // Purse
-        context.drawText(text, String.format("Purse: §6%,.0f", gs.purseCoins()), x, y, 0xAAAAAA, true);
+        context.drawString(textRenderer, String.format("Purse: §6%,.0f", gs.purseCoins()), x, y, 0xAAAAAA, true);
     }
 
     private static String truncate(String s, int max) {

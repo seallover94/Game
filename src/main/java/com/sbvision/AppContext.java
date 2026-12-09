@@ -22,10 +22,15 @@ import com.sbvision.database.Database;
 import com.sbvision.database.DatasetRepository;
 import com.sbvision.database.ModelRepository;
 import com.sbvision.database.RecognitionRepository;
+import com.sbvision.intelligence.FarmingIntelligence;
+import com.sbvision.intelligence.FishingIntelligence;
+import com.sbvision.intelligence.MiningIntelligence;
 import com.sbvision.inventory.InventoryTracker;
 import com.sbvision.knowledge.KnowledgeBase;
+import com.sbvision.learning.LearningEngine;
 import com.sbvision.market.MarketIntelligence;
 import com.sbvision.memory.MemoryStore;
+import com.sbvision.navigation.Navigator;
 import com.sbvision.models.ModelDescriptor;
 import com.sbvision.models.ModelManager;
 import com.sbvision.models.ModelStatus;
@@ -74,6 +79,11 @@ public final class AppContext implements AutoCloseable {
     private final InventoryTracker inventoryTracker;
     private final StrategyManager strategyManager;
     private final AiBrain aiBrain;
+    private final Navigator navigator;
+    private final LearningEngine learningEngine;
+    private final MiningIntelligence miningIntelligence;
+    private final FishingIntelligence fishingIntelligence;
+    private final FarmingIntelligence farmingIntelligence;
     private final AtomicReference<RecognitionResult> latest = new AtomicReference<>();
     private final AtomicReference<String> captureStatus = new AtomicReference<>("Stopped");
     private CapturePipeline pipeline;
@@ -123,7 +133,15 @@ public final class AppContext implements AutoCloseable {
         this.inventoryTracker = new InventoryTracker(marketIntelligence);
         this.strategyManager = new StrategyManager(knowledgeBase, marketIntelligence, memoryStore);
         this.aiBrain = new AiBrain(strategyManager, memoryStore);
+        this.navigator = new Navigator(knowledgeBase);
+        this.learningEngine = new LearningEngine(memoryStore);
+        this.miningIntelligence = new MiningIntelligence(knowledgeBase, marketIntelligence);
+        this.fishingIntelligence = new FishingIntelligence(knowledgeBase, marketIntelligence);
+        this.farmingIntelligence = new FarmingIntelligence(knowledgeBase, marketIntelligence);
         engine.addListener(aiBrain::observe);
+        engine.addListener(r -> {
+            if (r.location() != null) navigator.updateLocation(r.location());
+        });
         LOG.info("AI Brain initialized: {} items, {} mining resources, {} crops, {} fishing locations",
                 knowledgeBase.totalItems(), knowledgeBase.miningResources().size(),
                 knowledgeBase.farmingCrops().size(), knowledgeBase.fishingLocations().size());
@@ -203,6 +221,11 @@ public final class AppContext implements AutoCloseable {
     public InventoryTracker inventoryTracker() { return inventoryTracker; }
     public StrategyManager strategyManager() { return strategyManager; }
     public AiBrain aiBrain() { return aiBrain; }
+    public Navigator navigator() { return navigator; }
+    public LearningEngine learningEngine() { return learningEngine; }
+    public MiningIntelligence miningIntelligence() { return miningIntelligence; }
+    public FishingIntelligence fishingIntelligence() { return fishingIntelligence; }
+    public FarmingIntelligence farmingIntelligence() { return farmingIntelligence; }
 
     /** Saves glyphs taught from the dashboard. */
     public void saveGlyphBank() throws java.io.IOException { glyphBank.save(glyphBankPath); }

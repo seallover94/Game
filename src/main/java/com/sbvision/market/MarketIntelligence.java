@@ -22,6 +22,7 @@ public final class MarketIntelligence implements AutoCloseable {
             r -> { Thread t = new Thread(r, "market-intel"); t.setDaemon(true); return t; });
     private final String apiKey;
     private static final int MAX_HISTORY = 1000;
+    private volatile HypixelApiFetcher liveFetcher;
 
     public MarketIntelligence(String apiKey) {
         this.apiKey = apiKey;
@@ -96,8 +97,37 @@ public final class MarketIntelligence implements AutoCloseable {
         while (history.size() > MAX_HISTORY) history.removeLast();
     }
 
+    /**
+     * Creates and starts a {@link HypixelApiFetcher} to pull live bazaar prices
+     * on a 5-minute schedule. If a fetcher is already running this is a no-op.
+     */
+    public void startLiveFetching() {
+        if (liveFetcher == null) {
+            liveFetcher = new HypixelApiFetcher(this);
+            liveFetcher.start();
+            LOG.info("Live Hypixel bazaar fetching started");
+        }
+    }
+
+    /**
+     * Stops live fetching if it is running. The fetcher can be restarted
+     * by calling {@link #startLiveFetching()} again.
+     */
+    public void stopLiveFetching() {
+        HypixelApiFetcher f = liveFetcher;
+        if (f != null) {
+            f.stop();
+            LOG.info("Live Hypixel bazaar fetching stopped");
+        }
+    }
+
     @Override
     public void close() {
+        HypixelApiFetcher f = liveFetcher;
+        if (f != null) {
+            f.close();
+            liveFetcher = null;
+        }
         scheduler.shutdownNow();
     }
 

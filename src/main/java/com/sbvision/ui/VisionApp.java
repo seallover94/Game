@@ -10,6 +10,8 @@ import com.sbvision.ui.pages.AnalyticsPage;
 import com.sbvision.ui.pages.DashboardPage;
 import com.sbvision.ui.pages.DatasetPage;
 import com.sbvision.ui.pages.BrainPage;
+import com.sbvision.ui.pages.IntelligencePage;
+import com.sbvision.ui.pages.MarketPage;
 import com.sbvision.ui.pages.SettingsPage;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -79,6 +81,8 @@ public final class VisionApp extends Application {
         descriptions.put(Activity.FARMING, "Crop colours, dominant crop type, farmland and harvesting at the crosshair.");
         descriptions.forEach((a, d) -> { if (AppContext.isEnabled(ctx.config(), a)) list.add(new ActivityPage(ctx, a, d)); });
         list.add(new BrainPage(ctx));
+        list.add(new MarketPage(ctx));
+        list.add(new IntelligencePage(ctx));
         list.add(new com.sbvision.ui.pages.WorldPage(ctx, background));
         list.add(new AnalyticsPage(ctx, background));
         list.add(new DatasetPage(ctx, background));

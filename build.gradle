@@ -12,12 +12,6 @@ base {
 repositories {
     mavenCentral()
     maven { url "https://m2.dv8tion.net/releases" }
-    maven {
-        name = "FabricIntermediaryArtifact"
-        url = "https://maven.fabricmc.net/"
-        metadataSources { artifact() }
-        content { includeModule("net.fabricmc", "intermediary") }
-    }
 }
 
 loom {
@@ -26,7 +20,7 @@ loom {
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings "net.fabricmc:intermediary:${project.minecraft_version}:v2"
+    mappings loom.layered() {}
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 

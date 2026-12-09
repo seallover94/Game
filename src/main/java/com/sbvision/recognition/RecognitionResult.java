@@ -21,7 +21,17 @@ public record RecognitionResult(
         HudInfo hud,
         double processingMillis,
         boolean modelActive,
-        BufferedImage preview) {
+        BufferedImage preview,
+        com.sbvision.world.PlayerLocation location,
+        com.sbvision.world.LocationReading locationReading) {
+
+    /** Location-less result (tests, tools). */
+    public RecognitionResult(long sequence, Instant timestamp, String source, ActivityState state,
+                             Map<Activity, ActivityEvidence> evidence, List<RecognizedObject> objects, List<VisionEvent> events,
+                             MotionInfo motion, HudInfo hud, double processingMillis, boolean modelActive, BufferedImage preview) {
+        this(sequence, timestamp, source, state, evidence, objects, events, motion, hud, processingMillis, modelActive, preview,
+                com.sbvision.world.PlayerLocation.UNKNOWN, null);
+    }
 
     public double frameScore(Activity a) {
         ActivityEvidence e = evidence.get(a);

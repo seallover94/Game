@@ -77,6 +77,7 @@ public final class VisionApp extends Application {
         descriptions.put(Activity.MINING, "Gemstone veins, mithril, stone-dominated enclosed scenes and block-breaking change at the crosshair.");
         descriptions.put(Activity.FARMING, "Crop colours, dominant crop type, farmland and harvesting at the crosshair.");
         descriptions.forEach((a, d) -> { if (AppContext.isEnabled(ctx.config(), a)) list.add(new ActivityPage(ctx, a, d)); });
+        list.add(new com.sbvision.ui.pages.WorldPage(ctx, background));
         list.add(new AnalyticsPage(ctx, background));
         list.add(new DatasetPage(ctx, background));
         list.add(new SettingsPage(ctx));
@@ -85,8 +86,10 @@ public final class VisionApp extends Application {
         BorderPane root = new BorderPane();
         root.getStyleClass().add("root-pane");
         root.setTop(topBar());
-        root.setLeft(nav(root));
-        show(root, pages.get(0));
+        Page first = pages.stream().filter(p -> p.title().equalsIgnoreCase(System.getProperty("sbvision.page", "")))
+                .findFirst().orElse(pages.get(0));
+        root.setLeft(nav(root, first));
+        show(root, first);
 
         Scene scene = new Scene(root, 1320, 900);
         var css = VisionApp.class.getResource("/ui/dashboard.css");
@@ -131,7 +134,7 @@ public final class VisionApp extends Application {
         return bar;
     }
 
-    private VBox nav(BorderPane root) {
+    private VBox nav(BorderPane root, Page first) {
         VBox nav = new VBox(4);
         nav.getStyleClass().add("nav");
         nav.setPadding(new Insets(12, 8, 12, 8));
@@ -142,7 +145,7 @@ public final class VisionApp extends Application {
             b.setMaxWidth(Double.MAX_VALUE);
             b.getStyleClass().add("nav-button");
             b.setOnAction(e -> { show(root, p); b.setSelected(true); });
-            if (p == pages.get(0)) b.setSelected(true);
+            if (p == first) b.setSelected(true);
             nav.getChildren().add(b);
         }
         nav.setPrefWidth(150);

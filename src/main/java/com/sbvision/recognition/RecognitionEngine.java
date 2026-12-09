@@ -64,6 +64,9 @@ public final class RecognitionEngine implements AutoCloseable {
     private final AtomicBoolean running = new AtomicBoolean();
     private volatile boolean previewEnabled;
     private volatile java.util.concurrent.CompletableFuture<Mat> snapshotRequest;
+    private volatile com.sbvision.world.LocationReader locationReader;
+    private volatile com.sbvision.world.LocationTracker locationTracker;
+    private long frameCounter;
     private Thread thread;
 
     public RecognitionEngine(AppConfig config, Supplier<ObjectDetector> detector, TemplateMatcher templates,
@@ -89,6 +92,15 @@ public final class RecognitionEngine implements AutoCloseable {
     public void setClassifier(Supplier<com.sbvision.models.SceneClassifier> c) {
         sceneClassifier = c == null ? () -> com.sbvision.models.SceneClassifier.NONE : c;
     }
+
+    /** Enables reading the area and coordinates from the HUD text (null disables it). */
+    public void setLocationReader(com.sbvision.world.LocationReader reader) {
+        this.locationReader = reader;
+        this.locationTracker = reader == null ? null
+                : new com.sbvision.world.LocationTracker(reader.catalog(), config.location.confirmReadings);
+    }
+
+    public com.sbvision.world.LocationReader locationReader() { return locationReader; }
 
     public void addListener(RecognitionListener l) { listeners.add(l); }
     public void removeListener(RecognitionListener l) { listeners.remove(l); }
@@ -143,6 +155,8 @@ public final class RecognitionEngine implements AutoCloseable {
         motion.reset();
         hud.reset();
         classifier.reset();
+        var lt = locationTracker;
+        if (lt != null) lt.reset();
         recognizers.forEach(ActivityRecognizer::reset);
     }
 
@@ -175,6 +189,12 @@ public final class RecognitionEngine implements AutoCloseable {
     }
 
     private RecognitionResult analyze(Frame frame, long t0) {
+        var locReader = locationReader;
+        var locTracker = locationTracker;
+        boolean readLocation = locReader != null && config.location.enabled
+                && frameCounter++ % Math.max(1, config.location.everyNFrames) == 0;
+        Mat full = frame.image();
+        Future<com.sbvision.world.LocationReading> locFuture = readLocation ? workers.submit(() -> locReader.read(full)) : null;
         Mat bgr = preprocessor.resize(frame.image());
         Mat hsv = ImagePreprocessor.toHsv(bgr);
         Mat gray = ImagePreprocessor.toGray(bgr);
@@ -211,6 +231,9 @@ public final class RecognitionEngine implements AutoCloseable {
                 events.addAll(ev.events());
             }
             ActivityState state = classifier.update(scores, mi.globalChange());
+            com.sbvision.world.LocationReading reading = await(locFuture, "location reader", null);
+            com.sbvision.world.PlayerLocation location = locTracker == null ? com.sbvision.world.PlayerLocation.UNKNOWN
+                    : reading != null ? locTracker.update(reading, frame.timestamp()) : locTracker.current();
 
             BufferedImage img = previewEnabled ? preview.render(bgr, objects, state) : null;
             double ms = (System.nanoTime() - t0) / 1e6;
@@ -219,7 +242,7 @@ public final class RecognitionEngine implements AutoCloseable {
                 rlog.warn("slow", String.format("Slow frame %d: %.1f ms", frame.sequence(), ms), null);
             }
             return new RecognitionResult(frame.sequence(), frame.timestamp(), frame.sourceId(), state, evidence,
-                    List.copyOf(objects), List.copyOf(events), mi, hi, ms, modelActive, img);
+                    List.copyOf(objects), List.copyOf(events), mi, hi, ms, modelActive, img, location, reading);
         }
     }
 

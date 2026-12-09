@@ -1,0 +1,3283 @@
+{
+ "source": "https://hypixel-skyblock.fandom.com (Category:Locations, Category:Sea_Creatures)",
+ "license": "CC BY-SA 3.0",
+ "retrieved": "2026-12-09",
+ "locations": [
+  {
+   "name": "\"Your\" Island",
+   "page": "\"Your\" Island",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Abandoned Quarry",
+   "page": "Abandoned Quarry",
+   "island": "Dwarven Mines",
+   "mobs": [
+    "Mithril Grubber"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Abiphones & Co.",
+   "page": "Abiphones & Co.",
+   "island": "Hub",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Ancient Ruins",
+   "page": "Ancient Ruins",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Arachne's Burrow",
+   "page": "Arachne's Burrow",
+   "island": null,
+   "mobs": [
+    "Arachne's Keeper",
+    "Spider Jockey",
+    "Jockey Skeleton",
+    "Silverfish",
+    "Splitter Spider",
+    "Dasher Spider",
+    "Voracious Spider"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Arachne's Sanctuary",
+   "page": "Arachne's Sanctuary",
+   "island": "Spider's Den",
+   "mobs": [
+    "Arachne",
+    "Arachne's Brood",
+    "Jockey Skeleton",
+    "Silverfish",
+    "Splitter Spider",
+    "Spider Jockey",
+    "Weaver Spider",
+    "Voracious Spider"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Archaeologist's Camp",
+   "page": "Archaeologist's Camp",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Archery Range",
+   "page": "Archery Range",
+   "island": "Village",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Aristocrat Passage",
+   "page": "Aristocrat Passage",
+   "island": "Dwarven Mines",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Artist's Abode",
+   "page": "Artist's Abode",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Auction House",
+   "page": "Auction House",
+   "island": "Village",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Aura's Lab",
+   "page": "Aura's Lab",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Backwater Bayou",
+   "page": "Backwater Bayou",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Bank",
+   "page": "Bank",
+   "island": "Village",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Barbarian Outpost",
+   "page": "Barbarian Outpost",
+   "island": "Crimson Isle",
+   "mobs": [
+    "Barbarian",
+    "Goliath Barbarian"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Barracks of Heroes",
+   "page": "Barracks of Heroes",
+   "island": "Dwarven Mines",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Barrier Street",
+   "page": "Barrier Street",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Barry Center",
+   "page": "Barry Center",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Barry HQ",
+   "page": "Barry HQ",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Barter Bank Show",
+   "page": "Barter Bank Show",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Bazaar Alley",
+   "page": "Bazaar Alley",
+   "island": "Village",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Belly of the Beast",
+   "page": "Belly of the Beast",
+   "island": "Crimson Isle",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Birch Park",
+   "page": "Birch Park",
+   "island": "The Park",
+   "mobs": [
+    "Squid",
+    "Night Squid"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Black Lagoon",
+   "page": "Black Lagoon",
+   "island": null,
+   "mobs": [
+    "Deadgehog",
+    "Lagoon Leech"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Blacksmith",
+   "page": "Blacksmith (Zone)",
+   "island": "Village",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Blazing Fortress",
+   "page": "Blazing Fortress",
+   "island": null,
+   "mobs": [
+    "Zombie Pigman",
+    "Blaze",
+    "Wither Skeleton",
+    "Magma Cube",
+    "Magma Cube Boss",
+    "Ghast"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Blazing Volcano",
+   "page": "Blazing Volcano",
+   "island": "Crimson Isle",
+   "mobs": [],
+   "sublocations": [
+    "Odger's Hut"
+   ]
+  },
+  {
+   "name": "Blood God Shrine",
+   "page": "Blood God Shrine",
+   "island": "Village",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Book in a Book",
+   "page": "Book in a Book",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Broken Cage",
+   "page": "Broken Cage",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Bubbleboost Column",
+   "page": "Bubbleboost Column",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Builder's House",
+   "page": "Builder's House",
+   "island": "Village",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Burning Desert",
+   "page": "Burning Desert",
+   "island": "Crimson Isle",
+   "mobs": [
+    "Flaming Spider",
+    "Magma Cube Rider"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "C&C Minecarts Co.",
+   "page": "C&C Minecarts Co.",
+   "island": "Dwarven Mines",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Cake House",
+   "page": "Cake House",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Canvas Room",
+   "page": "Canvas Room",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Carnival",
+   "page": "Carnival",
+   "island": "Hub Island",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Carrot Cave",
+   "page": "Carrot Cave",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Catacombs Entrance",
+   "page": "Catacombs Entrance",
+   "island": "Coal Mine",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Catacombs Puzzle Rooms",
+   "page": "Catacombs Puzzle Rooms",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Cathedral",
+   "page": "Cathedral",
+   "island": "Crimson Isle",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Cerebral Citadel",
+   "page": "Cerebral Citadel",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Chief's Hut",
+   "page": "Chief's Hut",
+   "island": "Dragontail",
+   "mobs": [
+    "Barbarian Guard"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Cliffside Veins",
+   "page": "Cliffside Veins",
+   "island": "Dwarven Mines",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Coal Mine",
+   "page": "Coal Mine",
+   "island": "Hub Island",
+   "mobs": [
+    "Crypt Ghoul",
+    "Golden Ghoul"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Colosseum",
+   "page": "Colosseum",
+   "island": "Hub",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Colosseum",
+   "page": "Colosseum (Rift)",
+   "island": null,
+   "mobs": [
+    "Bacte",
+    "Globowl"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Combat Settlement",
+   "page": "Combat Settlement",
+   "island": "Hub Island",
+   "mobs": [],
+   "sublocations": [
+    "Archery Range",
+    "Library",
+    "Thaumaturgist",
+    "Trade Center"
+   ]
+  },
+  {
+   "name": "Community Center",
+   "page": "Community Center",
+   "island": "Village",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Community Center",
+   "page": "Community Center (Scarleton)",
+   "island": "Crimson Isle",
+   "mobs": [],
+   "sublocations": [
+    "Throne Room",
+    "Mage Council"
+   ]
+  },
+  {
+   "name": "Continuum",
+   "page": "Continuum",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Courtyard",
+   "page": "Courtyard",
+   "island": "Crimson Isle",
+   "mobs": [
+    "Mage Outlaw"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Crimson Fields",
+   "page": "Crimson Fields",
+   "island": "Crimson Isle",
+   "mobs": [
+    "Magma Cube"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Crimson Isle",
+   "page": "Crimson Isle",
+   "island": null,
+   "mobs": [
+    "Ashfang",
+    "Barbarian Duke X",
+    "Bezal",
+    "Bladesoul",
+    "Blaze",
+    "Fire Mage",
+    "Dive Ghast",
+    "Exe",
+    "Wai",
+    "Zee",
+    "Flaming Spider",
+    "Flare",
+    "Ghast",
+    "Hellwisp",
+    "Kada Knight",
+    "Lord Jawbus",
+    "Mage Outlaw",
+    "Magma Boss",
+    "Magma Cube",
+    "Magma Cube Rider",
+    "Matcho",
+    "Millennia-Aged Blaze",
+    "Mushroom Bull",
+    "Mutated Blaze",
+    "Plhlegblast",
+    "Taurus",
+    "The Matriarch",
+    "Thunder",
+    "Vanquisher",
+    "Wither Skeleton",
+    "Wither Spectre",
+    "Zombie Pigman"
+   ],
+   "sublocations": [
+    "Aura's Lab",
+    "Barbarian Outpost",
+    "Belly of the Beast",
+    "Blazing Volcano",
+    "Burning Desert",
+    "Cathedral",
+    "Chief's Hut",
+    "Community Center (Scarleton)",
+    "Courtyard",
+    "Crimson Fields",
+    "Dojo",
+    "Dragontail Auction House",
+    "Dragontail Bank",
+    "Dragontail Bazaar",
+    "Dragontail Blacksmith",
+    "Dragontail Minion Shop",
+    "Dragontail Townsquare",
+    "Dragontail",
+    "Forgotten Skull",
+    "Igrupan's Chicken Coop",
+    "Igrupan's House",
+    "Mage Council",
+    "Mage Outpost",
+    "Magma Chamber",
+    "Matriarch's Lair",
+    "Mystic Marsh",
+    "Odger's Hut",
+    "Plhlegblast Pool",
+    "Ruins of Ashfang",
+    "Scarleton Auction House",
+    "Scarleton Bank",
+    "Scarleton Bazaar",
+    "Scarleton Blacksmith",
+    "Scarleton Minion Shop",
+    "Scarleton Plaza",
+    "Scarleton",
+    "Smoldering Tomb",
+    "Stronghold",
+    "The Bastion",
+    "The Dukedom",
+    "The Wasteland",
+    "Throne Room"
+   ]
+  },
+  {
+   "name": "Crystal Hollows",
+   "page": "Crystal Hollows",
+   "island": null,
+   "mobs": [
+    "Kalhuiki Youngling",
+    "Kalhuiki Tribe Member",
+    "Kalhuiki Elder",
+    "Sludge",
+    "Key Guardian",
+    "Butterfly",
+    "Yog",
+    "Blaze",
+    "Bal",
+    "Scatha",
+    "Worm",
+    "Automaton",
+    "Grunt",
+    "Executive Sebastian",
+    "Executive Wendy",
+    "Executive Viper",
+    "Boss Corleone",
+    "Thyst",
+    "Sneaky Creeper",
+    "Lapis Zombie",
+    "Redstone Pigman",
+    "Emerald Slime",
+    "Miner Zombie",
+    "Miner Skeleton",
+    "Goblins",
+    "Water Worm",
+    "Poisoned Water Worm",
+    "Flaming Worm",
+    "Abyssal Miner",
+    "Lava Blaze",
+    "Lava Pigman"
+   ],
+   "sublocations": [
+    "Jungle",
+    "Jungle Temple",
+    "Mithril Deposits",
+    "Mines of Divan",
+    "Goblin Holdout",
+    "Goblin Queen's Den",
+    "Precursor Remnants",
+    "Lost Precursor City",
+    "Crystal Nucleus",
+    "Magma Fields",
+    "Khazad-dûm",
+    "Fairy Grotto"
+   ]
+  },
+  {
+   "name": "Crystal Nucleus",
+   "page": "Crystal Nucleus",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Cult of the Fallen Star",
+   "page": "Cult of the Fallen Star",
+   "island": "Cliffside Veins",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Dark Auction",
+   "page": "Dark Auction",
+   "island": "Wilderness",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Dark Thicket",
+   "page": "Dark Thicket",
+   "island": "The Park",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Deep Caverns",
+   "page": "Deep Caverns",
+   "island": null,
+   "mobs": [
+    "Emerald Slime",
+    "Lapis Zombie",
+    "Miner Skeleton",
+    "Miner Zombie",
+    "Redstone Pigman",
+    "Sneaky Creeper"
+   ],
+   "sublocations": [
+    "Gunpowder Mines",
+    "Lapis Quarry",
+    "Pigmen's Den",
+    "Slimehill",
+    "Diamond Reserve",
+    "Obsidian Sanctuary",
+    "Dwarven Mines"
+   ]
+  },
+  {
+   "name": "Desert Mountain",
+   "page": "Desert Mountain",
+   "island": "Mushroom Desert",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Desert Settlement",
+   "page": "Desert Settlement",
+   "island": "Mushroom Desert",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Diamond Reserve",
+   "page": "Diamond Reserve",
+   "island": "Deep Caverns",
+   "mobs": [
+    "Miner Zombie",
+    "Miner Skeleton"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Divan's Gateway",
+   "page": "Divan's Gateway",
+   "island": "Dwarven Mines",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Dive-Ember Pass",
+   "page": "Dive-Ember Pass",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Dojo",
+   "page": "Dojo",
+   "island": "Crimson Isle",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Dolphin Trainer",
+   "page": "Dolphin Trainer",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Dragon's Lair (Crystal Hollows)",
+   "page": "Dragon's Lair (Crystal Hollows)",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Dragon's Lair (Galatea)",
+   "page": "Dragon's Lair (Galatea)",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Dragon's Nest",
+   "page": "Dragon's Nest",
+   "island": null,
+   "mobs": [
+    "Zealot",
+    "Watcher",
+    "Obsidian Defender",
+    "Endermite",
+    "Ender Dragon",
+    "Endstone Protector"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Dragontail",
+   "page": "Dragontail",
+   "island": "Crimson Isle",
+   "mobs": [
+    "Barbarian Guard"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Dragontail Auction House",
+   "page": "Dragontail Auction House",
+   "island": "Dragontail",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Dragontail Bank",
+   "page": "Dragontail Bank",
+   "island": "Crimson Isle",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Dragontail Blacksmith",
+   "page": "Dragontail Blacksmith",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Dragontail Townsquare",
+   "page": "Dragontail Townsquare",
+   "island": "Crimson Isle",
+   "mobs": [
+    "Barbarian Guard"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Dreadfarm",
+   "page": "Dreadfarm",
+   "island": "Rift Dimension",
+   "mobs": [
+    "Chicken (Rift);Chicken",
+    "Not Chicken",
+    "Volt"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Driptoad Delve",
+   "page": "Driptoad Delve",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Driptoad Pass",
+   "page": "Driptoad Pass",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Drowned Reliquary",
+   "page": "Drowned Reliquary",
+   "island": "Moonglade Marsh",
+   "mobs": [
+    "Tidetot",
+    "Hydrospear",
+    "Seacurse"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Dungeon Hub",
+   "page": "Dungeon Hub",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Dwarven Base Camp",
+   "page": "Dwarven Base Camp",
+   "island": "Dwarven Mines",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Dwarven Mines",
+   "page": "Dwarven Mines",
+   "island": "Deep Caverns",
+   "mobs": [
+    "Goblin",
+    "Knifethrower",
+    "Fireslinger",
+    "Murderlover",
+    "Weakling",
+    "Pitfighter",
+    "Superprotectron",
+    "Ice Walker",
+    "Golden Goblin",
+    "Powder Ghast",
+    "Star Sentry",
+    "Treasure Hoarder",
+    "Ghost"
+   ],
+   "sublocations": [
+    "The Forge",
+    "Forge Basin",
+    "Palace Bridge",
+    "Royal Palace",
+    "Aristocrat Passage",
+    "Hanging Court",
+    "Divan's Gateway",
+    "Far Reserve",
+    "Goblin Burrows",
+    "Miner's Guild",
+    "Great Ice Wall",
+    "The Mist",
+    "Abandoned Quarry",
+    "Grand Library",
+    "Barracks of Heroes",
+    "Dwarven Village",
+    "The Lift",
+    "Royal Quarters",
+    "Lava Springs",
+    "Cliffside Veins",
+    "Rampart's Quarry",
+    "Upper Mines",
+    "Royal Mines"
+   ]
+  },
+  {
+   "name": "Dwarven Tavern",
+   "page": "Dwarven Tavern",
+   "island": "Dwarven Village",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Dwarven Village",
+   "page": "Dwarven Village",
+   "island": "Dwarven Mines",
+   "mobs": [],
+   "sublocations": [
+    "Dwarven Tavern"
+   ]
+  },
+  {
+   "name": "Déjà Vu Alley",
+   "page": "Déjà Vu Alley",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Einary's Emporium",
+   "page": "Einary's Emporium",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Election Room",
+   "page": "Election Room",
+   "island": "Community Center",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Empty Bank",
+   "page": "Empty Bank",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Enigma's Crib",
+   "page": "Enigma's Crib",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Event Stand",
+   "page": "Event Stand",
+   "island": "Village",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Evergreen Plateau",
+   "page": "Evergreen Plateau",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Fairy Grotto",
+   "page": "Fairy Grotto",
+   "island": "Crystal Hollows",
+   "mobs": [
+    "Butterfly"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Fairy Souls",
+   "page": "Fairy Souls",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Fairylosophy Tower",
+   "page": "Fairylosophy Tower",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Far Reserve",
+   "page": "Far Reserve",
+   "island": "Dwarven Mines",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Farm",
+   "page": "Farm",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Farmhouse",
+   "page": "Farmhouse",
+   "island": "Hub",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Fashion Shop",
+   "page": "Fashion Shop",
+   "island": "Village",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Fisherman's Hut",
+   "page": "Fisherman's Hut",
+   "island": "Near Fishing Outpost and Wilderness",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Fishing Outpost",
+   "page": "Fishing Outpost",
+   "island": "Hub Island",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Floating Islands",
+   "page": "Floating Islands",
+   "island": "Next to the Forest",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Flower House",
+   "page": "Flower House",
+   "island": "Village",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Foraging Camp",
+   "page": "Foraging Camp",
+   "island": "Hub Island",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Forest",
+   "page": "Forest",
+   "island": "Hub",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Forest Temple",
+   "page": "Forest Temple",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Forge Basin",
+   "page": "Forge Basin",
+   "island": "Dwarven Mines",
+   "mobs": [
+    "Powder Ghast"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Forgotten Skull",
+   "page": "Forgotten Skull",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Fossil Research Center",
+   "page": "Fossil Research Center",
+   "island": "Dwarven Mines",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Fusion House",
+   "page": "Fusion House",
+   "island": "Tangleburg",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Galatea",
+   "page": "Galatea",
+   "island": null,
+   "mobs": [
+    "Phanpyre",
+    "Phanflare",
+    "Dreadwing",
+    "Chillblade",
+    "Chillshot",
+    "Bogged",
+    "Ent",
+    "Loch Emperor",
+    "Tadgang",
+    "Tidetot",
+    "Stridersurfer",
+    "Wetwing",
+    "Seacurse",
+    "Hydrospear",
+    "Azure",
+    "Cod",
+    "Salmon",
+    "Birries",
+    "Coralot",
+    "Joydive",
+    "Lumisquid",
+    "Mossybit",
+    "Shellwise",
+    "Spike",
+    "Bambuleaf",
+    "Mochibear",
+    "Hideonleaf"
+   ],
+   "sublocations": [
+    "Moonglade Marsh",
+    "Torrhus Canyon",
+    "Lunarise"
+   ]
+  },
+  {
+   "name": "Gary's Shack",
+   "page": "Gary's Shack",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Glacial Cave",
+   "page": "Glacial Cave",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Glacite Mineshafts",
+   "page": "Glacite Mineshafts",
+   "island": null,
+   "mobs": [
+    "Glacite Bowman",
+    "Glacite Caver",
+    "Glacite Mage",
+    "Glacite Mutt",
+    "Littlefoot"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Glacite Tunnels",
+   "page": "Glacite Tunnels",
+   "island": "Dwarven Mines",
+   "mobs": [],
+   "sublocations": [
+    "Grandpa Wolf's Cave",
+    "Great Glacite Lake"
+   ]
+  },
+  {
+   "name": "Glowing Mushroom Cave",
+   "page": "Glowing Mushroom Cave",
+   "island": "Mushroom Desert",
+   "mobs": [
+    "Mooshroom"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Goblin Burrows",
+   "page": "Goblin Burrows",
+   "island": "Far Reserve",
+   "mobs": [
+    "Goblin",
+    "Knifethrower",
+    "Fireslinger"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Goblin Holdout",
+   "page": "Goblin Holdout",
+   "island": "Crystal Hollows",
+   "mobs": [
+    "Goblin"
+   ],
+   "sublocations": [
+    "Goblin Queen's Den"
+   ]
+  },
+  {
+   "name": "Goblin Queen's Den",
+   "page": "Goblin Queen's Den",
+   "island": "Crystal Hollows",
+   "mobs": [
+    "Goblin"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Gold Mine",
+   "page": "Gold Mine",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Golden Dante Statue",
+   "page": "Golden Dante Statue",
+   "island": "Village",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Grandma's House",
+   "page": "Grandma's House",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Grandpa Wolf's Cave",
+   "page": "Grandpa Wolf's Cave",
+   "island": "Glacite Tunnels",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Gravel Mines",
+   "page": "Gravel Mines",
+   "island": null,
+   "mobs": [
+    "Gravel Skeleton",
+    "Skeleton"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Graveyard",
+   "page": "Graveyard",
+   "island": "Hub Island",
+   "mobs": [
+    "Graveyard Zombie",
+    "Zombie Villager",
+    "Crypt Ghoul",
+    "Golden Ghoul"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Great Beanstalk",
+   "page": "Great Beanstalk",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Great Glacite Lake",
+   "page": "Great Glacite Lake",
+   "island": "Dwarven Mines",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Great Ice Wall",
+   "page": "Great Ice Wall",
+   "island": "Dwarven Mines",
+   "mobs": [
+    "Glacite Walker"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Gunpowder Mines",
+   "page": "Gunpowder Mines",
+   "island": "Deep Caverns",
+   "mobs": [
+    "Sneaky Creeper"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Half-Eaten Cave",
+   "page": "Half-Eaten Cave",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Hexatorum",
+   "page": "Hexatorum",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Hot Springs",
+   "page": "Hot Springs",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Howling Cave",
+   "page": "Howling Cave",
+   "island": "The Park",
+   "mobs": [
+    "Pack Spirit",
+    "Soul of the Alpha",
+    "Howling Spirit"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Hub",
+   "page": "Hub",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Hub Crypts",
+   "page": "Hub Crypts",
+   "island": "Hub Island",
+   "mobs": [
+    "Crypt Ghoul",
+    "Golden Ghoul"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Hub Island",
+   "page": "Hub Island",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Hub Villagers",
+   "page": "Hub Villagers",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Hub Well",
+   "page": "Hub Well",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Igrupan's Chicken Coop",
+   "page": "Igrupan's Chicken Coop",
+   "island": "Crimson Isle",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Igrupan's House",
+   "page": "Igrupan's House",
+   "island": "Scarleton",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Infested House",
+   "page": "Infested House",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Ironman's Guild",
+   "page": "Ironman's Guild",
+   "island": "Dwarven Mines",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Jake's House",
+   "page": "Jake's House",
+   "island": "Mushroom Desert",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Jerry Pond",
+   "page": "Jerry Pond",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Jerry's Workshop",
+   "page": "Jerry's Workshop",
+   "island": "Winter Island",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Jungle",
+   "page": "Jungle",
+   "island": "Crystal Hollows",
+   "mobs": [
+    "Key Guardian",
+    "Kalhuiki Elder",
+    "Kalhuiki Tribe Member",
+    "Kalhuiki Youngling",
+    "Sludge",
+    "Thyst"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Jungle Island",
+   "page": "Jungle Island",
+   "island": "The Park",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Jungle Temple",
+   "page": "Jungle Temple",
+   "island": "Crystal Hollows",
+   "mobs": [
+    "Kalhuiki Tribe Member",
+    "Sludge"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Kelpwoven Tunnels",
+   "page": "Kelpwoven Tunnels",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Khazad-dûm",
+   "page": "Khazad-dûm",
+   "island": "Crystal Hollows",
+   "mobs": [
+    "Bal",
+    "Yog|prev_location=Magma Fields"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Kuudra's End",
+   "page": "Kuudra's End",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Kuudra's Hollow",
+   "page": "Kuudra's Hollow",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Lagoon Cave",
+   "page": "Lagoon Cave",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Lagoon Hut",
+   "page": "Lagoon Hut",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Lapis Quarry",
+   "page": "Lapis Quarry",
+   "island": "Deep Caverns",
+   "mobs": [
+    "Lapis Zombie"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Lava Springs",
+   "page": "Lava Springs",
+   "island": "Dwarven Mines",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Leeches Lair",
+   "page": "Leeches Lair",
+   "island": "Rift Dimension",
+   "mobs": [
+    "Leech Alpha",
+    "Leech Swarm",
+    "Leech Supreme"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Library",
+   "page": "Library",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Living Cave",
+   "page": "Living Cave",
+   "island": null,
+   "mobs": [
+    "Autonull"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Living Stillness",
+   "page": "Living Stillness",
+   "island": null,
+   "mobs": [
+    "Frozille"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Locations",
+   "page": "Locations",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Lonely Island",
+   "page": "Lonely Island",
+   "island": "Spruce Woods",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Lonely Terrace",
+   "page": "Lonely Terrace",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Lost Precursor City",
+   "page": "Lost Precursor City",
+   "island": null,
+   "mobs": [
+    "Automaton"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Lunarise",
+   "page": "Lunarise",
+   "island": "Galatea",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Mage Council",
+   "page": "Mage Council",
+   "island": "Crimson Isle",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Mage Outpost",
+   "page": "Mage Outpost",
+   "island": "Crimson Isle",
+   "mobs": [
+    "Fire Mage",
+    "Krondor Necromancer"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Magma Chamber",
+   "page": "Magma Chamber",
+   "island": "Crimson Isle",
+   "mobs": [
+    "Flare",
+    "Magma Boss",
+    "Magma Glare",
+    "Unstable Magma"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Magma Fields",
+   "page": "Magma Fields",
+   "island": "Crystal Hollows",
+   "mobs": [
+    "Yog"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Map (Hub)",
+   "page": "Map (Hub)",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Matriarch's Lair",
+   "page": "Matriarch's Lair",
+   "island": null,
+   "mobs": [
+    "The Matriarch"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Melody's Plateau",
+   "page": "Melody's Plateau",
+   "island": "Savanna Woodland",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Mines of Divan",
+   "page": "Mines of Divan",
+   "island": "Crystal Hollows",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Mining District",
+   "page": "Mining District",
+   "island": "Hub Island",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Minion Shop",
+   "page": "Minion Shop",
+   "island": "Crimson Isle",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Mirrorverse",
+   "page": "Mirrorverse",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Mithril Deposits",
+   "page": "Mithril Deposits",
+   "island": "Crystal Hollows",
+   "mobs": [
+    "Grunt",
+    "Executive Wendy",
+    "Executive Sebastian",
+    "Executive Viper",
+    "Boss Corleone"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Moonglade Marsh",
+   "page": "Moonglade Marsh",
+   "island": "Galatea",
+   "mobs": [
+    "Phanpyre",
+    "Phanflare",
+    "Dreadwing",
+    "Chillblade",
+    "Chillshot",
+    "Bogged",
+    "Ent",
+    "Loch Emperor",
+    "Tadgang",
+    "Tidetot",
+    "Stridersurfer",
+    "Wetwing",
+    "Seacurse",
+    "Hydrospear",
+    "Azure",
+    "Cod",
+    "Salmon",
+    "Birries",
+    "Coralot",
+    "Joydive",
+    "Lumisquid",
+    "Mossybit",
+    "Shellwise",
+    "Spike",
+    "Bambuleaf",
+    "Mochibear",
+    "Hideonleaf"
+   ],
+   "sublocations": [
+    "Ancient Ruins",
+    "Bubbleboost Column",
+    "Dive-Ember Pass",
+    "Driptoad Delve",
+    "Driptoad Pass",
+    "Dragon's Lair (Galatea)",
+    "Drowned Reliquary",
+    "Evergreen Plateau",
+    "Forest Temple",
+    "Fusion House",
+    "Kelpwoven Tunnels",
+    "Moonglade's Edge",
+    "Murkwater Depths",
+    "Murkwater Loch",
+    "Murkwater Outpost",
+    "Murkwater Shallows",
+    "North Reaches",
+    "North Wetlands",
+    "Red House",
+    "Reefguard Pass",
+    "Side-Ember Way",
+    "South Reaches",
+    "South Wetlands",
+    "Squid Cave",
+    "Stride-Ember Fissure",
+    "SwampCut Inc.",
+    "Tangleburg's Path",
+    "Tangleburg",
+    "Tangleburg Library",
+    "Tangleburg Bank",
+    "Tomb Floodway",
+    "Tranquil Pass",
+    "Tranquility Sanctum",
+    "Verdant Summit",
+    "West Reaches",
+    "Westbound Wetlands",
+    "Wyrmgrove Tomb"
+   ]
+  },
+  {
+   "name": "Moonglade's Edge",
+   "page": "Moonglade's Edge",
+   "island": null,
+   "mobs": [
+    "Verdant",
+    "Azure",
+    "Coralot"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Mount Jerry",
+   "page": "Mount Jerry",
+   "island": "Winter Island",
+   "mobs": [
+    "Liquid Hot Magma",
+    "Magma Cube"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Mountain",
+   "page": "Mountain",
+   "island": "Hub Island",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Mountaintop",
+   "page": "Mountaintop",
+   "island": "Rift Dimension",
+   "mobs": [
+    "Puff",
+    "Sun Gecko"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Murder House",
+   "page": "Murder House",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Murkwater Depths",
+   "page": "Murkwater Depths",
+   "island": null,
+   "mobs": [
+    "Verdant",
+    "Azure",
+    "Cod",
+    "Salmon",
+    "Birries",
+    "Coralot",
+    "Shellwise",
+    "Joydive",
+    "Spike"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Murkwater Loch",
+   "page": "Murkwater Loch",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Murkwater Outpost",
+   "page": "Murkwater Outpost",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Murkwater Shallows",
+   "page": "Murkwater Shallows",
+   "island": null,
+   "mobs": [
+    "Verdant",
+    "Azure",
+    "Cod",
+    "Salmon",
+    "Birries",
+    "Coralot",
+    "Shellwise",
+    "Joydive",
+    "Spike"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Museum",
+   "page": "Museum",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Mushroom Desert",
+   "page": "Mushroom Desert",
+   "island": "The Farming Islands",
+   "mobs": [
+    "Rabbit",
+    "Sheep",
+    "Mooshroom"
+   ],
+   "sublocations": [
+    "Desert Settlement",
+    "Treasure Hunter Camp",
+    "Oasis",
+    "Mushroom Gorge",
+    "Glowing Mushroom Cave",
+    "Overgrown Mushroom Cave",
+    "Jake's House",
+    "Shepherds Keep",
+    "Trappers Den"
+   ]
+  },
+  {
+   "name": "Mushroom Gorge",
+   "page": "Mushroom Gorge",
+   "island": "Mushroom Desert",
+   "mobs": [
+    "Mooshroom"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Mystic Marsh",
+   "page": "Mystic Marsh",
+   "island": null,
+   "mobs": [
+    "Mushroom Bull",
+    "Exe"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "North Reaches",
+   "page": "North Reaches",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "North Wetlands",
+   "page": "North Wetlands",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Oasis",
+   "page": "Oasis",
+   "island": "Mushroom Desert",
+   "mobs": [
+    "Sheep",
+    "Rabbit",
+    "Oasis Sheep",
+    "Oasis Rabbit"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Obsidian Sanctuary",
+   "page": "Obsidian Sanctuary",
+   "island": "Deep Caverns",
+   "mobs": [
+    "Miner Zombie",
+    "Miner Skeleton"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Odger's Hut",
+   "page": "Odger's Hut",
+   "island": "Crimson Isle",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Official Buildings",
+   "page": "Official Buildings",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Otherside",
+   "page": "Otherside",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Oubliette",
+   "page": "Oubliette",
+   "island": "Rift Dimension",
+   "mobs": [
+    "Oubliette Guard"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Overgrown Mushroom Cave",
+   "page": "Overgrown Mushroom Cave",
+   "island": "Mushroom Desert",
+   "mobs": [
+    "Mooshroom"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Personal Vault",
+   "page": "Personal Vault",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Pet Care",
+   "page": "Pet Care",
+   "island": "Village",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Photon Pathway",
+   "page": "Photon Pathway",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Pigmen's Den",
+   "page": "Pigmen's Den",
+   "island": "Deep Caverns",
+   "mobs": [
+    "Redstone Pigman"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Plhlegblast Pool",
+   "page": "Plhlegblast Pool",
+   "island": "Crimson Isle",
+   "mobs": [
+    "Plhlegblast"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Precursor Remnants",
+   "page": "Precursor Remnants",
+   "island": "Crystal Hollows",
+   "mobs": [
+    "Automaton"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Prison of the Bereft",
+   "page": "Prison of the Bereft",
+   "island": "Hub Island",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Private Island",
+   "page": "Private Island",
+   "island": null,
+   "mobs": [
+    "Zombie",
+    "Skeleton",
+    "Spider",
+    "Creeper",
+    "Enderman",
+    "Witch",
+    "Cow",
+    "Pig",
+    "Chicken",
+    "Sheep",
+    "Horse",
+    "Bat"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Pumpgrotto",
+   "page": "Pumpgrotto",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Rabbit House",
+   "page": "Rabbit House",
+   "island": "Mountain",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Raffle Box",
+   "page": "Raffle Box",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Rampart's Quarry",
+   "page": "Rampart's Quarry",
+   "island": "Dwarven Mines",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Red House",
+   "page": "Red House",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Reefguard Pass",
+   "page": "Reefguard Pass",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Reflective Pond",
+   "page": "Reflective Pond",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Regalia Room",
+   "page": "Regalia Room",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Rift Dimension",
+   "page": "Rift Dimension",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Rift Gallery",
+   "page": "Rift Gallery",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Rift Gallery Entrance",
+   "page": "Rift Gallery Entrance",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Rose's End",
+   "page": "Rose's End",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Royal Mines",
+   "page": "Royal Mines",
+   "island": "Dwarven Mines",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Royal Palace",
+   "page": "Royal Palace",
+   "island": "Dwarven Mines",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Royal Quarters",
+   "page": "Royal Quarters",
+   "island": "Royal Palace",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Ruins",
+   "page": "Ruins",
+   "island": "Hub Island",
+   "mobs": [
+    "Wolf",
+    "Old Wolf"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Ruins of Ashfang",
+   "page": "Ruins of Ashfang",
+   "island": null,
+   "mobs": [
+    "Ashfang"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Savanna Woodland",
+   "page": "Savanna Woodland",
+   "island": "The Park",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Scarleton",
+   "page": "Scarleton",
+   "island": "Crimson Isle",
+   "mobs": [
+    "Mage Guard"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Scarleton Auction House",
+   "page": "Scarleton Auction House",
+   "island": "Scarleton",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Scarleton Bank",
+   "page": "Scarleton Bank",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Scarleton Blacksmith",
+   "page": "Scarleton Blacksmith",
+   "island": "Crimson Isle",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Scarleton Minion Shop",
+   "page": "Scarleton Minion Shop",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Scarleton Plaza",
+   "page": "Scarleton Plaza",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Sewer",
+   "page": "Sewer",
+   "island": "Hub Island",
+   "mobs": [
+    "Rat"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Shen's Auction",
+   "page": "Shen's Auction",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Shepherd's Keep",
+   "page": "Shepherd's Keep",
+   "island": "Mushroom Desert",
+   "mobs": [
+    "Sheep"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Sherry's Showroom",
+   "page": "Sherry's Showroom",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Shifted Tavern",
+   "page": "Shifted Tavern",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Shops",
+   "page": "Shops",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Side-Ember Way",
+   "page": "Side-Ember Way",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Slime Launcher",
+   "page": "Slime Launcher",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Slimehill",
+   "page": "Slimehill",
+   "island": "Deep Caverns",
+   "mobs": [
+    "Emerald Slime"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Smoldering Tomb",
+   "page": "Smoldering Tomb",
+   "island": null,
+   "mobs": [
+    "Smoldering Blaze",
+    "Millennia-Aged Blaze"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Snow Cannon",
+   "page": "Snow Cannon",
+   "island": "Jerry's Workshop",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Snowball Fight Cave",
+   "page": "Snowball Fight Cave",
+   "island": "Winter Island",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Soul Cave",
+   "page": "Soul Cave",
+   "island": "The Park",
+   "mobs": [
+    "Pack Spirit",
+    "Soul of the Alpha",
+    "Howling Spirit"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "South Reaches",
+   "page": "South Reaches",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "South Wetlands",
+   "page": "South Wetlands",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Spider Mound",
+   "page": "Spider Mound",
+   "island": null,
+   "mobs": [
+    "Brood Mother",
+    "Cave Spider",
+    "Dasher Spider",
+    "Jockey Skeleton",
+    "Silverfish",
+    "Spider Jockey",
+    "Splitter Spider",
+    "Voracious Spider",
+    "Weaver Spider"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Spider's Den",
+   "page": "Spider's Den",
+   "island": null,
+   "mobs": [
+    "Arachne",
+    "Splitter Spider",
+    "Weaver Spider",
+    "Voracious Spider",
+    "Spider Jockey",
+    "Dasher Spider",
+    "Broodmother",
+    "Skeleton",
+    "Rain Slime",
+    "Toxic Rain Slime"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Spirit Cave",
+   "page": "Spirit Cave",
+   "island": "The Park",
+   "mobs": [
+    "Pack Spirit",
+    "Soul of the Alpha",
+    "Howling Spirit"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Spruce Woods",
+   "page": "Spruce Woods",
+   "island": "The Park",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Squid Cave",
+   "page": "Squid Cave",
+   "island": null,
+   "mobs": [
+    "Lumisquid"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Stillgore Château",
+   "page": "Stillgore Château",
+   "island": null,
+   "mobs": [
+    "Fledgling",
+    "Splatter",
+    "Thrall"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Stride-Ember Fissure",
+   "page": "Stride-Ember Fissure",
+   "island": null,
+   "mobs": [
+    "Stridersurfer"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Stronghold",
+   "page": "Stronghold",
+   "island": "Crimson Isle",
+   "mobs": [
+    "Bezal",
+    "Bladesoul",
+    "Blaze",
+    "Cinderbat",
+    "Mutated Blaze",
+    "Wither Skeleton",
+    "Wither Spectre"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Sunken Jerry Pond",
+   "page": "Sunken Jerry Pond",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "SwampCut Inc.",
+   "page": "SwampCut Inc.",
+   "island": "Tangleburg",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Tangleburg",
+   "page": "Tangleburg",
+   "island": "Galatea",
+   "mobs": [],
+   "sublocations": [
+    "Tangleburg's Path"
+   ]
+  },
+  {
+   "name": "Tangleburg Bank",
+   "page": "Tangleburg Bank",
+   "island": "Tangleburg",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Tangleburg Library",
+   "page": "Tangleburg Library",
+   "island": "Tangleburg",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Tangleburg's Path",
+   "page": "Tangleburg's Path",
+   "island": "Galatea",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Tavern",
+   "page": "Tavern",
+   "island": "Graveyard",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Taylor's",
+   "page": "Taylor's",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Taylor's Shop",
+   "page": "Taylor's Shop",
+   "island": "Village",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Terry's Shack",
+   "page": "Terry's Shack",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Thaumaturgist",
+   "page": "Thaumaturgist (Zone)",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "The Barn",
+   "page": "The Barn",
+   "island": "The Farming Islands",
+   "mobs": [
+    "Cow",
+    "Pig",
+    "Chicken"
+   ],
+   "sublocations": [
+    "Windmill"
+   ]
+  },
+  {
+   "name": "The Bastion",
+   "page": "The Bastion",
+   "island": "Crimson Isle",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "The Bastion",
+   "page": "The Bastion (Rift)",
+   "island": "Rift Dimension",
+   "mobs": [
+    "Barking Wolf"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "The Dukedom",
+   "page": "The Dukedom",
+   "island": null,
+   "mobs": [
+    "Barbarian Duke X"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "The End",
+   "page": "The End",
+   "island": "West from Spider's Den",
+   "mobs": [
+    "Enderman",
+    "Endermite",
+    "Zealot",
+    "Zealot Bruiser",
+    "Obsidian Defender",
+    "Seer",
+    "Voidling Fanatic",
+    "Voidling Extremist"
+   ],
+   "sublocations": [
+    "Dragon's Nest",
+    "Void Sepulture",
+    "Void Slate",
+    "Zealot Bruiser Hideout"
+   ]
+  },
+  {
+   "name": "The Farming Islands",
+   "page": "The Farming Islands",
+   "island": null,
+   "mobs": [],
+   "sublocations": [
+    "The Barn",
+    "Mushroom Desert"
+   ]
+  },
+  {
+   "name": "The Forge",
+   "page": "The Forge",
+   "island": "Dwarven Mines",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "The Garden",
+   "page": "The Garden",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "The Lift",
+   "page": "The Lift",
+   "island": "Dwarven Mines",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "The Mist",
+   "page": "The Mist",
+   "island": "Dwarven Mines",
+   "mobs": [
+    "Ghost"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "The Park",
+   "page": "The Park",
+   "island": null,
+   "mobs": [
+    "Pack Spirit",
+    "Howling Spirit",
+    "Soul of the Alpha"
+   ],
+   "sublocations": [
+    "Birch Park",
+    "Spruce Woods",
+    "Viking Longhouse",
+    "Dark Thicket",
+    "Trials of Fire",
+    "Howling Cave",
+    "Savanna Woodland",
+    "Melody's Plateau",
+    "Soul Cave",
+    "Jungle Island",
+    "Spirit Cave"
+   ]
+  },
+  {
+   "name": "The People's Voting",
+   "page": "The People's Voting",
+   "island": "Community Center",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "The Vents",
+   "page": "The Vents",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "The Wasteland",
+   "page": "The Wasteland",
+   "island": "Crimson Isle",
+   "mobs": [
+    "Dive Ghast"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Throne Room",
+   "page": "Throne Room",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Time Chamber",
+   "page": "Time Chamber",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Tomb Floodway",
+   "page": "Tomb Floodway",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Torrhus Canyon",
+   "page": "Torrhus Canyon",
+   "island": "Galatea",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Trade Center",
+   "page": "Trade Center",
+   "island": "Village",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Tranquil Pass",
+   "page": "Tranquil Pass",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Tranquility Sanctum",
+   "page": "Tranquility Sanctum",
+   "island": null,
+   "mobs": [
+    "Mochibear",
+    "Bambuleaf"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Trapper's Den",
+   "page": "Trapper's Den",
+   "island": "Mushroom Desert",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Treasure Hunter Camp",
+   "page": "Treasure Hunter Camp",
+   "island": "Mushroom Desert",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Trial Grounds",
+   "page": "Trial Grounds",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Trials of Fire",
+   "page": "Trials of Fire",
+   "island": "The Park",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Underground Lab",
+   "page": "Underground Lab",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Unincorporated",
+   "page": "Unincorporated",
+   "island": null,
+   "mobs": [
+    "Skeleton"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Upper Mines",
+   "page": "Upper Mines",
+   "island": "Dwarven Mines",
+   "mobs": [
+    "Treasure Hoarder"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Verdant Summit",
+   "page": "Verdant Summit",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Viking Longhouse",
+   "page": "Viking Longhouse",
+   "island": "Spruce Woods",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Village",
+   "page": "Village",
+   "island": "Hub Island",
+   "mobs": [],
+   "sublocations": [
+    "Bank",
+    "Bazaar Alley",
+    "Auction House",
+    "Community Center",
+    "Library",
+    "Fashion Shop",
+    "Pet Care",
+    "Farmhouse",
+    "Builder's House",
+    "Flower House"
+   ]
+  },
+  {
+   "name": "Village Plaza",
+   "page": "Village Plaza",
+   "island": "Rift Dimension",
+   "mobs": [
+    "Scribe",
+    "Temporal Pillar"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Void Sepulture",
+   "page": "Void Sepulture",
+   "island": "The End",
+   "mobs": [
+    "voidling fanatic",
+    "voidling extremist"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Void Slate",
+   "page": "Void Slate",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Walk of Fame",
+   "page": "Walk of Fame",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Weaponsmith",
+   "page": "Weaponsmith (Zone)",
+   "island": "Village",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "West Reaches",
+   "page": "West Reaches",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "West Village",
+   "page": "West Village",
+   "island": "Rift Dimension",
+   "mobs": [
+    "Shadow"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Westbound Wetlands",
+   "page": "Westbound Wetlands",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Wilderness",
+   "page": "Wilderness",
+   "island": "Hub Island",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Windmill",
+   "page": "Windmill",
+   "island": "The Barn",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Wizard Brawl",
+   "page": "Wizard Brawl",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Wizard Tower",
+   "page": "Wizard Tower",
+   "island": "Hub Island",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Wizard Tower",
+   "page": "Wizard Tower (Rift)",
+   "island": null,
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Wizardman Bureau",
+   "page": "Wizardman Bureau",
+   "island": "Rift Dimension",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Woods Race",
+   "page": "Woods Race",
+   "island": "Spruce Woods",
+   "mobs": [],
+   "sublocations": []
+  },
+  {
+   "name": "Wyld Woods",
+   "page": "Wyld Woods",
+   "island": "Rift Dimension",
+   "mobs": [
+    "Argofay Branchstrutter",
+    "Larva",
+    "Odonata",
+    "Shy"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Wyrmgrove Tomb",
+   "page": "Wyrmgrove Tomb",
+   "island": null,
+   "mobs": [
+    "Chillshot",
+    "Chillblade"
+   ],
+   "sublocations": []
+  },
+  {
+   "name": "Zealot Bruiser Hideout",
+   "page": "Zealot Bruiser Hideout",
+   "island": "The End",
+   "mobs": [
+    "Zealot Bruiser"
+   ],
+   "sublocations": []
+  }
+ ],
+ "seaCreatures": [
+  {
+   "name": "Abyssal Miner",
+   "page": "Abyssal Miner",
+   "locations": [
+    "Crystal Hollows",
+    "Jungle",
+    "Mithril Deposits",
+    "Precursor Remnants"
+   ],
+   "fluid": "water"
+  },
+  {
+   "name": "Agarimoo",
+   "page": "Agarimoo",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Alligator",
+   "page": "Alligator",
+   "locations": [
+    "Backwater Bayou"
+   ],
+   "fluid": "water"
+  },
+  {
+   "name": "Baby Magma Slug",
+   "page": "Baby Magma Slug",
+   "locations": [],
+   "fluid": null
+  },
+  {
+   "name": "Bayou Sludge",
+   "page": "Bayou Sludge",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Blue Ringed Octopus",
+   "page": "Blue Ringed Octopus",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Blue Shark",
+   "page": "Blue Shark",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Bogged",
+   "page": "Bogged",
+   "locations": [
+    "Galatea"
+   ],
+   "fluid": null
+  },
+  {
+   "name": "Carrot King",
+   "page": "Carrot King",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Catfish",
+   "page": "Catfish",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Deep Sea Protector",
+   "page": "Deep Sea Protector",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Ent",
+   "page": "Ent",
+   "locations": [
+    "Galatea"
+   ],
+   "fluid": null
+  },
+  {
+   "name": "Fiery Scuttler",
+   "page": "Fiery Scuttler",
+   "locations": [
+    "Crimson Isle"
+   ],
+   "fluid": "lava"
+  },
+  {
+   "name": "Fire Eel",
+   "page": "Fire Eel",
+   "locations": [
+    "Crimson Isle"
+   ],
+   "fluid": "lava"
+  },
+  {
+   "name": "Frog Man",
+   "page": "Frog Man",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Frosty (mob)",
+   "page": "Frosty (mob)",
+   "locations": [
+    "Jerry's Workshop"
+   ],
+   "fluid": null
+  },
+  {
+   "name": "Frozen Steve",
+   "page": "Frozen Steve",
+   "locations": [
+    "Jerry's Workshop"
+   ],
+   "fluid": null
+  },
+  {
+   "name": "Great White Shark",
+   "page": "Great White Shark",
+   "locations": [],
+   "fluid": null
+  },
+  {
+   "name": "Grim Reaper",
+   "page": "Grim Reaper",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Grinch",
+   "page": "Grinch",
+   "locations": [
+    "Jerry's Workshop"
+   ],
+   "fluid": null
+  },
+  {
+   "name": "Guardian Defender",
+   "page": "Guardian Defender",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Lava Flame",
+   "page": "Lava Flame",
+   "locations": [
+    "Crimson Isle"
+   ],
+   "fluid": "lava"
+  },
+  {
+   "name": "Lava Leech",
+   "page": "Lava Leech",
+   "locations": [],
+   "fluid": "lava"
+  },
+  {
+   "name": "Lord Jawbus",
+   "page": "Lord Jawbus",
+   "locations": [
+    "Crimson Isle"
+   ],
+   "fluid": "lava"
+  },
+  {
+   "name": "Magma Slug",
+   "page": "Magma Slug",
+   "locations": [
+    "Crimson Isle"
+   ],
+   "fluid": "lava"
+  },
+  {
+   "name": "Moogma",
+   "page": "Moogma",
+   "locations": [
+    "Crimson Isle"
+   ],
+   "fluid": "lava"
+  },
+  {
+   "name": "Nessie",
+   "page": "Nessie",
+   "locations": [
+    "Galatea"
+   ],
+   "fluid": "water"
+  },
+  {
+   "name": "Night Squid",
+   "page": "Night Squid",
+   "locations": [],
+   "fluid": null
+  },
+  {
+   "name": "Nightmare",
+   "page": "Nightmare",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Nurse Shark",
+   "page": "Nurse Shark",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Nutcracker (mob)",
+   "page": "Nutcracker (mob)",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Oasis Rabbit",
+   "page": "Oasis Rabbit",
+   "locations": [
+    "Oasis"
+   ],
+   "fluid": "water"
+  },
+  {
+   "name": "Oasis Sheep",
+   "page": "Oasis Sheep",
+   "locations": [
+    "Oasis"
+   ],
+   "fluid": "water"
+  },
+  {
+   "name": "Phantom Fisher",
+   "page": "Phantom Fisher",
+   "locations": [],
+   "fluid": null
+  },
+  {
+   "name": "Plhlegblast",
+   "page": "Plhlegblast",
+   "locations": [
+    "Crimson Isle",
+    "Plhlegblast Pool"
+   ],
+   "fluid": "lava"
+  },
+  {
+   "name": "Pyroclastic Worm",
+   "page": "Pyroclastic Worm",
+   "locations": [
+    "Crimson Isle"
+   ],
+   "fluid": "lava"
+  },
+  {
+   "name": "Ragnarok",
+   "page": "Ragnarok",
+   "locations": [
+    "Crimson Isle"
+   ],
+   "fluid": null
+  },
+  {
+   "name": "Reindrake",
+   "page": "Reindrake",
+   "locations": [
+    "Jerry's Workshop"
+   ],
+   "fluid": "water"
+  },
+  {
+   "name": "Rider of the Deep",
+   "page": "Rider of the Deep",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Scarecrow",
+   "page": "Scarecrow",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Sea Archer",
+   "page": "Sea Archer",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Sea Guardian",
+   "page": "Sea Guardian",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Sea Leech",
+   "page": "Sea Leech",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Sea Walker",
+   "page": "Sea Walker",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Sea Witch",
+   "page": "Sea Witch",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Squid",
+   "page": "Squid",
+   "locations": [
+    "The Park"
+   ],
+   "fluid": "water"
+  },
+  {
+   "name": "Tadgang",
+   "page": "Tadgang",
+   "locations": [
+    "Galatea"
+   ],
+   "fluid": null
+  },
+  {
+   "name": "Taurus",
+   "page": "Taurus",
+   "locations": [
+    "Crimson Isle"
+   ],
+   "fluid": "lava"
+  },
+  {
+   "name": "The Loch Emperor",
+   "page": "The Loch Emperor",
+   "locations": [
+    "Galatea"
+   ],
+   "fluid": "water"
+  },
+  {
+   "name": "Thunder",
+   "page": "Thunder",
+   "locations": [
+    "Crimson Isle"
+   ],
+   "fluid": "lava"
+  },
+  {
+   "name": "Tiger Shark",
+   "page": "Tiger Shark",
+   "locations": [],
+   "fluid": null
+  },
+  {
+   "name": "Titanoboa",
+   "page": "Titanoboa",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Trash Gobbler",
+   "page": "Trash Gobbler",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Water Hydra",
+   "page": "Water Hydra",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Werewolf",
+   "page": "Werewolf",
+   "locations": [],
+   "fluid": null
+  },
+  {
+   "name": "Wetwing",
+   "page": "Wetwing",
+   "locations": [
+    "Galatea"
+   ],
+   "fluid": "water"
+  },
+  {
+   "name": "Wiki Tiki",
+   "page": "Wiki Tiki",
+   "locations": [],
+   "fluid": "water"
+  },
+  {
+   "name": "Yeti",
+   "page": "Yeti",
+   "locations": [
+    "Jerry Pond",
+    "Jerry's Workshop"
+   ],
+   "fluid": null
+  }
+ ]
+}

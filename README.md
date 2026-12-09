@@ -24,7 +24,8 @@ Here is what the app can and cannot do right now:
 | ONNX Runtime YOLO detector (YOLOv8/v11 and v5 exports), hot-swapping, versioning | Done. Tested with a tiny ONNX test fixture |
 | Dataset capture/import, labels, boxes, stratified split, YOLO export | Done and tested |
 | Evaluation: confusion matrix, precision/recall/F1/mAP50, FP/FN tracking | Done and tested |
-| JavaFX dashboard: 7 pages | Done |
+| JavaFX dashboard: up to 8 pages | Done |
+| **Location:** scoreboard area and F3 coordinates read from the HUD text, matched to 310 wiki areas, stored with every event | Done. The font reader is tested on a real scoreboard screenshot, but it **knows only 39 characters so far**. Teach it the rest from your own screenshots (see [World and location](#world-and-location)) |
 | Scene classifier support (YOLOv8-cls ONNX, blended into scores) | Done and tested |
 | **A trained SkyBlock model** | **Not included.** A test model trained on wiki screenshots was too biased to ship. See [docs/REAL_WORLD_EVALUATION.md](docs/REAL_WORLD_EVALUATION.md) |
 | **Measured accuracy on real screenshots** | **Poor for the colour rules alone.** They catch only 2% of real mining-location shots (on images held out from tuning). Details in [docs/REAL_WORLD_EVALUATION.md](docs/REAL_WORLD_EVALUATION.md) |
@@ -49,7 +50,7 @@ improves when you collect labelled data, train, and evaluate.
 ## Build and run
 
 ```bash
-mvn clean package                    # compile + run all 89 tests + build the fat jar
+mvn clean package                    # compile + run all 99 tests + build the fat jar
 java -jar target/skyblock-vision-1.0.0-all.jar          # start the dashboard
 
 # or straight from sources
@@ -86,6 +87,9 @@ Use your own recordings the same way: `--source folder:<dir of screenshots>`,
 --resplit                              stratified train/val re-split of the dataset
 --export-yolo <dir>                    export annotations in Ultralytics YOLO format
 --evaluate-dataset                     evaluate on the validation split and store results
+--read-text <image> [--region x,y,w,h] print the HUD text lines read from a screenshot
+--learn-glyphs <labels.json>           teach the font reader from screenshots with known text
+--page <name>                          open the dashboard on a page (e.g. World)
 --config <file>                        config file (default config/config.json)
 --verbose                              debug logging
 ```
@@ -98,6 +102,7 @@ Use your own recordings the same way: `--source folder:<dir of screenshots>`,
 |---|---|
 | **Dashboard** | Live annotated preview, detected activity and confidence, per-frame score per activity, recognised objects, FPS, latency avg/p95, CPU, heap, captured/dropped frames, model status, recognition history and events |
 | **Combat / Fishing / Mining / Farming** (enabled ones only) | Per-frame vs smoothed score chart, feature breakdown (why the score is what it is), objects and events for that activity |
+| **World** | Current area, island and coordinates; what the wiki says lives there; every area visited with its events; a map of events by X/Z; a panel to teach the text reader new characters |
 | **Analytics** | Time per activity (this run and all time), event counts, recent sessions, stored model evaluations |
 | **Dataset** | Capture the current frame with a label, import folders, stratified re-split, export to YOLO, evaluate, rescan and reload models, model version list |
 | **Settings** | Capture, processing, classifier and model settings. Classifier thresholds apply live. Analysis width and worker threads need a restart |
@@ -156,6 +161,43 @@ with `combat_`, `mob_`, `mining_`, `fishing_` or `farming_`.
 
 ---
 
+## World and location
+
+The app learns where things are by **watching while you play**. It never moves your character or
+sends any input.
+
+- **Area:** the scoreboard sidebar shows `⏣ <area>`. The app reads that line with a pixel-exact
+  Minecraft font reader and matches it against 310 locations from the SkyBlock wiki
+  (`config/world/locations.json`, built by `scripts/collect_wiki_locations.py`, CC BY-SA 3.0).
+  The area only changes after two matching readings in a row.
+- **Coordinates:** with the F3 screen open it also reads X/Y/Z (both the modern `XYZ: a / b / c`
+  line and the 1.8.9 `x:` / `y:` / `z:` lines).
+- **Map:** every event (sea creature, bite, kill, boss bar…) is stored with the area, island and
+  coordinates. The **World** page lists the areas you visited with their events and draws a map of
+  the events, plus what the wiki says lives in your current area.
+
+### Teaching the font reader
+
+The Minecraft font is a fixed bitmap font, so the reader matches each character exactly once it has
+seen it. It needs to be shown each character once from a labelled screenshot. Out of the box it
+knows **39 characters**, learned from the one real scoreboard screenshot on the wiki
+(`font/labels/`): digits except 4 are there, and so are `W i n t e r h V l a g w y p x m . : /`,
+`⏣` and the bold title letters. Unknown characters read as `?`. Area matching tolerates a few of
+them, but most area names need more letters.
+
+There are two ways to teach it:
+
+1. **Dashboard:** open **World**, click *Grab current HUD lines*, type what each line really says
+   (`?` for icons) and press *Learn*. It is saved to `font/glyphs.json` straight away.
+2. **Command line:** add screenshots to `font/labels/` with their text in `labels.json` and run
+   `--learn-glyphs font/labels/labels.json`. Check any screenshot with `--read-text shot.png`.
+
+A label whose character count does not match, or that contradicts a character already learned, is
+refused, so a typo cannot corrupt the bank. The reader needs the game at its real resolution:
+screen capture is fine, but scaled or heavily compressed images will not read.
+
+---
+
 ## Training a model
 
 There are two kinds of model. Drop either into `models/`; the app detects which kind it is.
@@ -196,6 +238,7 @@ Aim for hundreds of boxes per class. Vary biome, time of day, resource pack, FOV
 | processing | `analysisWidth`, `workerThreads`, `slowFrameMillis`, `previewEnabled`, `previewWidth`, `templatesDir`, `templateThreshold` | Resolution and parallelism |
 | classifier | `windowSize`, `minConfidence`, `ambiguityMargin`, `switchFrames`, `idleThreshold`, `idleMotionThreshold` | Temporal decision rule |
 | model | `modelsDir`, `activeModel`, `confidenceThreshold`, `nmsIouThreshold`, `intraOpThreads` | ONNX detector |
+| location | `enabled`, `everyNFrames`, `glyphBank`, `catalog`, `scoreboardRegion`, `debugRegion`, `minAreaSimilarity`, `confirmReadings` | Reading the area and coordinates from the HUD text |
 | storage | `databasePath`, `datasetDir`, `persistEveryNFrames` | SQLite and dataset locations |
 | colorOverrides | `{"water": {"hLow":98,"sLow":120,"vLow":60,"hHigh":122,"sHigh":230,"vHigh":235}}` | Retune any colour range in `ColorProfiles` (OpenCV HSV: H 0–180) without recompiling |
 
@@ -208,6 +251,8 @@ src/main/java/com/sbvision/
 ├── Launcher.java, AppContext.java   entry point / composition root
 ├── capture/      FrameSource (screen, folder, video), CapturePipeline (bounded queue, reconnect), MatConverter
 ├── vision/       preprocessing, colour ranges/blobs, MotionTracker, HudAnalyzer, TemplateMatcher, OpenCvLoader
+│   └── text/     PixelTextReader (Minecraft font reader), GlyphBank
+├── world/        WorldCatalog (wiki areas), LocationReader, LocationTracker, PlayerLocation
 ├── recognition/  Activity, FrameAnalysis, ConfidenceScorer, TemporalActivityClassifier, RecognitionEngine
 ├── activities/   combat/, fishing/, mining/, farming/ recognisers + shared base
 ├── models/       ONNX YOLO detector, decoder/NMS, ModelManager, LabelTaxonomy, dataset/, eval/
@@ -216,8 +261,8 @@ src/main/java/com/sbvision/
 ├── ui/           JavaFX app and pages
 ├── config/       AppConfig + ConfigLoader
 ├── logging/      runtime log control, rate-limited logger
-└── tools/        SyntheticSceneGenerator (test scenes)
-config/  models/  templates/  scripts/  src/test/
+└── tools/        SyntheticSceneGenerator (test scenes), TextTools (--read-text, --learn-glyphs)
+config/  config/world/  font/  models/  templates/  scripts/  src/test/
 ```
 
 ## Performance and robustness
@@ -235,7 +280,7 @@ config/  models/  templates/  scripts/  src/test/
 
 ## Tests
 
-`mvn test` runs 89 tests:
+`mvn test` runs 99 tests:
 
 - **Screenshot processing:** preprocessing, colour and blob analysis, motion, HUD, template matching, Mat conversion.
 - **Object recognition:** gemstones and mithril, bobber, bite alert, harvest events.
@@ -246,6 +291,7 @@ config/  models/  templates/  scripts/  src/test/
 - **Error handling:** recogniser exceptions, corrupt frames, capture reconnect and give-up.
 - **Sustained load:** 6 s of threaded processing with bounded queue and heap checks, plus a slow-detector stall test.
 - **Video and folder replay:** no Minecraft needed.
+- **Location:** reading a real wiki scoreboard screenshot, the same text at another GUI scale and inside a busy game-like frame, label checks, area matching with unknown characters, F3 coordinate formats, tracker confirmation and expiry, events stored with their area and coordinates.
 
 `tiny_yolov8_test.onnx` is a test fixture produced by `scripts/make_test_model.py`. It returns
 fixed outputs, so it checks the inference plumbing and detects nothing real.

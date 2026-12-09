@@ -44,6 +44,8 @@ public final class Launcher {
             int n = Integer.parseInt(opts.getOrDefault("count", "12"));
             SyntheticSceneGenerator.writeSamples(Path.of(opts.get("generate-samples")), n);
             System.out.println("Wrote synthetic samples to " + opts.get("generate-samples"));
+        } else if (opts.containsKey("read-text") || opts.containsKey("learn-glyphs")) {
+            System.exit(textTools(cfg, opts));
         } else if (opts.containsKey("headless")) {
             System.exit(headless(cfg, opts));
         } else if (opts.containsKey("evaluate")) {
@@ -55,6 +57,7 @@ public final class Launcher {
             System.setProperty("sbvision.config", cfg.toString());
             if (opts.containsKey("source")) System.setProperty("sbvision.source", opts.get("source"));
             if (opts.containsKey("autostart")) System.setProperty("sbvision.autostart", "true");
+            if (opts.containsKey("page")) System.setProperty("sbvision.page", opts.get("page"));
             com.sbvision.ui.VisionApp.launchApp(args);
         }
     }
@@ -78,10 +81,10 @@ public final class Launcher {
                         if (r == null) continue;
                         n++;
                         counts.merge(r.state().activity(), 1, Integer::sum);
-                        System.out.printf(Locale.ROOT, "%-28s %-8s conf=%.2f  combat=%.2f fishing=%.2f mining=%.2f farming=%.2f  %5.1fms  objects=%d %s%n",
+                        System.out.printf(Locale.ROOT, "%-28s %-8s conf=%.2f  combat=%.2f fishing=%.2f mining=%.2f farming=%.2f  %5.1fms  objects=%d  [%s] %s%n",
                                 frame.sourceId(), r.state().activity(), r.state().confidence(), r.frameScore(Activity.COMBAT),
                                 r.frameScore(Activity.FISHING), r.frameScore(Activity.MINING), r.frameScore(Activity.FARMING), r.processingMillis(),
-                                r.objects().size(), r.events().isEmpty() ? "" : r.events().stream().map(e -> e.type()).toList());
+                                r.objects().size(), r.location() == null ? "-" : r.location().describe(), r.events().isEmpty() ? "" : r.events().stream().map(e -> e.type()).toList());
                     }
                 }
             } catch (CaptureException | IllegalArgumentException e) {
@@ -160,6 +163,28 @@ public final class Launcher {
         return 0;
     }
 
+    static int textTools(Path cfg, Map<String, String> opts) throws IOException {
+        OpenCvLoader.ensureLoaded();
+        var config = new ConfigLoader(cfg).load();
+        Path bankPath = Path.of(opts.getOrDefault("glyphs", config.location.glyphBank));
+        var bank = com.sbvision.vision.text.GlyphBank.load(bankPath);
+        if (opts.containsKey("learn-glyphs")) {
+            int added = com.sbvision.tools.TextTools.learn(bank, Path.of(opts.get("learn-glyphs")), System.out);
+            bank.save(bankPath);
+            System.out.printf("Learned %d new glyph(s); bank now has %d glyphs for %d characters -> %s%n",
+                    added, bank.size(), bank.characterCount(), bankPath);
+            return 0;
+        }
+        org.opencv.core.Rect region = null;
+        if (opts.containsKey("region")) {
+            String[] p = opts.get("region").split(",");
+            region = new org.opencv.core.Rect(Integer.parseInt(p[0].trim()), Integer.parseInt(p[1].trim()),
+                    Integer.parseInt(p[2].trim()), Integer.parseInt(p[3].trim()));
+        }
+        com.sbvision.tools.TextTools.readText(bank, Path.of(opts.get("read-text")), region, System.out);
+        return 0;
+    }
+
     static Map<String, String> parse(String[] args) {
         Map<String, String> m = new HashMap<>();
         for (int i = 0; i < args.length; i++) {
@@ -176,7 +201,8 @@ public final class Launcher {
         System.out.println("""
                 SkyBlock Vision AI
                   (no arguments)                         start the JavaFX dashboard
-                  [--source <spec>] [--autostart]        dashboard with a preset source, optionally started immediately
+                  [--source <spec>] [--autostart] [--page <name>]
+                                                         dashboard with a preset source, optionally started immediately
                   --headless --source <spec> [--frames N] [--no-db]
                                                          replay a source and print per-frame recognition
                       <spec>: screen | screen:x,y,w,h | folder:<dir> | image:<file> | video:<file>
@@ -186,6 +212,9 @@ public final class Launcher {
                   --resplit                              stratified train/val re-split of the dataset
                   --export-yolo <dir>                    export annotations in Ultralytics YOLO format
                   --evaluate-dataset                     evaluate on the validation split and store results
+                  --read-text <image> [--region x,y,w,h] print the HUD text lines read from a screenshot
+                  --learn-glyphs <labels.json>           teach the font reader from screenshots with known text
+                  --glyphs <file>                        glyph bank to use (default font/glyphs.json)
                   --config <file>                        config file (default config/config.json)
                   --verbose                              debug logging
                 """);

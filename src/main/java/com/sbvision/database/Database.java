@@ -73,7 +73,22 @@ public final class Database implements AutoCloseable {
               image_id INTEGER, kind TEXT NOT NULL, label TEXT, predicted TEXT, confidence REAL, box_json TEXT)""",
             "CREATE INDEX idx_error_cases_eval ON error_cases(evaluation_id)");
 
-    private static final List<List<String>> MIGRATIONS = List.of(V1);
+    /** v2: location (scoreboard area, F3 coordinates) on events and recognitions; combat score. */
+    private static final List<String> V2 = List.of(
+            "ALTER TABLE events ADD COLUMN area TEXT",
+            "ALTER TABLE events ADD COLUMN island TEXT",
+            "ALTER TABLE events ADD COLUMN x REAL",
+            "ALTER TABLE events ADD COLUMN y REAL",
+            "ALTER TABLE events ADD COLUMN z REAL",
+            "ALTER TABLE recognitions ADD COLUMN combat_score REAL",
+            "ALTER TABLE recognitions ADD COLUMN area TEXT",
+            "ALTER TABLE recognitions ADD COLUMN island TEXT",
+            "ALTER TABLE recognitions ADD COLUMN x REAL",
+            "ALTER TABLE recognitions ADD COLUMN z REAL",
+            "CREATE INDEX idx_events_area ON events(area)",
+            "CREATE INDEX idx_recognitions_area ON recognitions(area)");
+
+    private static final List<List<String>> MIGRATIONS = List.of(V1, V2);
 
     private final Connection conn;
     private final String url;

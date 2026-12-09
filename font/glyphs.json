@@ -1,0 +1,160 @@
+{
+  "description" : "Minecraft font glyphs learned from labelled screenshots. key = width:rows (hex).",
+  "glyphs" : [ {
+    "key" : "6:0.0.0.3f.0.0.0.0.0",
+    "ch" : "-",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "1:0.0.0.0.0.1.1.0.0",
+    "ch" : ".",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:10.8.8.4.2.2.1.0.0",
+    "ch" : "/",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:e.11.19.15.13.11.e.0.0",
+    "ch" : "0",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:4.6.4.4.4.4.1f.0.0",
+    "ch" : "1",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:e.11.10.c.2.11.1f.0.0",
+    "ch" : "2",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:e.11.10.c.10.11.e.0.0",
+    "ch" : "3",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:18.14.12.11.1f.10.10.0.0",
+    "ch" : "4",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:1f.1.f.10.10.11.e.0.0",
+    "ch" : "5",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:c.2.1.f.11.11.e.0.0",
+    "ch" : "6",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:1f.11.10.8.4.4.4.0.0",
+    "ch" : "7",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:e.11.11.e.11.11.e.0.0",
+    "ch" : "8",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:e.11.11.1e.10.8.6.0.0",
+    "ch" : "9",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "1:0.1.1.0.0.1.1.0.0",
+    "ch" : ":",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "6:1f.33.1f.33.33.33.1f.0.0",
+    "ch" : "B",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "6:1e.33.3.3.3.33.1e.0.0",
+    "ch" : "C",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "4:f.6.6.6.6.6.f.0.0",
+    "ch" : "I",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "6:33.1b.f.1b.33.33.33.0.0",
+    "ch" : "K",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "6:3.3.3.3.3.3.3f.0.0",
+    "ch" : "L",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "6:1e.33.33.33.33.33.1e.0.0",
+    "ch" : "O",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "6:1f.33.1f.3.3.3.3.0.0",
+    "ch" : "P",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "6:3e.3.1e.30.30.33.1e.0.0",
+    "ch" : "S",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:11.11.11.11.a.a.4.0.0",
+    "ch" : "V",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:11.11.11.11.15.1b.11.0.0",
+    "ch" : "W",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:0.0.e.10.1e.11.1e.0.0",
+    "ch" : "a",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:0.0.e.11.1f.1.1e.0.0",
+    "ch" : "e",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:0.0.1e.11.11.1e.10.f.0",
+    "ch" : "g",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:1.1.d.13.11.11.11.0.0",
+    "ch" : "h",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "1:1.0.1.1.1.1.1.0.0",
+    "ch" : "i",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "2:1.1.1.1.1.1.2.0.0",
+    "ch" : "l",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:0.0.b.15.15.11.11.0.0",
+    "ch" : "m",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:0.0.f.11.11.11.11.0.0",
+    "ch" : "n",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:0.0.d.13.11.f.1.1.0",
+    "ch" : "p",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:0.0.d.13.1.1.1.0.0",
+    "ch" : "r",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "3:2.2.7.2.2.2.4.0.0",
+    "ch" : "t",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:0.0.11.11.15.15.1e.0.0",
+    "ch" : "w",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:0.0.11.a.4.a.11.0.0",
+    "ch" : "x",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:0.0.11.11.11.1e.10.f.0",
+    "ch" : "y",
+    "source" : "april_fools_2023_scoreboard.png"
+  }, {
+    "key" : "5:0.0.2.5.1b.17.8.4.0",
+    "ch" : "⏣",
+    "source" : "april_fools_2023_scoreboard.png"
+  } ]
+}

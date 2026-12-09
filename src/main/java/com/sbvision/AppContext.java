@@ -1,5 +1,10 @@
 package com.sbvision;
 
+import com.sbvision.vision.text.GlyphBank;
+import com.sbvision.vision.text.PixelTextReader;
+import com.sbvision.world.LocationReader;
+import com.sbvision.world.WorldCatalog;
+
 import com.sbvision.activities.combat.CombatRecognizer;
 import com.sbvision.activities.farming.FarmingRecognizer;
 import com.sbvision.activities.fishing.FishingRecognizer;
@@ -51,6 +56,9 @@ public final class AppContext implements AutoCloseable {
     private final RecognitionEngine engine;
     private final ActivityStatistics statistics = new ActivityStatistics(200);
     private final AsyncRecognitionRecorder recorder;
+    private final WorldCatalog worldCatalog;
+    private final GlyphBank glyphBank;
+    private final Path glyphBankPath;
     private final DatasetManager dataset;
     private final EvaluationService evaluation;
     private final SystemMonitor systemMonitor = new SystemMonitor();
@@ -75,6 +83,21 @@ public final class AppContext implements AutoCloseable {
         LOG.info("Enabled activities: {}", recognizers.stream().map(ActivityRecognizer::activity).toList());
         this.engine = new RecognitionEngine(config, modelManager::detector, templates, recognizers);
         engine.setClassifier(modelManager::classifier);
+        this.glyphBankPath = Path.of(config.location.glyphBank);
+        this.worldCatalog = loadCatalog(Path.of(config.location.catalog));
+        GlyphBank bank;
+        try {
+            bank = GlyphBank.load(glyphBankPath);
+        } catch (java.io.IOException e) {
+            LOG.warn("Could not read glyph bank {}: {}", glyphBankPath, e.toString());
+            bank = GlyphBank.empty();
+        }
+        this.glyphBank = bank;
+        if (config.location.enabled) {
+            engine.setLocationReader(new LocationReader(new PixelTextReader(bank), worldCatalog, config.location));
+            LOG.info("Location reading on: {} known areas, {} font glyphs ({} characters)",
+                    worldCatalog.size(), bank.size(), bank.characterCount());
+        }
         this.recorder = new AsyncRecognitionRecorder(recognitionRepo, statistics, config.storage.persistEveryNFrames);
         engine.addListener(recorder);
         engine.addListener(latest::set);
@@ -148,6 +171,22 @@ public final class AppContext implements AutoCloseable {
     public DatasetManager dataset() { return dataset; }
     public EvaluationService evaluation() { return evaluation; }
     public SystemMonitor systemMonitor() { return systemMonitor; }
+    public WorldCatalog worldCatalog() { return worldCatalog; }
+    public GlyphBank glyphBank() { return glyphBank; }
+
+    /** Saves glyphs taught from the dashboard. */
+    public void saveGlyphBank() throws java.io.IOException { glyphBank.save(glyphBankPath); }
+
+    private static WorldCatalog loadCatalog(Path p) {
+        try {
+            WorldCatalog c = WorldCatalog.load(p);
+            if (c.size() == 0) LOG.warn("No world catalog at {}; area names cannot be matched", p);
+            return c;
+        } catch (java.io.IOException e) {
+            LOG.warn("Could not read world catalog {}: {}", p, e.toString());
+            return WorldCatalog.empty();
+        }
+    }
     public RecognitionResult latestResult() { return latest.get(); }
     public String captureStatus() { return captureStatus.get(); }
     public synchronized CapturePipeline pipeline() { return pipeline; }

@@ -18,6 +18,7 @@ public class AppConfig {
     public Classifier classifier = new Classifier();
     public Model model = new Model();
     public Storage storage = new Storage();
+    public Location location = new Location();
     /** Activities to recognise (any of COMBAT, FISHING, MINING, FARMING). Disabled ones always score 0. */
     public List<String> enabledActivities = new ArrayList<>(List.of("COMBAT", "FISHING", "MINING", "FARMING"));
     /** Optional overrides of colour ranges used by the heuristic recognisers, keyed by range name. */
@@ -77,6 +78,23 @@ public class AppConfig {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
+    /** Reading the area (scoreboard) and coordinates (F3 screen) from the HUD text. */
+    public static class Location {
+        public boolean enabled = true;
+        /** Read the HUD text on every Nth frame; it changes slowly and OCR runs at full resolution. */
+        public int everyNFrames = 3;
+        public String glyphBank = "font/glyphs.json";
+        public String catalog = "config/world/locations.json";
+        /** Scoreboard sidebar search region as fractions of the frame: x, y, width, height. */
+        public List<Double> scoreboardRegion = new ArrayList<>(List.of(0.68, 0.08, 0.32, 0.80));
+        /** F3 debug text search region (top-left). */
+        public List<Double> debugRegion = new ArrayList<>(List.of(0.0, 0.0, 0.55, 0.65));
+        /** Minimum similarity (0..1) between a scoreboard line and a known area name. */
+        public double minAreaSimilarity = 0.75;
+        /** Consecutive matching readings before the current area changes. */
+        public int confirmReadings = 2;
+    }
+
     public static class Storage {
         public String databasePath = "data/skyblock-vision.db";
         public String datasetDir = "dataset";

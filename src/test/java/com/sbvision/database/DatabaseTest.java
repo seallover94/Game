@@ -42,7 +42,7 @@ public class DatabaseTest {
 
     @Test
     void schemaIsMigrated() {
-        assertEquals(1, db.schemaVersion());
+        assertEquals(2, db.schemaVersion());
     }
 
     @Test
@@ -52,7 +52,7 @@ public class DatabaseTest {
             new RecognitionRepository(d).insertBatch(List.of(result(1, Activity.MINING, 0.8, Instant.now(), List.of())));
         }
         try (Database d = Database.open(f)) {
-            assertEquals(1, d.schemaVersion());
+            assertEquals(2, d.schemaVersion());
             assertEquals(1, new RecognitionRepository(d).countRecognitions());
         }
     }

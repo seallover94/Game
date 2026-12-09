@@ -40,12 +40,16 @@ public final class AsyncRecognitionRecorder implements RecognitionListener, Auto
         this.writer = Thread.ofPlatform().name("db-writer").daemon(true).start(this::drainLoop);
     }
 
+    private String lastArea;
+
     @Override
     public void onResult(RecognitionResult r) {
         ActivityStatistics.Session closed = stats.record(r);
         if (closed != null) offer(closed);
-        boolean changed = r.state().activity() != lastActivity;
+        String area = r.location() == null ? null : r.location().area();
+        boolean changed = r.state().activity() != lastActivity || !java.util.Objects.equals(area, lastArea);
         lastActivity = r.state().activity();
+        lastArea = area;
         if (changed || !r.events().isEmpty() || counter++ % everyN == 0) offer(r);
     }
 
@@ -75,17 +79,17 @@ public final class AsyncRecognitionRecorder implements RecognitionListener, Auto
 
     private void write(List<Object> batch) {
         List<RecognitionResult> results = new ArrayList<>();
-        List<VisionEvent> events = new ArrayList<>();
+        List<RecognitionRepository.LocatedEvent> events = new ArrayList<>();
         for (Object o : batch) {
             if (o instanceof RecognitionResult r) {
                 results.add(r);
-                events.addAll(r.events());
+                for (VisionEvent e : r.events()) events.add(new RecognitionRepository.LocatedEvent(e, r.location()));
             } else if (o instanceof ActivityStatistics.Session s) {
                 repo.insertSession(s);
             }
         }
         repo.insertBatch(results);
-        repo.insertEvents(events);
+        repo.insertLocatedEvents(events);
         written.addAndGet(results.size());
     }
 

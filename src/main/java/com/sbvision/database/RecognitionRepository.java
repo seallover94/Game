@@ -1,5 +1,7 @@
 package com.sbvision.database;
 
+import com.sbvision.world.PlayerLocation;
+
 import com.sbvision.analytics.ActivityStatistics;
 import com.sbvision.recognition.Activity;
 import com.sbvision.recognition.RecognitionResult;
@@ -28,7 +30,8 @@ public final class RecognitionRepository {
         db.inTransaction(c -> {
             try (PreparedStatement ps = c.prepareStatement("""
                     INSERT INTO recognitions(ts, source, activity, confidence, mining_score, fishing_score, farming_score,
-                      processing_ms, model_active, object_count, ambiguous) VALUES (?,?,?,?,?,?,?,?,?,?,?)""")) {
+                      processing_ms, model_active, object_count, ambiguous, combat_score, area, island, x, z)
+                      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""")) {
                 for (RecognitionResult r : results) {
                     ps.setLong(1, r.timestamp().toEpochMilli());
                     ps.setString(2, r.source());
@@ -41,6 +44,12 @@ public final class RecognitionRepository {
                     ps.setInt(9, r.modelActive() ? 1 : 0);
                     ps.setInt(10, r.objects().size());
                     ps.setInt(11, r.state().ambiguous() ? 1 : 0);
+                    ps.setDouble(12, r.frameScore(Activity.COMBAT));
+                    PlayerLocation loc = r.location() == null ? PlayerLocation.UNKNOWN : r.location();
+                    ps.setString(13, loc.area());
+                    ps.setString(14, loc.island());
+                    setNullable(ps, 15, loc.x());
+                    setNullable(ps, 16, loc.z());
                     ps.addBatch();
                 }
                 ps.executeBatch();
@@ -49,12 +58,34 @@ public final class RecognitionRepository {
         });
     }
 
+    /** An event and where the player was when it happened. */
+    public record LocatedEvent(VisionEvent event, PlayerLocation location) {}
+
+    /** Per-area totals for the world map. */
+    public record AreaSummary(String area, String island, long frames, Map<String, Long> eventCounts, Instant lastSeen) {
+        public long events() { return eventCounts.values().stream().mapToLong(Long::longValue).sum(); }
+    }
+
+    /** One located event with coordinates. */
+    public record EventPoint(Instant ts, String type, String area, double x, double z) {}
+
     public void insertEvents(List<VisionEvent> events) {
+        insertLocatedEvents(events.stream().map(e -> new LocatedEvent(e, PlayerLocation.UNKNOWN)).toList());
+    }
+
+    public void insertLocatedEvents(List<LocatedEvent> events) {
         if (events.isEmpty()) return;
         db.inTransaction(c -> {
             try (PreparedStatement ps = c.prepareStatement(
-                    "INSERT INTO events(ts, type, activity, confidence, detail) VALUES (?,?,?,?,?)")) {
-                for (VisionEvent e : events) {
+                    "INSERT INTO events(ts, type, activity, confidence, detail, area, island, x, y, z) VALUES (?,?,?,?,?,?,?,?,?,?)")) {
+                for (LocatedEvent le : events) {
+                    VisionEvent e = le.event();
+                    PlayerLocation loc = le.location() == null ? PlayerLocation.UNKNOWN : le.location();
+                    ps.setString(6, loc.area());
+                    ps.setString(7, loc.island());
+                    setNullable(ps, 8, loc.x());
+                    setNullable(ps, 9, loc.y());
+                    setNullable(ps, 10, loc.z());
                     ps.setLong(1, e.timestamp().toEpochMilli());
                     ps.setString(2, e.type());
                     ps.setString(3, e.activity().name());
@@ -150,6 +181,55 @@ public final class RecognitionRepository {
             try (PreparedStatement ps = c.prepareStatement("DELETE FROM recognitions WHERE ts < ?")) {
                 ps.setLong(1, cutoff.toEpochMilli());
                 return ps.executeUpdate();
+            }
+        });
+    }
+
+    private static void setNullable(PreparedStatement ps, int i, Double v) throws java.sql.SQLException {
+        if (v == null) ps.setNull(i, java.sql.Types.REAL);
+        else ps.setDouble(i, v);
+    }
+
+    /** Every area seen, with frames recorded there and events by type, most visited first. */
+    public List<AreaSummary> areaSummaries() {
+        return db.withConnection(c -> {
+            Map<String, AreaSummary> out = new java.util.LinkedHashMap<>();
+            try (var st = c.createStatement(); var rs = st.executeQuery(
+                    "SELECT area, MAX(island), COUNT(*), MAX(ts) FROM recognitions WHERE area IS NOT NULL GROUP BY area ORDER BY 3 DESC")) {
+                while (rs.next()) out.put(rs.getString(1), new AreaSummary(rs.getString(1), rs.getString(2), rs.getLong(3),
+                        new java.util.LinkedHashMap<>(), Instant.ofEpochMilli(rs.getLong(4))));
+            }
+            try (var st = c.createStatement(); var rs = st.executeQuery(
+                    "SELECT area, MAX(island), type, COUNT(*), MAX(ts) FROM events WHERE area IS NOT NULL GROUP BY area, type ORDER BY 4 DESC")) {
+                while (rs.next()) {
+                    String a = rs.getString(1);
+                    AreaSummary s = out.computeIfAbsent(a, k -> {
+                        try {
+                            return new AreaSummary(k, rs.getString(2), 0, new java.util.LinkedHashMap<>(), Instant.ofEpochMilli(rs.getLong(5)));
+                        } catch (java.sql.SQLException ex) { throw new IllegalStateException(ex); }
+                    });
+                    s.eventCounts().put(rs.getString(3), rs.getLong(4));
+                }
+            }
+            return new java.util.ArrayList<>(out.values());
+        });
+    }
+
+    /** Events that have coordinates (F3 was readable), newest first; area null = all areas. */
+    public List<EventPoint> eventPoints(String area, int limit) {
+        return db.withConnection(c -> {
+            String sql = "SELECT ts, type, area, x, z FROM events WHERE x IS NOT NULL AND z IS NOT NULL"
+                    + (area == null ? "" : " AND area = ?") + " ORDER BY ts DESC LIMIT ?";
+            try (PreparedStatement ps = c.prepareStatement(sql)) {
+                int i = 1;
+                if (area != null) ps.setString(i++, area);
+                ps.setInt(i, limit);
+                List<EventPoint> out = new java.util.ArrayList<>();
+                try (var rs = ps.executeQuery()) {
+                    while (rs.next()) out.add(new EventPoint(Instant.ofEpochMilli(rs.getLong(1)), rs.getString(2), rs.getString(3),
+                            rs.getDouble(4), rs.getDouble(5)));
+                }
+                return out;
             }
         });
     }

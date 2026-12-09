@@ -48,6 +48,19 @@ processResources {
     }
 }
 
+sourceSets.main {
+    java {
+        exclude 'com/sbvision/vision/**'
+        exclude 'com/sbvision/capture/**'
+        exclude 'com/sbvision/recognition/**'
+        exclude 'com/sbvision/models/**'
+        exclude 'com/sbvision/activities/**'
+        exclude 'com/sbvision/world/LocationReader.java'
+        exclude 'com/sbvision/ui/**'
+        exclude 'com/sbvision/tools/**'
+    }
+}
+
 tasks.withType(JavaCompile).configureEach {
     it.options.release = Integer.parseInt(project.java_version)
 }

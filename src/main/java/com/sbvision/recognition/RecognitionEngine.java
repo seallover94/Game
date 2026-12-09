@@ -49,6 +49,7 @@ public final class RecognitionEngine implements AutoCloseable {
 
     private final AppConfig config;
     private final Supplier<ObjectDetector> detector;
+    private volatile Supplier<com.sbvision.models.SceneClassifier> sceneClassifier = () -> com.sbvision.models.SceneClassifier.NONE;
     private final TemplateMatcher templates;
     private final List<ActivityRecognizer> recognizers;
     private final ImagePreprocessor preprocessor;
@@ -83,6 +84,10 @@ public final class RecognitionEngine implements AutoCloseable {
             return t;
         };
         this.workers = Executors.newFixedThreadPool(Math.max(2, config.processing.workerThreads), tf);
+    }
+
+    public void setClassifier(Supplier<com.sbvision.models.SceneClassifier> c) {
+        sceneClassifier = c == null ? () -> com.sbvision.models.SceneClassifier.NONE : c;
     }
 
     public void addListener(RecognitionListener l) { listeners.add(l); }
@@ -177,14 +182,18 @@ public final class RecognitionEngine implements AutoCloseable {
         boolean modelActive = det != null && det.isReady();
 
         Future<List<Detection>> detFuture = modelActive ? workers.submit(() -> det.detect(bgr)) : null;
+        com.sbvision.models.SceneClassifier cls = sceneClassifier.get();
+        Future<Map<Activity, Double>> clsFuture = cls != null && cls.isReady() ? workers.submit(() -> cls.classify(bgr)) : null;
         Future<List<TemplateMatcher.Match>> tmFuture = templates.size() > 0 ? workers.submit(() -> templates.match(gray)) : null;
         MotionInfo mi = motion.update(bgr);
         HudInfo hi = hud.analyze(hsv);
         List<Detection> detections = await(detFuture, "detector", List.of());
         List<TemplateMatcher.Match> matches = await(tmFuture, "templates", List.of());
+        Map<Activity, Double> scene = await(clsFuture, "scene classifier", Map.of());
+        modelActive |= clsFuture != null;
 
         try (FrameAnalysis fa = new FrameAnalysis(frame.sequence(), frame.timestamp(), bgr, hsv, gray, mi, hi,
-                detections, matches, modelActive)) {
+                detections, matches, modelActive, scene)) {
             Map<Activity, Future<ActivityEvidence>> futures = new EnumMap<>(Activity.class);
             for (ActivityRecognizer r : recognizers) futures.put(r.activity(), workers.submit(() -> r.analyze(fa)));
             Map<Activity, ActivityEvidence> evidence = new EnumMap<>(Activity.class);

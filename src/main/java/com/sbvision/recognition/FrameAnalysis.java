@@ -22,9 +22,16 @@ public final class FrameAnalysis implements AutoCloseable {
     private final List<Detection> detections;
     private final List<TemplateMatcher.Match> templateMatches;
     private final boolean modelActive;
+    private final java.util.Map<Activity, Double> sceneProbabilities;
 
     public FrameAnalysis(long sequence, Instant timestamp, Mat bgr, Mat hsv, Mat gray, MotionInfo motion, HudInfo hud,
                          List<Detection> detections, List<TemplateMatcher.Match> templateMatches, boolean modelActive) {
+        this(sequence, timestamp, bgr, hsv, gray, motion, hud, detections, templateMatches, modelActive, java.util.Map.of());
+    }
+
+    public FrameAnalysis(long sequence, Instant timestamp, Mat bgr, Mat hsv, Mat gray, MotionInfo motion, HudInfo hud,
+                         List<Detection> detections, List<TemplateMatcher.Match> templateMatches, boolean modelActive,
+                         java.util.Map<Activity, Double> sceneProbabilities) {
         this.sequence = sequence;
         this.timestamp = timestamp;
         this.bgr = bgr;
@@ -35,7 +42,11 @@ public final class FrameAnalysis implements AutoCloseable {
         this.detections = List.copyOf(detections);
         this.templateMatches = List.copyOf(templateMatches);
         this.modelActive = modelActive;
+        this.sceneProbabilities = java.util.Map.copyOf(sceneProbabilities);
     }
+
+    /** Scene-classifier probabilities; empty when no classifier is loaded. */
+    public java.util.Map<Activity, Double> sceneProbabilities() { return sceneProbabilities; }
 
     public long sequence() { return sequence; }
     public Instant timestamp() { return timestamp; }

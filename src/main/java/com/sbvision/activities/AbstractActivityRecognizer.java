@@ -30,7 +30,12 @@ import java.util.Map;
 public abstract class AbstractActivityRecognizer implements ActivityRecognizer {
     protected final ColorProfiles colors;
 
+    private volatile double sceneWeight = 0.6;
+
     protected AbstractActivityRecognizer(ColorProfiles colors) { this.colors = colors; }
+
+    /** Weight of the scene classifier in the final score when one is loaded (0..1). */
+    public void setSceneWeight(double w) { sceneWeight = Math.max(0, Math.min(1, w)); }
 
     /** Heuristic features for this frame. */
     protected abstract Map<String, Double> features(FrameAnalysis f, List<RecognizedObject> objects, List<VisionEvent> events);
@@ -54,6 +59,13 @@ public abstract class AbstractActivityRecognizer implements ActivityRecognizer {
         if (f.modelActive()) feats.put("model_score", model);
         if (template > 0) feats.put("template_score", template);
         double score = ConfidenceScorer.noisyOr(heuristic, model, template);
+        if (!f.sceneProbabilities().isEmpty()) {
+            // A trained scene classifier is the most reliable signal available: blend it in, so it can
+            // also LOWER scores where the colour heuristics fire on the wrong scene.
+            double p = f.sceneProbabilities().getOrDefault(activity(), 0.0);
+            feats.put("scene_classifier", p);
+            score = sceneWeight * p + (1 - sceneWeight) * score;
+        }
         return new ActivityEvidence(activity(), score, feats, List.copyOf(objects), List.copyOf(events),
                 summarize(feats, score));
     }

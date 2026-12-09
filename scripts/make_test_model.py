@@ -46,3 +46,28 @@ for k, v in {"names": "{0: 'bobber', 1: 'ruby'}", "imgsz": "[64, 64]", "task": "
 onnx.checker.check_model(model)
 onnx.save(model, "src/test/resources/models/tiny_yolov8_test.onnx")
 print("wrote tiny_yolov8_test.onnx")
+
+# --- tiny scene classifier fixture: input [1,3,32,32] -> fixed probabilities [1,4] ---
+probs = np.array([[0.1, 0.7, 0.15, 0.05]], dtype=np.float32)  # farming, fishing, idle, mining
+cnodes = [
+    helper.make_node("ReduceMean", ["images"], ["mean"], axes=[1, 2, 3], keepdims=0),
+    helper.make_node("Reshape", ["mean", "shape2"], ["mean2"]),
+    helper.make_node("Mul", ["mean2", "zero"], ["zeroed"]),
+    helper.make_node("Add", ["probs", "zeroed"], ["output0"]),
+]
+cgraph = helper.make_graph(
+    cnodes, "tiny_cls_test",
+    [helper.make_tensor_value_info("images", TensorProto.FLOAT, [1, 3, 32, 32])],
+    [helper.make_tensor_value_info("output0", TensorProto.FLOAT, [1, 4])],
+    initializer=[numpy_helper.from_array(probs, "probs"),
+                 numpy_helper.from_array(np.array([1, 1], dtype=np.int64), "shape2"),
+                 numpy_helper.from_array(np.array(0.0, dtype=np.float32), "zero")],
+)
+cmodel = helper.make_model(cgraph, opset_imports=[helper.make_opsetid("", 13)], producer_name="sbvision-test")
+cmodel.ir_version = 8
+for k, v in {"names": "{0: 'farming', 1: 'fishing', 2: 'idle', 3: 'mining'}", "imgsz": "[32, 32]", "task": "classify"}.items():
+    e = cmodel.metadata_props.add()
+    e.key, e.value = k, v
+onnx.checker.check_model(cmodel)
+onnx.save(cmodel, "src/test/resources/models/tiny_cls_test.onnx")
+print("wrote tiny_cls_test.onnx")

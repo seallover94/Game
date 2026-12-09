@@ -29,6 +29,7 @@ public final class ModelManager implements AutoCloseable {
     private final ObjectMapper mapper = new ObjectMapper();
     private final AppConfig.Model cfg;
     private volatile ObjectDetector detector = ObjectDetector.NONE;
+    private volatile SceneClassifier classifier = SceneClassifier.NONE;
     private volatile ModelStatus status = ModelStatus.notConfigured("No model loaded");
     private volatile Consumer<ModelStatus> listener = s -> {};
 
@@ -61,7 +62,10 @@ public final class ModelManager implements AutoCloseable {
         return Optional.of(mapper.readValue(sidecar.toFile(), ModelMetadata.class));
     }
 
-    /** Loads the configured model, or the newest one found. No model =&gt; NOT_CONFIGURED (not an error). */
+    /**
+     * Loads the newest (or configured) object detector AND the newest scene classifier.
+     * No model at all =&gt; NOT_CONFIGURED (not an error: heuristics still run).
+     */
     public ModelStatus loadDefault() {
         List<ModelDescriptor> models = scan();
         if (models.isEmpty()) {
@@ -69,22 +73,36 @@ public final class ModelManager implements AutoCloseable {
                     + "'. Recognition uses colour/motion heuristics only. See README 'Training a model'."));
             return status;
         }
-        ModelDescriptor pick = models.stream()
-                .filter(m -> cfg.activeModel != null && m.fileName().equals(cfg.activeModel))
-                .findFirst()
-                .orElseGet(() -> models.stream().max(Comparator.comparing(this::lastModified)).orElseThrow());
-        return load(pick);
+        List<ModelDescriptor> classifiers = models.stream().filter(this::isClassifier).toList();
+        List<ModelDescriptor> detectors = models.stream().filter(m -> !classifiers.contains(m)).toList();
+        Comparator<ModelDescriptor> newest = Comparator.comparing(this::lastModified);
+        java.util.function.Function<List<ModelDescriptor>, Optional<ModelDescriptor>> pick = list -> list.stream()
+                .filter(m -> cfg.activeModel != null && m.fileName().equals(cfg.activeModel)).findFirst()
+                .or(() -> list.stream().max(newest));
+        pick.apply(classifiers).ifPresent(this::load);
+        pick.apply(detectors).ifPresent(this::load);
+        setStatus(combinedStatus());
+        return status;
     }
+
+    public boolean isClassifier(ModelDescriptor d) { return OnnxSceneClassifier.isClassifier(d.path(), d.metadata()); }
 
     public ModelStatus load(ModelDescriptor d) {
         setStatus(new ModelStatus(ModelStatus.State.LOADING, "Loading " + d.fileName(), d.fileName()));
         try {
-            ObjectDetector next = new OnnxYoloDetector(d.path(), d.metadata(), (float) cfg.confidenceThreshold,
-                    cfg.nmsIouThreshold, cfg.intraOpThreads);
-            ObjectDetector old = detector;
-            detector = next;
-            old.close();
-            setStatus(new ModelStatus(ModelStatus.State.READY, next.description(), d.fileName()));
+            if (isClassifier(d)) {
+                SceneClassifier next = new OnnxSceneClassifier(d.path(), d.metadata(), cfg.intraOpThreads);
+                SceneClassifier old = classifier;
+                classifier = next;
+                old.close();
+            } else {
+                ObjectDetector next = new OnnxYoloDetector(d.path(), d.metadata(), (float) cfg.confidenceThreshold,
+                        cfg.nmsIouThreshold, cfg.intraOpThreads);
+                ObjectDetector old = detector;
+                detector = next;
+                old.close();
+            }
+            setStatus(combinedStatus());
         } catch (ModelLoadException e) {
             LOG.error("Model load failed: {}", e.getMessage());
             setStatus(new ModelStatus(ModelStatus.State.FAILED, e.getMessage(), d.fileName()));
@@ -92,10 +110,21 @@ public final class ModelManager implements AutoCloseable {
         return status;
     }
 
+    private ModelStatus combinedStatus() {
+        boolean any = detector.isReady() || classifier.isReady();
+        String msg = (classifier.isReady() ? classifier.description() : "no scene classifier") + "; "
+                + (detector.isReady() ? detector.description() : "no object detector");
+        return any ? new ModelStatus(ModelStatus.State.READY, msg, msg) : status.state() == ModelStatus.State.FAILED ? status
+                : ModelStatus.notConfigured(msg);
+    }
+
     public void unload() {
         ObjectDetector old = detector;
         detector = ObjectDetector.NONE;
         old.close();
+        SceneClassifier oldC = classifier;
+        classifier = SceneClassifier.NONE;
+        oldC.close();
         setStatus(ModelStatus.notConfigured("Model unloaded"));
     }
 
@@ -109,6 +138,7 @@ public final class ModelManager implements AutoCloseable {
     }
 
     public ObjectDetector detector() { return detector; }
+    public SceneClassifier classifier() { return classifier; }
     public ModelStatus status() { return status; }
 
     public static String sha256(Path p) throws IOException {
@@ -123,5 +153,5 @@ public final class ModelManager implements AutoCloseable {
         }
     }
 
-    @Override public void close() { detector.close(); }
+    @Override public void close() { detector.close(); classifier.close(); }
 }

@@ -25,8 +25,9 @@ Here is what the app can and cannot do right now:
 | Dataset capture/import, labels, boxes, stratified split, YOLO export | Done and tested |
 | Evaluation: confusion matrix, precision/recall/F1/mAP50, FP/FN tracking | Done and tested |
 | JavaFX dashboard: 7 pages | Done |
-| **A trained SkyBlock detection model** | **Not included.** Nobody has trained one yet. See "Training a model" |
-| **Measured accuracy on real gameplay** | **Unknown** until you evaluate on real, labelled screenshots |
+| Scene classifier support (YOLOv8-cls ONNX, blended into scores) | Done and tested |
+| **A trained SkyBlock model** | **Not included.** A test model trained on wiki screenshots was too biased to ship. See [docs/REAL_WORLD_EVALUATION.md](docs/REAL_WORLD_EVALUATION.md) |
+| **Measured accuracy on real screenshots** | **Poor for the colour rules alone.** They catch only 2% of real mining-location shots (on images held out from tuning). Details in [docs/REAL_WORLD_EVALUATION.md](docs/REAL_WORLD_EVALUATION.md) |
 
 The heuristics use HSV colour ranges taken from vanilla textures, frame differencing, and the
 standard Minecraft HUD layout. On the synthetic test scenes they score 100%, but **those scenes
@@ -48,7 +49,7 @@ improves when you collect labelled data, train, and evaluate.
 ## Build and run
 
 ```bash
-mvn clean package                    # compile + run all 78 tests + build the fat jar
+mvn clean package                    # compile + run all 82 tests + build the fat jar
 java -jar target/skyblock-vision-1.0.0-all.jar          # start the dashboard
 
 # or straight from sources
@@ -156,6 +157,15 @@ with `mining_`, `fishing_` or `farming_`.
 
 ## Training a model
 
+There are two kinds of model. Drop either into `models/`; the app detects which kind it is.
+
+- **Scene classifier.** Needs only a label per image saying which activity it shows, so it is
+  the easiest place to start. Put images in `train/<mining|fishing|farming|idle>/` and
+  `val/<…>/`, then run
+  `yolo classify train data=<dir> model=yolov8n-cls.pt imgsz=224`, export with `format=onnx`,
+  and copy the result into `models/`. Its output is blended into each activity's score at 60% weight.
+- **Object detector.** Needs boxes drawn around objects. Follow the steps below.
+
 The detector needs real, labelled SkyBlock screenshots.
 
 1. **Collect.** On the Dataset page, pick a label and press *Capture current frame* while playing.
@@ -223,7 +233,7 @@ config/  models/  templates/  scripts/  src/test/
 
 ## Tests
 
-`mvn test` runs 78 tests:
+`mvn test` runs 82 tests:
 
 - **Screenshot processing:** preprocessing, colour and blob analysis, motion, HUD, template matching, Mat conversion.
 - **Object recognition:** gemstones and mithril, bobber, bite alert, harvest events.

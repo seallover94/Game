@@ -72,6 +72,7 @@ public final class AppContext implements AutoCloseable {
         List<ActivityRecognizer> recognizers = List.of(
                 new MiningRecognizer(colors), new FishingRecognizer(colors), new FarmingRecognizer(colors));
         this.engine = new RecognitionEngine(config, modelManager::detector, templates, recognizers);
+        engine.setClassifier(modelManager::classifier);
         this.recorder = new AsyncRecognitionRecorder(recognitionRepo, statistics, config.storage.persistEveryNFrames);
         engine.addListener(recorder);
         engine.addListener(latest::set);

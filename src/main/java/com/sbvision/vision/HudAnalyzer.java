@@ -50,7 +50,7 @@ public final class HudAnalyzer {
     }
 
     /** Bright glyph pixels with a dark (shadow) neighbour within 2px. */
-    static Mat textMask(Mat hsv) {
+    public static Mat textMask(Mat hsv) {
         Mat bright = new Mat(), dark = new Mat(), kernel = Imgproc.getStructuringElement(Imgproc.MORPH_RECT, new Size(3, 3));
         try {
             Core.inRange(hsv, new Scalar(0, 0, 235), new Scalar(180, 255, 255), bright);

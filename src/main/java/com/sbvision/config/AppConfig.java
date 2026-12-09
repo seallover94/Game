@@ -18,6 +18,8 @@ public class AppConfig {
     public Classifier classifier = new Classifier();
     public Model model = new Model();
     public Storage storage = new Storage();
+    /** Activities to recognise (any of COMBAT, FISHING, MINING, FARMING). Disabled ones always score 0. */
+    public List<String> enabledActivities = new ArrayList<>(List.of("COMBAT", "FISHING", "MINING", "FARMING"));
     /** Optional overrides of colour ranges used by the heuristic recognisers, keyed by range name. */
     public Map<String, ColorRangeConfig> colorOverrides = new LinkedHashMap<>();
 

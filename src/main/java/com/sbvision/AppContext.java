@@ -1,5 +1,6 @@
 package com.sbvision;
 
+import com.sbvision.activities.combat.CombatRecognizer;
 import com.sbvision.activities.farming.FarmingRecognizer;
 import com.sbvision.activities.fishing.FishingRecognizer;
 import com.sbvision.activities.mining.MiningRecognizer;
@@ -69,8 +70,9 @@ public final class AppContext implements AutoCloseable {
         this.templates = TemplateMatcher.load(Path.of(config.processing.templatesDir), config.processing.templateThreshold);
 
         ColorProfiles colors = new ColorProfiles(config);
-        List<ActivityRecognizer> recognizers = List.of(
-                new MiningRecognizer(colors), new FishingRecognizer(colors), new FarmingRecognizer(colors));
+        List<ActivityRecognizer> recognizers = allRecognizers(colors).stream()
+                .filter(r -> isEnabled(config, r.activity())).toList();
+        LOG.info("Enabled activities: {}", recognizers.stream().map(ActivityRecognizer::activity).toList());
         this.engine = new RecognitionEngine(config, modelManager::detector, templates, recognizers);
         engine.setClassifier(modelManager::classifier);
         this.recorder = new AsyncRecognitionRecorder(recognitionRepo, statistics, config.storage.persistEveryNFrames);
@@ -80,6 +82,16 @@ public final class AppContext implements AutoCloseable {
         this.dataset = new DatasetManager(datasetRepo, Path.of(config.storage.datasetDir));
         this.evaluation = new EvaluationService(dataset, modelRepo, config);
         loadModel();
+    }
+
+    public static List<ActivityRecognizer> allRecognizers(ColorProfiles colors) {
+        return List.of(new CombatRecognizer(colors), new FishingRecognizer(colors),
+                new MiningRecognizer(colors), new FarmingRecognizer(colors));
+    }
+
+    public static boolean isEnabled(AppConfig cfg, com.sbvision.recognition.Activity a) {
+        return cfg.enabledActivities == null || cfg.enabledActivities.isEmpty()
+                || cfg.enabledActivities.stream().anyMatch(s -> s.equalsIgnoreCase(a.name()));
     }
 
     /** Registers all model files and loads the configured/newest one. */

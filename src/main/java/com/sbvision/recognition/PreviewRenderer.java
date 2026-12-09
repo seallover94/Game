@@ -45,6 +45,7 @@ public final class PreviewRenderer {
             case MINING -> new Scalar(255, 200, 0);    // BGR: cyan-ish
             case FISHING -> new Scalar(255, 120, 40);  // blue
             case FARMING -> new Scalar(40, 220, 40);   // green
+            case COMBAT -> new Scalar(60, 60, 255);    // red
             case IDLE -> new Scalar(200, 200, 200);
             case UNKNOWN -> new Scalar(0, 165, 255);   // orange
         };

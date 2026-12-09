@@ -78,9 +78,9 @@ public final class Launcher {
                         if (r == null) continue;
                         n++;
                         counts.merge(r.state().activity(), 1, Integer::sum);
-                        System.out.printf(Locale.ROOT, "%-28s %-8s conf=%.2f  mining=%.2f fishing=%.2f farming=%.2f  %5.1fms  objects=%d %s%n",
-                                frame.sourceId(), r.state().activity(), r.state().confidence(), r.frameScore(Activity.MINING),
-                                r.frameScore(Activity.FISHING), r.frameScore(Activity.FARMING), r.processingMillis(),
+                        System.out.printf(Locale.ROOT, "%-28s %-8s conf=%.2f  combat=%.2f fishing=%.2f mining=%.2f farming=%.2f  %5.1fms  objects=%d %s%n",
+                                frame.sourceId(), r.state().activity(), r.state().confidence(), r.frameScore(Activity.COMBAT),
+                                r.frameScore(Activity.FISHING), r.frameScore(Activity.MINING), r.frameScore(Activity.FARMING), r.processingMillis(),
                                 r.objects().size(), r.events().isEmpty() ? "" : r.events().stream().map(e -> e.type()).toList());
                     }
                 }

@@ -1,7 +1,7 @@
 # SkyBlock Vision AI
 
 A Java 21 desktop application that **watches** Hypixel SkyBlock gameplay and recognises what the
-player is doing — **mining**, **fishing**, **farming**, **idle** or **unknown** — in real time, with
+player is doing — **combat**, **fishing**, **mining**, **farming**, **idle** or **unknown** — in real time, with
 confidence scores, recognised objects, visual events, analytics, and a dataset/evaluation workflow
 for improving accuracy with labelled data.
 
@@ -49,7 +49,7 @@ improves when you collect labelled data, train, and evaluate.
 ## Build and run
 
 ```bash
-mvn clean package                    # compile + run all 82 tests + build the fat jar
+mvn clean package                    # compile + run all 89 tests + build the fat jar
 java -jar target/skyblock-vision-1.0.0-all.jar          # start the dashboard
 
 # or straight from sources
@@ -63,7 +63,7 @@ platform. On first start the app writes `config/config.json`, `data/skyblock-vis
 
 ```bash
 J=target/skyblock-vision-1.0.0-all.jar
-java -jar $J --generate-samples samples --count 12       # SYNTHETIC scenes in samples/{mining,fishing,farming,idle}
+java -jar $J --generate-samples samples --count 12       # SYNTHETIC scenes in samples/{combat,fishing,mining,farming,idle}
 java -jar $J --evaluate samples                          # confusion matrix per activity
 java -jar $J --headless --source folder:samples/fishing  # per-frame output + events
 java -jar $J --source folder:samples/mining --autostart  # dashboard replaying a folder
@@ -80,7 +80,7 @@ Use your own recordings the same way: `--source folder:<dir of screenshots>`,
 --headless --source <spec> [--frames N] [--no-db]
                                        replay a source and print per-frame recognition
     <spec>: screen | screen:x,y,w,h | folder:<dir> | image:<file> | video:<file>
---evaluate <dir>                       confusion matrix on <dir>/{mining,fishing,farming,idle}/*.png
+--evaluate <dir>                       confusion matrix on <dir>/{combat,fishing,mining,farming,idle}/*.png
 --generate-samples <dir> [--count N]   write SYNTHETIC test scenes (not real screenshots)
 --import <dir> [--classes a,b,c]       import labelled screenshots (+ YOLO .txt boxes) into the dataset
 --resplit                              stratified train/val re-split of the dataset
@@ -97,7 +97,7 @@ Use your own recordings the same way: `--source folder:<dir of screenshots>`,
 | Page | Contents |
 |---|---|
 | **Dashboard** | Live annotated preview, detected activity and confidence, per-frame score per activity, recognised objects, FPS, latency avg/p95, CPU, heap, captured/dropped frames, model status, recognition history and events |
-| **Mining / Fishing / Farming** | Per-frame vs smoothed score chart, feature breakdown (why the score is what it is), objects and events for that activity |
+| **Combat / Fishing / Mining / Farming** (enabled ones only) | Per-frame vs smoothed score chart, feature breakdown (why the score is what it is), objects and events for that activity |
 | **Analytics** | Time per activity (this run and all time), event counts, recent sessions, stored model evaluations |
 | **Dataset** | Capture the current frame with a label, import folders, stratified re-split, export to YOLO, evaluate, rescan and reload models, model version list |
 | **Settings** | Capture, processing, classifier and model settings. Classifier thresholds apply live. Analysis width and worker threads need a restart |
@@ -117,7 +117,7 @@ capture thread ──► bounded queue (drop oldest) ──► recognition threa
                                                     ├─ HUD analyser     (scoreboard / chat / title / action bar)
                                                     ├─ ONNX detector    ┐ in parallel, 2 s timeout
                                                     ├─ template matcher ┘
-                                                    ├─ Mining / Fishing / Farming recognisers (parallel, isolated)
+                                                    ├─ Combat / Fishing / Mining / Farming recognisers (parallel, isolated)
                                                     ├─ temporal classifier → ActivityState
                                                     └─ listeners: UI (latest-only), async SQLite recorder
 ```
@@ -131,7 +131,8 @@ exactly which cues contributed.
 | Activity | Cues | Events |
 |---|---|---|
 | Mining | gemstone veins (saturated stained-glass blobs: ruby, amber, topaz, jade, sapphire, amethyst, jasper), mithril coverage, stone dominance, enclosure (darkness), focused change at the crosshair; penalised by foliage and water | `BLOCK_BROKEN` |
-| Fishing | water coverage, red/white bobber surrounded by water (tracked across frames), red `!!!` bite alert above the bobber | `BOBBER_CAST`, `BOBBER_DIP`, `BITE_ALERT`, `LINE_REELED`, `CATCH_NOTIFICATION` |
+| Combat | red/green health nametags (`Zombie 100/100❤`), floating damage numbers, pink/purple boss bar at the top, red player-hurt flash | `DAMAGE_DEALT`, `PLAYER_HURT`, `BOSS_BAR_SHOWN`, `MOB_KILLED` |
+| Fishing | water **or lava** coverage, red/white bobber surrounded by fluid (tracked across frames), red `!!!` bite alert, sea creature nametag appearing after a bite | `BOBBER_CAST`, `BOBBER_DIP`, `BITE_ALERT`, `LINE_REELED`, `CATCH_NOTIFICATION`, `SEA_CREATURE_SPAWNED` |
 | Farming | crop colours and dominant crop type (wheat, pumpkin, melon, nether wart, cocoa, sugar cane), crop green, farmland; penalised by water and stone | `CROP_HARVESTED` |
 
 HUD analysis measures text density (bright glyph pixels with a drop shadow) in the scoreboard,
@@ -151,7 +152,7 @@ so a single odd frame cannot flip the result.
 **Model labels.** `LabelTaxonomy` maps detector classes to activities. Use well-known names such
 as `bobber`, `bite_alert`, `sea_creature`, `ruby`, `sapphire`, `mithril`, `titanium`, `*_ore`,
 `block_crack`, `wheat`, `carrot`, `pumpkin`, `nether_wart` and `sugar_cane`, or any label prefixed
-with `mining_`, `fishing_` or `farming_`.
+with `combat_`, `mob_`, `mining_`, `fishing_` or `farming_`.
 
 ---
 
@@ -160,7 +161,7 @@ with `mining_`, `fishing_` or `farming_`.
 There are two kinds of model. Drop either into `models/`; the app detects which kind it is.
 
 - **Scene classifier.** Needs only a label per image saying which activity it shows, so it is
-  the easiest place to start. Put images in `train/<mining|fishing|farming|idle>/` and
+  the easiest place to start. Put images in `train/<combat|fishing|mining|farming|idle>/` and
   `val/<…>/`, then run
   `yolo classify train data=<dir> model=yolov8n-cls.pt imgsz=224`, export with `format=onnx`,
   and copy the result into `models/`. Its output is blended into each activity's score at 60% weight.
@@ -169,7 +170,7 @@ There are two kinds of model. Drop either into `models/`; the app detects which 
 The detector needs real, labelled SkyBlock screenshots.
 
 1. **Collect.** On the Dataset page, pick a label and press *Capture current frame* while playing.
-   Or put screenshots in `my_shots/{mining,fishing,farming,idle}/` and run `--import my_shots`.
+   Or put screenshots in `my_shots/{combat,fishing,mining,farming,idle}/` and run `--import my_shots`.
 2. **Annotate boxes.** Use any YOLO-format annotation tool (CVAT, Label Studio, Roboflow, labelImg).
    Put the `.txt` file next to each image, then import with `--import my_shots --classes bobber,ruby,wheat,...`.
    Boxes can also be added in code with `DatasetManager.annotate*`.
@@ -191,6 +192,7 @@ Aim for hundreds of boxes per class. Vary biome, time of day, resource pack, FOV
 | Section | Key | Meaning |
 |---|---|---|
 | capture | `source`, `targetFps`, `queueCapacity`, `loopFiniteSources`, `maxReconnectAttempts`, `reconnectBackoffMillis` | Where frames come from and how the bounded queue behaves |
+| activities | `enabledActivities` (default config: `["COMBAT","FISHING"]`; empty = all) | Which recognisers run and which pages the UI shows |
 | processing | `analysisWidth`, `workerThreads`, `slowFrameMillis`, `previewEnabled`, `previewWidth`, `templatesDir`, `templateThreshold` | Resolution and parallelism |
 | classifier | `windowSize`, `minConfidence`, `ambiguityMargin`, `switchFrames`, `idleThreshold`, `idleMotionThreshold` | Temporal decision rule |
 | model | `modelsDir`, `activeModel`, `confidenceThreshold`, `nmsIouThreshold`, `intraOpThreads` | ONNX detector |
@@ -207,7 +209,7 @@ src/main/java/com/sbvision/
 ├── capture/      FrameSource (screen, folder, video), CapturePipeline (bounded queue, reconnect), MatConverter
 ├── vision/       preprocessing, colour ranges/blobs, MotionTracker, HudAnalyzer, TemplateMatcher, OpenCvLoader
 ├── recognition/  Activity, FrameAnalysis, ConfidenceScorer, TemporalActivityClassifier, RecognitionEngine
-├── activities/   mining/, fishing/, farming/ recognisers + shared base
+├── activities/   combat/, fishing/, mining/, farming/ recognisers + shared base
 ├── models/       ONNX YOLO detector, decoder/NMS, ModelManager, LabelTaxonomy, dataset/, eval/
 ├── analytics/    PerformanceTracker, SystemMonitor, ActivityStatistics
 ├── database/     SQLite + migrations, repositories, async recorder
@@ -233,7 +235,7 @@ config/  models/  templates/  scripts/  src/test/
 
 ## Tests
 
-`mvn test` runs 82 tests:
+`mvn test` runs 89 tests:
 
 - **Screenshot processing:** preprocessing, colour and blob analysis, motion, HUD, template matching, Mat conversion.
 - **Object recognition:** gemstones and mithril, bobber, bite alert, harvest events.

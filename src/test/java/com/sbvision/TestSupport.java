@@ -1,8 +1,5 @@
 package com.sbvision;
 
-import com.sbvision.activities.farming.FarmingRecognizer;
-import com.sbvision.activities.fishing.FishingRecognizer;
-import com.sbvision.activities.mining.MiningRecognizer;
 import com.sbvision.config.AppConfig;
 import com.sbvision.models.ObjectDetector;
 import com.sbvision.recognition.ActivityRecognizer;
@@ -30,8 +27,7 @@ public final class TestSupport {
     }
 
     public static List<ActivityRecognizer> recognizers() {
-        ColorProfiles p = new ColorProfiles();
-        return List.of(new MiningRecognizer(p), new FishingRecognizer(p), new FarmingRecognizer(p));
+        return com.sbvision.AppContext.allRecognizers(new ColorProfiles());
     }
 
     public static RecognitionEngine engine(AppConfig cfg) { return engine(cfg, () -> ObjectDetector.NONE); }

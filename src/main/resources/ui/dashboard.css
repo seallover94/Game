@@ -25,3 +25,5 @@
 .list-view { -fx-font-family: "Consolas", "JetBrains Mono", monospace; -fx-font-size: 12px; }
 .chart-plot-background { -fx-background-color: #1b1f2b; }
 .chart-title, .axis-label, .axis, .chart-legend-item, .chart-pie-label { -fx-text-fill: #d6dbe7; -fx-tick-label-fill: #b8c0d4; }
+.act-combat { -fx-text-fill: #ff5a5a; }
+.bar-combat .bar { -fx-background-color: #ff5a5a; }

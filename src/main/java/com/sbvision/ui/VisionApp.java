@@ -67,17 +67,20 @@ public final class VisionApp extends Application {
             Platform.exit();
             return;
         }
-        pages = List.of(
-                new DashboardPage(ctx),
-                new ActivityPage(ctx, Activity.MINING, "Gemstone veins (saturated stained glass), mithril coverage, stone-dominated "
-                        + "enclosed scenes and block-breaking change at the crosshair. Model labels: ruby, sapphire, mithril, *_ore, block_crack…"),
-                new ActivityPage(ctx, Activity.FISHING, "Water coverage, the red/white bobber (tracked for cast / dip / reel-in), "
-                        + "the red \"!!!\" bite alert and HUD messages after reeling in. Model labels: bobber, bite_alert, sea_creature…"),
-                new ActivityPage(ctx, Activity.FARMING, "Crop colours and dominant crop type, tilled farmland, and harvesting "
-                        + "(crop coverage disappearing at the crosshair). Model labels: wheat, carrot, pumpkin, melon, nether_wart…"),
-                new AnalyticsPage(ctx, background),
-                new DatasetPage(ctx, background),
-                new SettingsPage(ctx));
+        java.util.List<Page> list = new java.util.ArrayList<>();
+        list.add(new DashboardPage(ctx));
+        java.util.Map<Activity, String> descriptions = new java.util.LinkedHashMap<>();
+        descriptions.put(Activity.COMBAT, "Mob nametags with health (\"[Lv5] Zombie 100/100\u2764\"), damage numbers appearing, "
+                + "boss bars and red hurt flashes. Model labels: mob, zombie, damage_number, boss_bar, slayer_boss\u2026");
+        descriptions.put(Activity.FISHING, "Water or lava coverage, the red/white bobber (tracked for cast / dip / reel-in), "
+                + "the red \"!!!\" bite alert, catch messages and sea creatures spawning. Model labels: bobber, bite_alert, sea_creature\u2026");
+        descriptions.put(Activity.MINING, "Gemstone veins, mithril, stone-dominated enclosed scenes and block-breaking change at the crosshair.");
+        descriptions.put(Activity.FARMING, "Crop colours, dominant crop type, farmland and harvesting at the crosshair.");
+        descriptions.forEach((a, d) -> { if (AppContext.isEnabled(ctx.config(), a)) list.add(new ActivityPage(ctx, a, d)); });
+        list.add(new AnalyticsPage(ctx, background));
+        list.add(new DatasetPage(ctx, background));
+        list.add(new SettingsPage(ctx));
+        pages = List.copyOf(list);
 
         BorderPane root = new BorderPane();
         root.getStyleClass().add("root-pane");

@@ -20,6 +20,7 @@ public final class ColorProfiles {
         put("dirt", 8, 70, 50, 20, 190, 150);
         put("foliage", 35, 80, 60, 85, 255, 230);
         // --- fishing ---
+        put("lava", 8, 200, 180, 22, 255, 255);
         put("bobber_red", 172, 150, 120, 8, 255, 255);
         put("bobber_white", 0, 0, 215, 180, 35, 255);
         put("alert_red", 172, 120, 200, 6, 210, 255);

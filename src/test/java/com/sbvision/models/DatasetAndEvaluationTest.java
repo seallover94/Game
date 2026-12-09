@@ -66,9 +66,9 @@ class DatasetAndEvaluationTest {
     void importFolderWithActivityLabelsAndYoloBoxes() throws Exception {
         SyntheticSceneGenerator.writeSamples(dir.resolve("in"), 3);
         Files.writeString(dir.resolve("in/mining/000.txt"), "1 0.5 0.5 0.2 0.2\n");
-        assertEquals(12, ds.importFolder(dir.resolve("in"), List.of("bobber", "ruby")));
-        assertEquals(12, ds.importFolder(dir.resolve("in"), List.of("bobber", "ruby")), "re-import is idempotent");
-        assertEquals(12, ds.repository().images(null).size());
+        assertEquals(15, ds.importFolder(dir.resolve("in"), List.of("bobber", "ruby")));
+        assertEquals(15, ds.importFolder(dir.resolve("in"), List.of("bobber", "ruby")), "re-import is idempotent");
+        assertEquals(15, ds.repository().images(null).size());
         assertEquals(1, ds.repository().annotationCount());
         assertEquals(List.of("ruby"), ds.repository().distinctAnnotationLabels());
         assertTrue(ds.repository().images(null).stream().allMatch(i -> i.activityLabel() != null));
@@ -80,10 +80,10 @@ class DatasetAndEvaluationTest {
         ds.importFolder(dir.resolve("in"), null);
         ds.setValFraction(0.2);
         Map<String, Integer> val = ds.resplitStratified(1);
-        assertEquals(4, val.size());
+        assertEquals(5, val.size());
         val.values().forEach(v -> assertEquals(1, v));
-        assertEquals(4, ds.repository().images(DatasetManager.VAL).size());
-        assertEquals(16, ds.repository().images(DatasetManager.TRAIN).size());
+        assertEquals(5, ds.repository().images(DatasetManager.VAL).size());
+        assertEquals(20, ds.repository().images(DatasetManager.TRAIN).size());
         assertThrows(IllegalArgumentException.class, () -> ds.setValFraction(1.0));
     }
 
@@ -157,8 +157,8 @@ class DatasetAndEvaluationTest {
         EvaluationService svc = new EvaluationService(ds, models, cfg);
         try (RecognitionEngine e = TestSupport.engine(cfg)) {
             ActivityEvaluator.Report r = svc.evaluateActivities(e, DatasetManager.VAL, null);
-            assertEquals(4, r.total());
-            assertEquals(0.75, r.accuracy(), 1e-9, ActivityEvaluator.format(r));
+            assertEquals(5, r.total());
+            assertEquals(0.8, r.accuracy(), 1e-9, ActivityEvaluator.format(r));
             assertThrows(IllegalStateException.class, () -> svc.evaluateDetector(ObjectDetector.NONE, DatasetManager.VAL, null));
         }
         var eval = models.evaluations(1).get(0);

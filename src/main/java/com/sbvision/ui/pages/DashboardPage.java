@@ -54,6 +54,7 @@ public final class DashboardPage implements Page {
         confidence.setPrefWidth(260);
         VBox scores = new VBox(4);
         for (Activity a : Activity.RECOGNISED) {
+            if (!com.sbvision.AppContext.isEnabled(ctx.config(), a)) continue;
             ProgressBar b = new ProgressBar(0);
             b.setPrefWidth(200);
             b.getStyleClass().add("bar-" + a.name().toLowerCase(Locale.ROOT));
@@ -116,7 +117,7 @@ public final class DashboardPage implements Page {
         confidence.setProgress(r.state().confidence());
         confText.setText(Fx.pct(r.state().confidence()) + (r.state().ambiguous() ? " (ambiguous)" : ""));
         reason.setText(r.state().reason());
-        for (Activity a : Activity.RECOGNISED) {
+        for (Activity a : scoreBars.keySet()) {
             scoreBars.get(a).setProgress(r.frameScore(a));
             scoreLabels.get(a).setText(Fx.f2(r.frameScore(a)));
         }

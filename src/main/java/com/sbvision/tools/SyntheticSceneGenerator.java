@@ -51,6 +51,7 @@ public final class SyntheticSceneGenerator {
             case FISHING -> fishing(m, t);
             case MINING -> mining(m, t);
             case FARMING -> farming(m, t);
+            case COMBAT -> combat(m, t);
             default -> idle(m);
         }
         addNoise(m, 6);
@@ -71,6 +72,74 @@ public final class SyntheticSceneGenerator {
             int gw = Math.max(3, bw / 3), gh = gw * 4;
             for (int i = -1; i <= 1; i++) fill(m, cx + i * gw * 2 - gw / 2, cy - bh - gh * 2, gw, gh, new Scalar(85, 85, 255));
         }
+    }
+
+    /** Fishing variant: lava instead of water and/or a sea creature (nametag with health) next to the bobber. */
+    public Mat renderFishing(boolean lava, boolean seaCreature, double t) {
+        Mat m = new Mat(height, width, CvType.CV_8UC3, new Scalar(0, 0, 0));
+        fishing(m, t);
+        if (lava) {
+            Mat mask = new Mat(), hsv = new Mat();
+            Imgproc.cvtColor(m, hsv, Imgproc.COLOR_BGR2HSV);
+            org.opencv.core.Core.inRange(hsv, new Scalar(98, 120, 60), new Scalar(122, 230, 235), mask);
+            m.setTo(new Scalar(18, 90, 230), mask); // lava orange
+            mask.release(); hsv.release();
+        }
+        if (seaCreature) {
+            int cx = (int) (width * 0.62), cy = (int) (height * 0.5);
+            fill(m, cx - width / 40, cy, width / 20, height / 8, new Scalar(90, 120, 40));
+            nametag(m, cx - width / 12, cy - height / 40, "[Lv10] Sea Walker 500/500", true);
+        }
+        addNoise(m, 6);
+        hud(m);
+        return m;
+    }
+
+    private void combat(Mat m, double t) {
+        fill(m, 0, 0, width, (int) (height * 0.42), SKY);
+        fill(m, 0, (int) (height * 0.42), width, height, new Scalar(70, 110, 90)); // trampled grass/dirt
+        int frame = (int) Math.round(t * 20);
+        int[][] mobs = {{30, 52}, {52, 56}, {68, 50}}; // percent x/y of each zombie
+        for (int i = 0; i < mobs.length; i++) {
+            int x = width * mobs[i][0] / 100, y = height * mobs[i][1] / 100;
+            fill(m, x, y, width / 40, height / 7, new Scalar(50, 100, 40));         // body
+            fill(m, x, y - height / 30, width / 40, height / 30, new Scalar(60, 140, 60)); // head
+            int hp = Math.max(1, 100 - frame * (7 + 3 * i) % 100);
+            nametag(m, x - width / 25, y - height / 14, "[Lv5] Zombie " + hp + "/100", true);
+        }
+        // Damage numbers float up at a different place every frame.
+        Random r = new Random(1000 + frame);
+        for (int i = 0; i < 2; i++) {
+            int x = width * (25 + r.nextInt(45)) / 100, y = height * (25 + r.nextInt(20)) / 100;
+            boolean crit = r.nextBoolean();
+            text(m, x, y, String.format(Locale.ROOT, "%,d", 200 + r.nextInt(5000)),
+                    crit ? new Scalar(0, 170, 255) : new Scalar(255, 255, 255));
+        }
+        if (t >= 0.5) fill(m, (int) (width * 0.3), (int) (height * 0.03), (int) (width * 0.4), Math.max(4, height / 90),
+                new Scalar(200, 60, 255)); // pink boss bar
+    }
+
+    private void nametag(Mat m, int x, int y, String label, boolean health) {
+        int split = label.lastIndexOf(' ');
+        String name = health ? label.substring(0, split + 1) : label;
+        text(m, x, y, name, new Scalar(255, 255, 255));
+        if (health) {
+            int[] base = new int[1];
+            double w = Imgproc.getTextSize(name, Imgproc.FONT_HERSHEY_PLAIN, fontScale(), 2, base).width;
+            text(m, x + (int) w, y, label.substring(split + 1), new Scalar(85, 255, 85));
+            double w2 = Imgproc.getTextSize(label.substring(split + 1), Imgproc.FONT_HERSHEY_PLAIN, fontScale(), 2, base).width;
+            text(m, x + (int) (w + w2) + 2, y, "<3", new Scalar(85, 85, 255));
+        }
+    }
+
+    private double fontScale() { return Math.max(0.8, width / 900.0); }
+
+    /** Minecraft-style text: coloured glyphs with a dark drop shadow. */
+    private void text(Mat m, int x, int y, String s, Scalar color) {
+        int th = Math.max(1, width / 640);
+        int off = Math.max(1, width / 640);
+        Imgproc.putText(m, s, new Point(x + off, y + off), Imgproc.FONT_HERSHEY_PLAIN, fontScale(), new Scalar(color.val[0] / 4, color.val[1] / 4, color.val[2] / 4), th + 1);
+        Imgproc.putText(m, s, new Point(x, y), Imgproc.FONT_HERSHEY_PLAIN, fontScale(), color, th);
     }
 
     private void mining(Mat m, double t) {
@@ -148,7 +217,7 @@ public final class SyntheticSceneGenerator {
     /** Writes a labelled folder structure (&lt;out&gt;/&lt;activity&gt;/NNN.png) of animated sequences. */
     public static void writeSamples(Path out, int framesPerActivity) throws IOException {
         SyntheticSceneGenerator g = new SyntheticSceneGenerator(1280, 720, 7);
-        for (Activity a : new Activity[]{Activity.MINING, Activity.FISHING, Activity.FARMING, Activity.IDLE}) {
+        for (Activity a : new Activity[]{Activity.COMBAT, Activity.MINING, Activity.FISHING, Activity.FARMING, Activity.IDLE}) {
             Path dir = out.resolve(a.name().toLowerCase(Locale.ROOT));
             Files.createDirectories(dir);
             for (int i = 0; i < framesPerActivity; i++) {

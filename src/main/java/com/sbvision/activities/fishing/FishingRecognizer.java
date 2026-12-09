@@ -36,11 +36,14 @@ public final class FishingRecognizer extends AbstractActivityRecognizer {
     public static final String EVT_REELED = "LINE_REELED";
     public static final String EVT_BITE = "BITE_ALERT";
     public static final String EVT_CATCH = "CATCH_NOTIFICATION";
+    public static final String EVT_SEA_CREATURE = "SEA_CREATURE_SPAWNED";
 
     private BoundingBox lastBobber;
     private int framesWithout = 1000, framesWith;
     private long reeledAtSeq = -1000, lastBiteSeq = -1000;
     private double bobberMemory;
+    private int prevTagCount;
+    private long lastSeaCreatureSeq = -1000;
 
     public FishingRecognizer(ColorProfiles colors) { super(colors); }
 
@@ -56,6 +59,7 @@ public final class FishingRecognizer extends AbstractActivityRecognizer {
         double area = f.area();
         Rect world = ColorAnalyzer.relative(f.hsv(), 0, 0.15, 1, 0.73);
         double water = ColorAnalyzer.fraction(f.hsv(), colors.get("water"), world);
+        double lava = ColorAnalyzer.fraction(f.hsv(), colors.get("lava"), world);
 
         // --- bobber ---
         BoundingBox bobber = null;
@@ -65,7 +69,9 @@ public final class FishingRecognizer extends AbstractActivityRecognizer {
             BoundingBox near = grow(b.box(), 1.0, f);
             BoundingBox around = grow(b.box(), 4.0, f);
             double white = ColorAnalyzer.fraction(f.hsv(), colors.get("bobber_white"), rect(near));
-            double wat = ColorAnalyzer.fraction(f.hsv(), colors.get("water"), rect(around));
+            Rect ar = rect(around);
+            double wat = Math.max(ColorAnalyzer.fraction(f.hsv(), colors.get("water"), ar),
+                    ColorAnalyzer.fraction(f.hsv(), colors.get("lava"), ar));
             if (wat < 0.15) continue;
             double c = ConfidenceScorer.clamp01(0.35 + 0.3 * Math.min(1, white / 0.08) + 0.35 * Math.min(1, wat / 0.5));
             if (c > bobberConf) { bobberConf = c; bobber = b.box(); }
@@ -106,8 +112,20 @@ public final class FishingRecognizer extends AbstractActivityRecognizer {
             reeledAtSeq = -1000;
         }
 
+        // --- sea creature: a new health nametag shortly after a bite or reel-in ---
+        boolean recentCatch = f.sequence() - lastBiteSeq <= 40 || f.sequence() - reeledAtSeq <= 40;
+        List<com.sbvision.vision.TextLineDetector.TextLine> tags = com.sbvision.vision.TextLineDetector
+                .detect(f.hsv(), ColorAnalyzer.relative(f.hsv(), 0.02, 0.06, 0.76, 0.66)).stream()
+                .filter(com.sbvision.vision.TextLineDetector.TextLine::healthColoured).toList();
+        if (recentCatch && tags.size() > prevTagCount && !f.motion().cameraMotion() && f.sequence() - lastSeaCreatureSeq > 20) {
+            lastSeaCreatureSeq = f.sequence();
+            events.add(event(EVT_SEA_CREATURE, 0.55, "new health nametag after a catch", f));
+        }
+        prevTagCount = tags.size();
+
         Map<String, Double> feats = new LinkedHashMap<>();
-        feats.put("water", ConfidenceScorer.saturate(water, 0.30));
+        feats.put("water", ConfidenceScorer.saturate(Math.max(water, lava * 1.5), 0.30));
+        feats.put("lava", ConfidenceScorer.saturate(lava, 0.2));
         feats.put("bobber", bobberConf);
         feats.put("bobber_memory", ConfidenceScorer.saturate(bobberMemory, 0.5));
         feats.put("bite_alert", alert);
@@ -164,5 +182,7 @@ public final class FishingRecognizer extends AbstractActivityRecognizer {
         framesWith = 0;
         reeledAtSeq = lastBiteSeq = -1000;
         bobberMemory = 0;
+        prevTagCount = 0;
+        lastSeaCreatureSeq = -1000;
     }
 }

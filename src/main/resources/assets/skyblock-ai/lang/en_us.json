@@ -1,0 +1,18 @@
+{
+  "skyblock-ai.name": "SkyBlock AI",
+  "skyblock-ai.hud.brain_state": "Brain: %s",
+  "skyblock-ai.hud.strategy": "Strategy: %s",
+  "skyblock-ai.hud.coins_hr": "Coins/hr: %s",
+  "skyblock-ai.hud.location": "Location: %s",
+  "skyblock-ai.command.status": "Shows AI status",
+  "skyblock-ai.command.start": "Start AI brain",
+  "skyblock-ai.command.stop": "Stop AI brain",
+  "skyblock-ai.command.objective": "Set AI objective",
+  "skyblock-ai.command.market": "Show market prices",
+  "skyblock-ai.command.stats": "Show session stats",
+  "skyblock-ai.screen.title": "SkyBlock AI Dashboard",
+  "skyblock-ai.screen.brain": "AI Brain",
+  "skyblock-ai.screen.market": "Market",
+  "skyblock-ai.screen.intelligence": "Intelligence",
+  "skyblock-ai.screen.settings": "Settings"
+}

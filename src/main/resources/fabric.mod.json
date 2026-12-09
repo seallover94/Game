@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "skyblock-ai",
+  "version": "${version}",
+  "name": "SkyBlock AI",
+  "description": "Autonomous AI companion for Hypixel SkyBlock — strategy, market intelligence, and gameplay assistance.",
+  "authors": ["sbvision"],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/skyblock-ai/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.sbvision.SkyBlockMod"]
+  },
+  "mixins": ["skyblock-ai.mixins.json"],
+  "accessWidener": "skyblock-ai.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

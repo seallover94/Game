@@ -36,9 +36,35 @@
     "datasetDir": "dataset",
     "persistEveryNFrames": 10
   },
+  "location": {
+    "enabled": true,
+    "everyNFrames": 3,
+    "glyphBank": "font/glyphs.json",
+    "catalog": "config/world/locations.json",
+    "minAreaSimilarity": 0.75,
+    "confirmReadings": 2
+  },
+  "discord": {
+    "enabled": false,
+    "botToken": "",
+    "webhookUrl": "",
+    "authorizedUserIds": [],
+    "rateLimitPerMinute": 30
+  },
+  "brain": {
+    "enabled": true,
+    "switchThreshold": 1.15,
+    "tickIntervalSeconds": 1
+  },
+  "market": {
+    "hypixelApiKey": "",
+    "refreshIntervalMinutes": 5
+  },
   "colorOverrides": {},
   "enabledActivities": [
     "COMBAT",
-    "FISHING"
+    "FISHING",
+    "MINING",
+    "FARMING"
   ]
 }

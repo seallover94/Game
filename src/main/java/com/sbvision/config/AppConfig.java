@@ -19,6 +19,9 @@ public class AppConfig {
     public Model model = new Model();
     public Storage storage = new Storage();
     public Location location = new Location();
+    public Discord discord = new Discord();
+    public Brain brain = new Brain();
+    public Market market = new Market();
     /** Activities to recognise (any of COMBAT, FISHING, MINING, FARMING). Disabled ones always score 0. */
     public List<String> enabledActivities = new ArrayList<>(List.of("COMBAT", "FISHING", "MINING", "FARMING"));
     /** Optional overrides of colour ranges used by the heuristic recognisers, keyed by range name. */
@@ -93,6 +96,28 @@ public class AppConfig {
         public double minAreaSimilarity = 0.75;
         /** Consecutive matching readings before the current area changes. */
         public int confirmReadings = 2;
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class Discord {
+        public boolean enabled = false;
+        public String botToken = "";
+        public String webhookUrl = "";
+        public List<String> authorizedUserIds = new ArrayList<>();
+        public int rateLimitPerMinute = 30;
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class Brain {
+        public boolean enabled = true;
+        public double switchThreshold = 1.15;
+        public int tickIntervalSeconds = 1;
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class Market {
+        public String hypixelApiKey = "";
+        public int refreshIntervalMinutes = 5;
     }
 
     public static class Storage {

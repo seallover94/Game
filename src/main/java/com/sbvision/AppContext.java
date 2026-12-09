@@ -11,6 +11,7 @@ import com.sbvision.activities.fishing.FishingRecognizer;
 import com.sbvision.activities.mining.MiningRecognizer;
 import com.sbvision.analytics.ActivityStatistics;
 import com.sbvision.analytics.SystemMonitor;
+import com.sbvision.brain.AiBrain;
 import com.sbvision.capture.CaptureException;
 import com.sbvision.capture.CapturePipeline;
 import com.sbvision.capture.FrameSources;
@@ -21,6 +22,15 @@ import com.sbvision.database.Database;
 import com.sbvision.database.DatasetRepository;
 import com.sbvision.database.ModelRepository;
 import com.sbvision.database.RecognitionRepository;
+import com.sbvision.intelligence.FarmingIntelligence;
+import com.sbvision.intelligence.FishingIntelligence;
+import com.sbvision.intelligence.MiningIntelligence;
+import com.sbvision.inventory.InventoryTracker;
+import com.sbvision.knowledge.KnowledgeBase;
+import com.sbvision.learning.LearningEngine;
+import com.sbvision.market.MarketIntelligence;
+import com.sbvision.memory.MemoryStore;
+import com.sbvision.navigation.Navigator;
 import com.sbvision.models.ModelDescriptor;
 import com.sbvision.models.ModelManager;
 import com.sbvision.models.ModelStatus;
@@ -29,6 +39,7 @@ import com.sbvision.models.eval.EvaluationService;
 import com.sbvision.recognition.ActivityRecognizer;
 import com.sbvision.recognition.RecognitionEngine;
 import com.sbvision.recognition.RecognitionResult;
+import com.sbvision.strategy.StrategyManager;
 import com.sbvision.vision.ColorProfiles;
 import com.sbvision.vision.OpenCvLoader;
 import com.sbvision.vision.TemplateMatcher;
@@ -62,6 +73,17 @@ public final class AppContext implements AutoCloseable {
     private final DatasetManager dataset;
     private final EvaluationService evaluation;
     private final SystemMonitor systemMonitor = new SystemMonitor();
+    private final KnowledgeBase knowledgeBase;
+    private final MarketIntelligence marketIntelligence;
+    private final MemoryStore memoryStore;
+    private final InventoryTracker inventoryTracker;
+    private final StrategyManager strategyManager;
+    private final AiBrain aiBrain;
+    private final Navigator navigator;
+    private final LearningEngine learningEngine;
+    private final MiningIntelligence miningIntelligence;
+    private final FishingIntelligence fishingIntelligence;
+    private final FarmingIntelligence farmingIntelligence;
     private final AtomicReference<RecognitionResult> latest = new AtomicReference<>();
     private final AtomicReference<String> captureStatus = new AtomicReference<>("Stopped");
     private CapturePipeline pipeline;
@@ -104,6 +126,26 @@ public final class AppContext implements AutoCloseable {
 
         this.dataset = new DatasetManager(datasetRepo, Path.of(config.storage.datasetDir));
         this.evaluation = new EvaluationService(dataset, modelRepo, config);
+
+        this.knowledgeBase = KnowledgeBase.load(Path.of("data/knowledge"));
+        this.marketIntelligence = new MarketIntelligence(config.market.hypixelApiKey);
+        this.memoryStore = new MemoryStore(database);
+        this.inventoryTracker = new InventoryTracker(marketIntelligence);
+        this.strategyManager = new StrategyManager(knowledgeBase, marketIntelligence, memoryStore);
+        this.aiBrain = new AiBrain(strategyManager, memoryStore);
+        this.navigator = new Navigator(knowledgeBase);
+        this.learningEngine = new LearningEngine(memoryStore);
+        this.miningIntelligence = new MiningIntelligence(knowledgeBase, marketIntelligence);
+        this.fishingIntelligence = new FishingIntelligence(knowledgeBase, marketIntelligence);
+        this.farmingIntelligence = new FarmingIntelligence(knowledgeBase, marketIntelligence);
+        engine.addListener(aiBrain::observe);
+        engine.addListener(r -> {
+            if (r.location() != null) navigator.updateLocation(r.location());
+        });
+        LOG.info("AI Brain initialized: {} items, {} mining resources, {} crops, {} fishing locations",
+                knowledgeBase.totalItems(), knowledgeBase.miningResources().size(),
+                knowledgeBase.farmingCrops().size(), knowledgeBase.fishingLocations().size());
+
         loadModel();
     }
 
@@ -173,6 +215,17 @@ public final class AppContext implements AutoCloseable {
     public SystemMonitor systemMonitor() { return systemMonitor; }
     public WorldCatalog worldCatalog() { return worldCatalog; }
     public GlyphBank glyphBank() { return glyphBank; }
+    public KnowledgeBase knowledgeBase() { return knowledgeBase; }
+    public MarketIntelligence marketIntelligence() { return marketIntelligence; }
+    public MemoryStore memoryStore() { return memoryStore; }
+    public InventoryTracker inventoryTracker() { return inventoryTracker; }
+    public StrategyManager strategyManager() { return strategyManager; }
+    public AiBrain aiBrain() { return aiBrain; }
+    public Navigator navigator() { return navigator; }
+    public LearningEngine learningEngine() { return learningEngine; }
+    public MiningIntelligence miningIntelligence() { return miningIntelligence; }
+    public FishingIntelligence fishingIntelligence() { return fishingIntelligence; }
+    public FarmingIntelligence farmingIntelligence() { return farmingIntelligence; }
 
     /** Saves glyphs taught from the dashboard. */
     public void saveGlyphBank() throws java.io.IOException { glyphBank.save(glyphBankPath); }
@@ -194,6 +247,9 @@ public final class AppContext implements AutoCloseable {
     @Override
     public void close() {
         stop();
+        aiBrain.close();
+        marketIntelligence.close();
+        memoryStore.close();
         engine.close();
         recorder.close();
         modelManager.close();

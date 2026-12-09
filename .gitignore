@@ -14,3 +14,9 @@ config/*.tmp
 .vscode/
 __pycache__/
 /previews/
+
+# Gradle
+/build/
+/.gradle/
+/run/
+/remappedSrc/

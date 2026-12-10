@@ -1,20 +1,29 @@
 package com.sbvision.mod;
 
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.sbvision.SkyBlockMod;
 import com.sbvision.brain.AiBrain;
 import com.sbvision.market.MarketData;
 import com.sbvision.strategy.Objective;
 import com.sbvision.strategy.Strategy;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
 
-import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.argument;
-import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal;
-
 public class ModCommands {
+
+    private static LiteralArgumentBuilder<FabricClientCommandSource> literal(String name) {
+        return LiteralArgumentBuilder.literal(name);
+    }
+
+    private static <T> RequiredArgumentBuilder<FabricClientCommandSource, T> argument(
+            String name, com.mojang.brigadier.arguments.ArgumentType<T> type) {
+        return RequiredArgumentBuilder.argument(name, type);
+    }
 
     public static void register() {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {

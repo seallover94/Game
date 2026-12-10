@@ -15,18 +15,13 @@ import com.sbvision.memory.MemoryStore;
 import com.sbvision.mod.ChatListener;
 import com.sbvision.mod.ChatParser;
 import com.sbvision.mod.GameStateReader;
-import com.sbvision.mod.HudOverlay;
 import com.sbvision.mod.ModCommands;
 import com.sbvision.mod.ModNavigator;
 import com.sbvision.mod.PlayerController;
 import com.sbvision.strategy.StrategyManager;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import net.minecraft.client.KeyMapping;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -51,13 +46,9 @@ public class SkyBlockMod implements ClientModInitializer {
     private GameStateReader gameState;
     private PlayerController playerController;
     private ModNavigator navigator;
-    private HudOverlay hud;
     private ChatParser chatParser;
     private AuctionSniper auctionSniper;
     private AppConfig config;
-
-    private KeyMapping dashboardKey;
-    private KeyMapping toggleBrainKey;
 
     private int tickCounter;
 
@@ -68,13 +59,11 @@ public class SkyBlockMod implements ClientModInitializer {
 
         loadConfig();
         initSubsystems();
-        registerKeybinds();
         registerEvents();
         ModCommands.register();
         ChatListener.register();
 
-        LOG.info("SkyBlock AI ready — press {} to open dashboard, {} to toggle brain",
-                "R", "B");
+        LOG.info("SkyBlock AI ready — use /sbai commands to control");
     }
 
     private void loadConfig() {
@@ -100,7 +89,6 @@ public class SkyBlockMod implements ClientModInitializer {
         gameState = new GameStateReader(knowledge);
         playerController = new PlayerController();
         navigator = new ModNavigator(knowledge);
-        hud = new HudOverlay(this);
         chatParser = new ChatParser();
         auctionSniper = new AuctionSniper(market);
 
@@ -109,35 +97,9 @@ public class SkyBlockMod implements ClientModInitializer {
         }
     }
 
-    private void registerKeybinds() {
-        dashboardKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.skyblock-ai.dashboard",
-                GLFW.GLFW_KEY_R,
-                "key.categories.misc"
-        ));
-        toggleBrainKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.skyblock-ai.toggle_brain",
-                GLFW.GLFW_KEY_B,
-                "key.categories.misc"
-        ));
-    }
-
     private void registerEvents() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null) return;
-
-            while (dashboardKey.consumeClick()) {
-                client.setScreen(new com.sbvision.gui.DashboardScreen());
-            }
-            while (toggleBrainKey.consumeClick()) {
-                if (brain.state() == AiBrain.State.RUNNING) {
-                    brain.stop();
-                    sendChat("SkyBlock AI brain stopped.");
-                } else {
-                    brain.start();
-                    sendChat("SkyBlock AI brain started.");
-                }
-            }
 
             tickCounter++;
             if (tickCounter % 20 == 0) {
@@ -148,10 +110,6 @@ public class SkyBlockMod implements ClientModInitializer {
                     navigator.tick(client.player);
                 }
             }
-        });
-
-        HudRenderCallback.EVENT.register((drawContext, renderTickCounter) -> {
-            hud.render(drawContext, renderTickCounter);
         });
     }
 

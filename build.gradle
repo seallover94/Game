@@ -20,8 +20,8 @@ loom {
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
     // SQLite for persistent memory
     include implementation("org.xerial:sqlite-jdbc:3.46.1.3")
@@ -51,12 +51,34 @@ processResources {
     }
 }
 
+tasks.register('findMcClasses') {
+    dependsOn 'configureClientLaunch'
+    doLast {
+        def terms = ['GuiGraphics','HudRender','KeyBinding','KeyMapping','ClientCommand','AbstractWidget','DisplaySlot','Category']
+        configurations.compileClasspath.resolve().each { jar ->
+            try {
+                new java.util.zip.ZipFile(jar).entries().each { entry ->
+                    def n = entry.name
+                    if (n.endsWith('.class')) {
+                        terms.each { t ->
+                            if (n.contains(t)) println "${jar.name} -> ${n.replace('/','.').replace('.class','')}"
+                        }
+                    }
+                }
+            } catch (e) {}
+        }
+    }
+}
+
 sourceSets.main {
     java {
         // Exclude old standalone JavaFX UI and standalone entry points
         exclude 'com/sbvision/ui/**'
         exclude 'com/sbvision/Launcher.java'
         exclude 'com/sbvision/AppContext.java'
+        // Exclude GUI components until MC 26.2 rendering API names are confirmed
+        exclude 'com/sbvision/gui/**'
+        exclude 'com/sbvision/mod/HudOverlay.java'
     }
 }
 

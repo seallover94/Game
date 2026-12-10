@@ -1,19 +1,21 @@
 package com.sbvision.logging;
 
-import ch.qos.logback.classic.Level;
-import ch.qos.logback.classic.Logger;
 import org.slf4j.LoggerFactory;
 
-/** Runtime control over logging (log files / patterns are configured in logback.xml). */
 public final class LogSetup {
     private LogSetup() {}
 
     public static void setRootLevel(String level) {
-        Logger root = (Logger) LoggerFactory.getLogger(org.slf4j.Logger.ROOT_LOGGER_NAME);
-        root.setLevel(Level.toLevel(level, Level.INFO));
+        try {
+            Object root = LoggerFactory.getLogger(org.slf4j.Logger.ROOT_LOGGER_NAME);
+            Class<?> levelClass = Class.forName("ch.qos.logback.classic.Level");
+            var toLevel = levelClass.getMethod("toLevel", String.class, Object.class);
+            Object infoLevel = levelClass.getField("INFO").get(null);
+            Object resolved = toLevel.invoke(null, level, infoLevel);
+            root.getClass().getMethod("setLevel", levelClass).invoke(root, resolved);
+        } catch (Exception ignored) {}
     }
 
-    /** Installs a default handler so uncaught exceptions on any thread are logged rather than lost. */
     public static void installUncaughtHandler() {
         org.slf4j.Logger log = LoggerFactory.getLogger("uncaught");
         Thread.setDefaultUncaughtExceptionHandler((t, e) ->

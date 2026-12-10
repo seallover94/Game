@@ -5,6 +5,7 @@ import com.sbvision.knowledge.KnowledgeBase;
 import com.sbvision.recognition.Activity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -47,7 +48,7 @@ public class GameStateReader {
         LocalPlayer player = client.player;
         Level level = client.level;
 
-        readScoreboard(player);
+        readScoreboard(player, level);
         detectedActivity = detectActivity(player, level);
         int filledSlots = countFilledSlots(player);
         boolean invFull = filledSlots >= 36;
@@ -64,8 +65,8 @@ public class GameStateReader {
         );
     }
 
-    private void readScoreboard(LocalPlayer player) {
-        Scoreboard scoreboard = player.getScoreboard();
+    private void readScoreboard(LocalPlayer player, Level level) {
+        Scoreboard scoreboard = level.getScoreboard();
         if (scoreboard == null) return;
 
         Objective sidebar = scoreboard.getDisplayObjective(DisplaySlot.SIDEBAR);
@@ -140,7 +141,9 @@ public class GameStateReader {
 
     private List<String> getEquipment(LocalPlayer player) {
         List<String> equipment = new ArrayList<>();
-        for (var stack : player.getArmorSlots()) {
+        EquipmentSlot[] armorSlots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+        for (EquipmentSlot slot : armorSlots) {
+            ItemStack stack = player.getItemBySlot(slot);
             if (!stack.isEmpty()) {
                 equipment.add(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
             }

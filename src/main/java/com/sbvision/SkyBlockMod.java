@@ -25,7 +25,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.KeyMapping;
-import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
@@ -81,16 +80,16 @@ public class SkyBlockMod implements ClientModInitializer {
     private void loadConfig() {
         Path configDir = Path.of("config", MOD_ID);
         configDir.toFile().mkdirs();
-        config = ConfigLoader.load(configDir.resolve("config.json"));
+        config = new ConfigLoader(configDir.resolve("config.json")).load();
     }
 
     private void initSubsystems() {
         Path dataDir = Path.of("config", MOD_ID, "data");
         dataDir.toFile().mkdirs();
 
-        db = new Database(dataDir.resolve("skyblock-ai.db"));
+        db = Database.open(dataDir.resolve("skyblock-ai.db"));
         knowledge = new KnowledgeBase();
-        market = new MarketIntelligence(config.market() != null ? config.market().apiKey() : "");
+        market = new MarketIntelligence(config.market != null ? config.market.hypixelApiKey : "");
         memory = new MemoryStore(db);
         strategyManager = new StrategyManager(knowledge, market, memory);
         brain = new AiBrain(strategyManager, memory);
@@ -105,7 +104,7 @@ public class SkyBlockMod implements ClientModInitializer {
         chatParser = new ChatParser();
         auctionSniper = new AuctionSniper(market);
 
-        if (config.market() != null && config.market().livePricing()) {
+        if (config.market != null && !config.market.hypixelApiKey.isEmpty()) {
             market.startLiveFetching();
         }
     }
@@ -113,15 +112,13 @@ public class SkyBlockMod implements ClientModInitializer {
     private void registerKeybinds() {
         dashboardKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.skyblock-ai.dashboard",
-                InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_R,
-                "category.skyblock-ai"
+                "key.categories.misc"
         ));
         toggleBrainKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.skyblock-ai.toggle_brain",
-                InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_B,
-                "category.skyblock-ai"
+                "key.categories.misc"
         ));
     }
 
@@ -161,8 +158,8 @@ public class SkyBlockMod implements ClientModInitializer {
     private void sendChat(String message) {
         var client = net.minecraft.client.Minecraft.getInstance();
         if (client.player != null) {
-            client.player.displayClientMessage(
-                    Component.literal("§b[SkyBlock AI]§r " + message), false);
+            client.player.sendSystemMessage(
+                    Component.literal("§b[SkyBlock AI]§r " + message));
         }
     }
 

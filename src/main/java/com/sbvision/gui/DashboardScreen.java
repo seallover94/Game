@@ -10,15 +10,10 @@ import com.sbvision.strategy.Strategy;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.CyclingButton;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
 
-/**
- * Full-featured dashboard with Lunar/Badlion-style dark UI.
- * Sidebar navigation, stat cards, strategy list, toggles, and market view.
- */
 public class DashboardScreen extends Screen {
 
     private enum Tab { OVERVIEW, STRATEGIES, MARKET, AUTOMATION, STATS }
@@ -54,10 +49,10 @@ public class DashboardScreen extends Screen {
 
         for (int i = 0; i < tabs.length; i++) {
             final Tab tab = tabs[i];
-            addDrawableChild(Button.builder(Component.literal(labels[i]), btn -> {
+            addRenderableWidget(Button.builder(Component.literal(labels[i]), btn -> {
                 currentTab = tab;
                 clearAndInit();
-            }).dimensions(px + 4, y + i * (btnH + 2), Theme.SIDEBAR_W - 8, btnH).build());
+            }).bounds(px + 4, y + i * (btnH + 2), Theme.SIDEBAR_W - 8, btnH).build());
         }
     }
 
@@ -68,7 +63,7 @@ public class DashboardScreen extends Screen {
 
         switch (currentTab) {
             case OVERVIEW -> {
-                addDrawableChild(Button.builder(
+                addRenderableWidget(Button.builder(
                         Component.literal(mod.brain().state() == AiBrain.State.RUNNING ? "Stop Brain" : "Start Brain"),
                         btn -> {
                             if (mod.brain().state() == AiBrain.State.RUNNING) {
@@ -78,30 +73,32 @@ public class DashboardScreen extends Screen {
                                 mod.brain().start();
                                 btn.setMessage(Component.literal("Stop Brain"));
                             }
-                        }).dimensions(x, y, 100, 20).build());
+                        }).bounds(x, y, 100, 20).build());
 
-                addDrawableChild(CyclingButton.builder(
-                                (Objective obj) -> Component.literal(obj.name().replace('_', ' ')))
-                        .values(Objective.values())
-                        .initially(mod.brain().objective())
-                        .build(x + 108, y, 140, 20,
-                                Component.literal("Objective"),
-                                (btn, obj) -> mod.brain().setObjective(obj)));
+                // Objective cycling button
+                addRenderableWidget(Button.builder(
+                        Component.literal("Objective: " + mod.brain().objective().name().replace('_', ' ')),
+                        btn -> {
+                            Objective[] vals = Objective.values();
+                            int idx = (mod.brain().objective().ordinal() + 1) % vals.length;
+                            mod.brain().setObjective(vals[idx]);
+                            btn.setMessage(Component.literal("Objective: " + vals[idx].name().replace('_', ' ')));
+                        }).bounds(x + 108, y, 140, 20).build());
             }
             case AUTOMATION -> {
                 int ty = contentY + 8;
-                addDrawableChild(new ToggleWidget(x, ty, "Auto Mining", mod.playerController().isAutoMining(),
+                addRenderableWidget(new ToggleWidget(x, ty, "Auto Mining", mod.playerController().isAutoMining(),
                         on -> { if (on) mod.playerController().startMining(); else mod.playerController().stopMining(); }));
-                addDrawableChild(new ToggleWidget(x, ty + 24, "Auto Fishing", mod.playerController().isAutoFishing(),
+                addRenderableWidget(new ToggleWidget(x, ty + 24, "Auto Fishing", mod.playerController().isAutoFishing(),
                         on -> { if (on) mod.playerController().startFishing(); else mod.playerController().stopFishing(); }));
-                addDrawableChild(new ToggleWidget(x, ty + 48, "Auto Farming", mod.playerController().isAutoFarming(),
+                addRenderableWidget(new ToggleWidget(x, ty + 48, "Auto Farming", mod.playerController().isAutoFarming(),
                         on -> { if (on) mod.playerController().startFarming(); else mod.playerController().stopFarming(); }));
-                addDrawableChild(new ToggleWidget(x, ty + 72, "Live Prices", false,
+                addRenderableWidget(new ToggleWidget(x, ty + 72, "Live Prices", false,
                         on -> { if (on) mod.market().startLiveFetching(); else mod.market().stopLiveFetching(); }));
-                addDrawableChild(Button.builder(Component.literal("Stop All"), btn -> {
+                addRenderableWidget(Button.builder(Component.literal("Stop All"), btn -> {
                     mod.playerController().stopAll();
                     clearAndInit();
-                }).dimensions(x, ty + 100, 80, 20).build());
+                }).bounds(x, ty + 100, 80, 20).build());
             }
             default -> {}
         }
@@ -115,29 +112,19 @@ public class DashboardScreen extends Screen {
         int px = (width - panelW) / 2;
         int py = (height - panelH) / 2;
 
-        // ── Dim background ──
         ctx.fill(0, 0, width, height, 0xAA000000);
-
-        // ── Main panel ──
         Theme.roundedRect(ctx, px, py, panelW, panelH, Theme.BG_DARK);
-
-        // ── Sidebar ──
         Theme.roundedRect(ctx, px, py, Theme.SIDEBAR_W, panelH, Theme.BG_SIDEBAR);
-        // Sidebar accent line
         ctx.fill(px + Theme.SIDEBAR_W, py + 4, px + Theme.SIDEBAR_W + 1, py + panelH - 4, Theme.BORDER);
 
-        // ── Header gradient ──
         Theme.gradient(ctx, px + Theme.SIDEBAR_W + 1, py, panelW - Theme.SIDEBAR_W - 1, Theme.HEADER_H,
                 Theme.GRAD_START, Theme.GRAD_END);
 
-        // Title
         ctx.drawString(font, "§lSkyBlock AI", px + Theme.SIDEBAR_W + 10, py + 11,
                 Theme.TEXT_PRIMARY);
-        // Tab name
         ctx.drawString(font, " §7" + currentTab.name(), px + Theme.SIDEBAR_W + 85, py + 11,
                 Theme.TEXT_MUTED);
 
-        // ── Status indicator in header ──
         int dotColor = switch (mod.brain().state()) {
             case RUNNING -> Theme.ACCENT_GREEN;
             case PAUSED -> Theme.ACCENT_YELLOW;
@@ -146,12 +133,11 @@ public class DashboardScreen extends Screen {
         };
         Theme.statusDot(ctx, px + panelW - 16, py + 13, dotColor);
 
-        // ── Content area ──
         switch (currentTab) {
             case OVERVIEW -> renderOverview(ctx, mod);
             case STRATEGIES -> renderStrategies(ctx, mod);
             case MARKET -> renderMarket(ctx, mod);
-            case AUTOMATION -> {} // widgets handle it
+            case AUTOMATION -> {}
             case STATS -> renderStats(ctx, mod);
         }
 
@@ -166,7 +152,6 @@ public class DashboardScreen extends Screen {
         AiBrain brain = mod.brain();
         Strategy strat = brain.currentStrategy();
 
-        // ── Stat cards row ──
         new StatCard("COINS/HR",
                 strat != null ? String.format("%,.0f", strat.estimatedCoinsPerHour()) : "—",
                 strat != null ? strat.name() : "idle",
@@ -195,7 +180,6 @@ public class DashboardScreen extends Screen {
 
         y += cardH + 10;
 
-        // ── Confidence bar ──
         double confidence = strat != null ? strat.confidence() : 0;
         ctx.drawString(font, "Confidence", x, y, Theme.TEXT_SECONDARY);
         ctx.drawString(font, String.format("%.0f%%", confidence * 100),
@@ -204,8 +188,6 @@ public class DashboardScreen extends Screen {
         Theme.progressBar(ctx, x, y, contentW, 6, confidence, Theme.ACCENT_BLUE);
 
         y += 16;
-
-        // ── Recent activity ──
         ctx.drawString(font, "Activity: " + gs.detectedActivity().name(), x, y, Theme.TEXT_SECONDARY);
     }
 
@@ -228,16 +210,13 @@ public class DashboardScreen extends Screen {
             boolean isActive = brain.currentStrategy() != null
                     && brain.currentStrategy().name().equals(s.name());
 
-            // Row background
             if (isActive) {
                 Theme.roundedRect(ctx, x, y, contentW, 24, Theme.BG_CARD_HOVER);
                 ctx.fill(x, y, x + 2, y + 24, Theme.ACCENT_BLUE);
             }
 
-            // Name
             ctx.drawString(font, truncate(s.name(), 22), x + 6, y + 3, Theme.TEXT_PRIMARY);
 
-            // Activity badge
             int badgeColor = switch (s.activity()) {
                 case MINING -> Theme.ACCENT_CYAN;
                 case FISHING -> Theme.ACCENT_BLUE;
@@ -248,12 +227,10 @@ public class DashboardScreen extends Screen {
             Theme.statusDot(ctx, x + contentW - 80, y + 5, badgeColor);
             ctx.drawString(font, s.activity().name(), x + contentW - 72, y + 3, Theme.TEXT_MUTED);
 
-            // Coins/hr
             ctx.drawString(font,
                     String.format("%,.0f/hr", s.estimatedCoinsPerHour()),
                     x + 6, y + 13, Theme.ACCENT_YELLOW);
 
-            // Confidence bar
             int barX = x + contentW - 50;
             Theme.progressBar(ctx, barX, y + 15, 44, 4, s.confidence(), Theme.ACCENT_BLUE);
 
@@ -270,7 +247,6 @@ public class DashboardScreen extends Screen {
         Theme.separator(ctx, x, y, contentW);
         y += 6;
 
-        // Column headers
         ctx.drawString(font, "Item", x, y, Theme.TEXT_MUTED);
         ctx.drawString(font, "Spread", x + contentW / 2, y, Theme.TEXT_MUTED);
         ctx.drawString(font, "Profit/hr", x + contentW - 55, y, Theme.TEXT_MUTED);
@@ -309,7 +285,6 @@ public class DashboardScreen extends Screen {
         Theme.separator(ctx, x, y, contentW);
         y += 6;
 
-        // Mining
         var mStats = mod.mining().getStats();
         ctx.drawString(font, "Mining", x, y, Theme.ACCENT_CYAN);
         y += 11;
@@ -318,7 +293,6 @@ public class DashboardScreen extends Screen {
                 x, y, Theme.TEXT_SECONDARY);
         y += 14;
 
-        // Fishing
         var fStats = mod.fishing().getStats();
         ctx.drawString(font, "Fishing", x, y, Theme.ACCENT_BLUE);
         y += 11;
@@ -327,7 +301,6 @@ public class DashboardScreen extends Screen {
                 x, y, Theme.TEXT_SECONDARY);
         y += 14;
 
-        // Farming
         var faStats = mod.farming().getStats();
         ctx.drawString(font, "Farming", x, y, Theme.ACCENT_GREEN);
         y += 11;
@@ -336,7 +309,6 @@ public class DashboardScreen extends Screen {
                 x, y, Theme.TEXT_SECONDARY);
         y += 18;
 
-        // Learning
         ctx.drawString(font, "Learning Engine", x, y, Theme.ACCENT_PURPLE);
         y += 11;
         ctx.drawString(font,
@@ -355,10 +327,10 @@ public class DashboardScreen extends Screen {
     }
 
     @Override
-    public boolean shouldPause() { return false; }
+    public boolean isPauseScreen() { return false; }
 
     private void clearAndInit() {
-        clearChildren();
+        clearWidgets();
         init();
     }
 

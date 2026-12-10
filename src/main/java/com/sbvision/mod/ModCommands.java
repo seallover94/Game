@@ -6,7 +6,6 @@ import com.sbvision.brain.AiBrain;
 import com.sbvision.market.MarketData;
 import com.sbvision.strategy.Objective;
 import com.sbvision.strategy.Strategy;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.minecraft.network.chat.Component;
 
@@ -15,9 +14,6 @@ import java.util.List;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal;
 
-/**
- * Registers client-side /sbai commands for controlling the AI.
- */
 public class ModCommands {
 
     public static void register() {
@@ -148,7 +144,7 @@ public class ModCommands {
             var sell = market.sellPrice(item);
             if (buy.isPresent()) {
                 send.accept(text(String.format("§f%s: §aBuy %.1f §cSell %.1f",
-                        item, buy.getAsDouble(), sell.orElse(0))));
+                        item, buy.get(), sell.orElse(0.0))));
             }
         }
     }

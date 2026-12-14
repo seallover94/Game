@@ -2,6 +2,7 @@
 // Usage: node bot.js [host] [port] [username]
 const mineflayer = require('mineflayer')
 const { pathfinder, Movements, goals } = require('mineflayer-pathfinder')
+const smoothLook = require('./smoothLook')
 const { GoalNear, GoalFollow, GoalBlock } = goals
 
 const [host = 'localhost', port = '25565', username = 'Bot'] = process.argv.slice(2)
@@ -10,6 +11,7 @@ const bot = mineflayer.createBot({ host, port: Number(port), username }) // offl
 bot.loadPlugin(pathfinder)
 
 bot.once('spawn', () => {
+  smoothLook(bot)
   bot.pathfinder.setMovements(new Movements(bot))
   bot.chat('Hi! Commands: come, follow, stop, goto x y z, mine <block>, pos')
 })

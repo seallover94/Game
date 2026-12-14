@@ -1,6 +1,8 @@
 // Mineflayer bot with Baritone-style pathfinding, smooth movement, and a web control panel.
 // Usage: node bot.js [host] [port] [username] [webPort]
 const path = require('path')
+const fs = require('fs')
+const crypto = require('crypto')
 const http = require('http')
 const express = require('express')
 const { Server } = require('socket.io')
@@ -17,9 +19,31 @@ bot.loadPlugin(pathfinder)
 // ---------- Web panel ----------
 const app = express()
 const server = http.createServer(app)
-const io = new Server(server)
+// The panel is hosted on GitHub Pages and talks to this bot on your own computer.
+// Only that site (or this machine) may connect, and only with your secret token.
+const PAGES_URL = 'https://seallover94.github.io/Game/'
+const ALLOWED_ORIGINS = ['https://seallover94.github.io', `http://localhost:${webPort}`, `http://127.0.0.1:${webPort}`]
+
+// Secret token: generated once, kept in .panel-token (git-ignored). Delete the file to make a new one.
+const tokenFile = path.join(__dirname, '.panel-token')
+if (!fs.existsSync(tokenFile)) fs.writeFileSync(tokenFile, crypto.randomBytes(24).toString('base64url'), { mode: 0o600 })
+const TOKEN = fs.readFileSync(tokenFile, 'utf8').trim()
+const tokenOk = (t) => typeof t === 'string' && t.length === TOKEN.length &&
+  crypto.timingSafeEqual(Buffer.from(t), Buffer.from(TOKEN))
+
+const io = new Server(server, { cors: { origin: ALLOWED_ORIGINS } })
+io.use((socket, next) => {
+  const origin = socket.handshake.headers.origin
+  if (origin && !ALLOWED_ORIGINS.includes(origin)) return next(new Error('origin not allowed'))
+  if (!tokenOk(socket.handshake.auth?.token)) return next(new Error('bad token'))
+  next()
+})
 app.use(express.static(path.join(__dirname, 'public')))
-server.listen(Number(webPort), () => console.log(`Web panel: http://localhost:${webPort}`))
+// Listen on this computer only: nothing else on your network can reach the bot.
+server.listen(Number(webPort), '127.0.0.1', () => {
+  const link = `#port=${webPort}&token=${TOKEN}`
+  console.log(`\nOpen your control panel (keep this link private, it contains your token):\n  ${PAGES_URL}${link}\n  or locally: http://localhost:${webPort}/${link}\n`)
+})
 
 // Send a line to the web log (and the console).
 function log (kind, text) {

@@ -57,11 +57,31 @@
   </form>
 </footer>
 
-<script src="/socket.io/socket.io.js"></script>
+<script src="socket.io.min.js"></script>
 <script>
-  const socket = io()
   const $ = (id) => document.getElementById(id)
   const logEl = $('log'), text = $('text'), asSel = $('as')
+
+  // Token + port come from the link the bot prints: ...#port=3000&token=XYZ
+  // They're saved in this browser only, then removed from the address bar.
+  const hash = new URLSearchParams(location.hash.slice(1))
+  if (hash.get('token')) localStorage.setItem('botToken', hash.get('token'))
+  if (hash.get('port')) localStorage.setItem('botPort', hash.get('port'))
+  if (location.hash) history.replaceState(null, '', location.pathname)
+  const token = localStorage.getItem('botToken')
+  const port = localStorage.getItem('botPort') || '3000'
+
+  const local = ['localhost', '127.0.0.1'].includes(location.hostname)
+  const url = local ? undefined : `http://127.0.0.1:${port}`
+  const socket = io(url, { auth: { token }, transports: ['websocket'] })
+  socket.on('connect_error', (err) => {
+    $('conn').classList.remove('on')
+    const why = !token ? 'No token saved. Open the link the bot prints in its terminal.'
+      : err.message === 'bad token' ? 'Wrong token. Open the newest link the bot prints in its terminal.'
+      : `Can't reach the bot on port ${port}. Is "node bot.js" running on this computer?`
+    if (logEl.lastChild?.textContent.endsWith(why)) return
+    addLine({ kind: 'system', text: why, time: Date.now() })
+  })
 
   function addLine ({ kind, text, time }) {
     const stick = logEl.scrollTop + logEl.clientHeight >= logEl.scrollHeight - 30

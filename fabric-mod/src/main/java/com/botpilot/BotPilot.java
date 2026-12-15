@@ -20,13 +20,15 @@ public final class BotPilot implements ClientModInitializer {
 	private static WebPanel panel;
 	private static Pilot pilot;
 	private static AiAgent ai;
+	static Memory memory;
 	private boolean announced;
 
 	@Override
 	public void onInitializeClient() {
 		pilot = new Pilot();
 		try {
-			ai = new AiAgent(pilot, FabricLoader.getInstance().getConfigDir(), (kind, text) -> panel.log(kind, text));
+			memory = new Memory(FabricLoader.getInstance().getConfigDir());
+			ai = new AiAgent(pilot, memory, FabricLoader.getInstance().getConfigDir(), (kind, text) -> panel.log(kind, text));
 			panel = new WebPanel(PORT, FabricLoader.getInstance().getConfigDir(), BotPilot::onPanelMessage, key -> {
 				try { ai.saveKey(key); panel.log("system", "Claude API key saved on this PC. AI is ready."); }
 				catch (Exception e) { panel.log("system", "Couldn't save the key: " + e.getMessage()); }
@@ -39,6 +41,7 @@ public final class BotPilot implements ClientModInitializer {
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			pilot.tick(client);
+			memory.tick(client);
 			if (client.player == null) { announced = false; return; }
 			if (!announced) {
 				announced = true;

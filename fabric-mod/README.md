@@ -29,6 +29,14 @@ Click **AI settings** in the panel and paste a Claude API key (from platform.cla
 
 The AI looks around (blocks, ores, mobs, inventory), reads a top-down map of the terrain or caves, then walks, mines and runs Baritone commands step by step, reporting in the log. **Stop** cancels it; **New AI chat** makes it forget the conversation. Each goal uses your Claude account (Claude Opus 5.5). Click **Map** to see the same map the AI sees.
 
+### Memory
+BotPilot remembers each world (saved in `.minecraft/config/botpilot-memory/`), even after you quit:
+- **Saved places**: say "save this spot as my cave" or "remember this as home". Then "go back to my cave" works later.
+- **Things it notices**: while you play, it automatically records chests, furnaces, crafting tables, beds, portals, spawners and ore veins it sees, with coordinates. Ask "where's the nearest iron?".
+- **Breadcrumbs**: it records the path you walk, so it can find its way back through caves the same way it came.
+
+Click **Memory** in the panel to see everything it remembers.
+
 **Press S, A or D (or W/space while idle) to take back control instantly.**
 
 ## Privacy

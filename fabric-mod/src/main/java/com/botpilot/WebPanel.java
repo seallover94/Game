@@ -134,7 +134,9 @@ final class WebPanel {
 				String map;
 				try {
 					var mc = net.minecraft.client.Minecraft.getInstance();
-					map = mc.submit(() -> mc.player == null ? "Not in a world yet." : WorldScan.map(mc, 24)).get(5, TimeUnit.SECONDS);
+					boolean mem = "memory".equals(queryParam(ex, "view"));
+					map = mc.submit(() -> mc.player == null ? "Not in a world yet."
+						: mem ? BotPilot.memory.recall(mc, null) : WorldScan.map(mc, 24)).get(5, TimeUnit.SECONDS);
 				} catch (Exception e) { map = "Map unavailable: " + e.getMessage(); }
 				ex.getResponseHeaders().set("Content-Type", "text/plain; charset=utf-8");
 				byte[] b = map.getBytes(StandardCharsets.UTF_8);

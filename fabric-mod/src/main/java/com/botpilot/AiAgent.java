@@ -54,12 +54,19 @@ final class AiAgent {
 		- goto/come/follow/mine move the player for real. Prefer short hops (under ~60 blocks) and re-check.
 		- If Baritone is available, mine and baritone can do mining, exploring and farming on their own.
 		  Without it, movement is straight-line walking: route around water, lava and cliffs yourself using the map.
+		- Memory persists between sessions for this world. Use recall to see saved places and things noticed
+		  while exploring (chests, furnaces, beds, portals, ore veins with coordinates). When you find or build
+		  something the user will want again (their base, a cave entrance, a mine, a village, a good ore vein),
+		  save it with remember_place using a clear name. To return somewhere, use go_to_place: it retraces the
+		  path actually walked, so it works through caves. If the user names a place ("my cave", "home") that
+		  isn't saved, ask them or look for it, then save it.
 		- Safety: avoid lava and long falls; at night or low health, be careful around hostile mobs. Never grief
 		  other players' builds, and only chat when the user asks you to say something.
 		- When finished, reply with one or two short sentences saying what you did. If you had to stop, say why.
 		""";
 
 	private final Pilot pilot;
+	private final Memory memory;
 	private final Path keyFile;
 	private final BiConsumer<String, String> log; // (kind, text)
 	private final ExecutorService worker = Executors.newSingleThreadExecutor(r -> {
@@ -73,8 +80,9 @@ final class AiAgent {
 	private volatile boolean running;
 	private AnthropicClient client;
 
-	AiAgent(Pilot pilot, Path configDir, BiConsumer<String, String> log) {
+	AiAgent(Pilot pilot, Memory memory, Path configDir, BiConsumer<String, String> log) {
 		this.pilot = pilot;
+		this.memory = memory;
 		this.keyFile = configDir.resolve("botpilot-ai-key.txt");
 		this.log = log;
 	}
@@ -128,7 +136,9 @@ final class AiAgent {
 		running = true;
 		cancelled = false;
 		try {
-			history.add(BetaMessageParam.ofUser(goal));
+			// Remind it of saved places with every goal, so "go home" / "back to my cave" just work.
+			String brief = onGame(() -> Minecraft.getInstance().player == null ? "" : memory.briefing(Minecraft.getInstance()));
+			history.add(BetaMessageParam.ofUser(goal + "\n\n[Memory] " + brief));
 			for (int step = 0; step < MAX_STEPS; step++) {
 				if (cancelled) { log.accept("ai", "Stopped."); return; }
 
@@ -225,6 +235,20 @@ final class AiAgent {
 				if (r.startsWith("Baritone:")) return r + "\n" + waitWhileBusy(num(in, "wait_seconds", 60));
 				return r;
 			}
+			case "remember_place": {
+				Integer x = in.get("x") instanceof Number n ? n.intValue() : null;
+				Integer y = in.get("y") instanceof Number n ? n.intValue() : null;
+				Integer z = in.get("z") instanceof Number n ? n.intValue() : null;
+				String note = in.get("note") == null ? null : in.get("note").toString();
+				String placeName = in.get("name") == null ? "" : in.get("name").toString();
+				return onGame(() -> memory.remember(mc, placeName, note, x, y, z));
+			}
+			case "forget_place":
+				return onGame(() -> memory.forget(String.valueOf(in.get("name"))));
+			case "recall":
+				return onGame(() -> memory.recall(mc, in.get("filter") == null ? null : in.get("filter").toString()));
+			case "go_to_place":
+				return goToPlace(String.valueOf(in.get("name")));
 			case "stop":
 				return onGame(() -> { pilot.stop(mc); return "Stopped all movement."; });
 			case "say":
@@ -237,6 +261,23 @@ final class AiAgent {
 			default:
 				return "Unknown tool: " + name;
 		}
+	}
+
+	/** Walk to a saved place, retracing the remembered trail when there's no Baritone to path for us. */
+	private String goToPlace(String name) throws Exception {
+		Minecraft mc = Minecraft.getInstance();
+		Memory.Place p = onGame(() -> memory.place(name));
+		if (p == null) return "No saved place called \"" + name + "\". Use recall to see saved places.";
+		if (Baritone.available()) return act("goto " + p.x + " " + p.y + " " + p.z, 240);
+		List<int[]> route = onGame(() -> memory.routeTo(mc, p.x, p.y, p.z));
+		if (route == null) return "No remembered trail leads there; walking straight. " + act("goto " + p.x + " " + p.y + " " + p.z, 180);
+		log.accept("tool", "retracing " + route.size() + " remembered waypoints to " + p.name);
+		for (int[] w : route) {
+			if (cancelled) return "Cancelled by the user.";
+			String r = act("goto " + w[0] + " " + w[1] + " " + w[2], 40);
+			if (r.contains("Still working")) return "Got stuck near " + w[0] + " " + w[1] + " " + w[2] + " while retracing. " + r;
+		}
+		return "Arrived at " + p.name + ". " + onGame(() -> pilot.handle(mc, "pos"));
 	}
 
 	/** Starts a Pilot command and waits for it to finish (or time out). */
@@ -315,6 +356,18 @@ final class AiAgent {
 		,
 		tool("baritone", "Run any Baritone command for advanced tasks, e.g. 'explore', 'farm', 'tunnel', 'goto village', 'follow entity cow', 'get 16 cobblestone' (if supported), 'surface'. Waits while it works.",
 			Map.of("command", strProp("Baritone command without the # prefix"), "wait_seconds", intProp("How long to wait before returning, 5-300. Default 60.")), "command")
+		,
+		tool("recall", "Read long-term memory for this world: saved places plus things noticed while exploring (storage, furnaces, crafting tables, beds, portals, spawners, ore veins) with coordinates, nearest first.",
+			Map.of("filter", strProp("Optional word to filter by, e.g. 'iron', 'cave', 'chest'")))
+		,
+		tool("remember_place", "Save a named place in long-term memory (persists across sessions). Defaults to where the player is standing.",
+			Map.of("name", strProp("Short name, e.g. 'home', 'my cave', 'iron mine'"), "note", strProp("Optional details"),
+				"x", intProp("optional"), "y", intProp("optional"), "z", intProp("optional")), "name")
+		,
+		tool("forget_place", "Delete a saved place.", Map.of("name", strProp("Saved place name")), "name")
+		,
+		tool("go_to_place", "Travel to a saved place and wait until there. Retraces the path the player actually walked, so it can find the way back through caves.",
+			Map.of("name", strProp("Saved place name")), "name")
 		,
 		tool("stop", "Stop all movement and any Baritone process.", Map.of())
 		,

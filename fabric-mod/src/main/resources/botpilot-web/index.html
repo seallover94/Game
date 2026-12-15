@@ -55,7 +55,7 @@
 <main>
   <div id="log" aria-live="polite"></div>
   <aside id="side">
-    <h2>Map around you (north is up) <button id="refreshMap" style="padding:2px 8px;font-size:12px">Refresh</button></h2>
+    <h2><span id="sideTitle">Map around you (north is up)</span> <button id="refreshMap" style="padding:2px 8px;font-size:12px">Refresh</button></h2>
     <pre id="map">Loading…</pre>
   </aside>
 </main>
@@ -69,6 +69,7 @@
     <button data-cmd="pos">Position</button>
     <span class="spacer"></span>
     <button id="toggleMap">Map</button>
+    <button id="toggleMemory" title="Places and things it remembers in this world">Memory</button>
     <button id="newChat" title="Make the AI forget this conversation">New AI chat</button>
     <button id="settings">AI settings</button>
   </div>
@@ -78,7 +79,7 @@
       <option value="cmd">Command</option>
       <option value="chat">Say in chat</option>
     </select>
-    <input id="text" autocomplete="off" placeholder="e.g. get me 10 logs, then find somewhere flat near water">
+    <input id="text" autocomplete="off" placeholder="e.g. save this spot as my cave · get 10 logs then go back to my cave">
     <button class="primary">Send</button>
   </form>
 </footer>
@@ -175,7 +176,7 @@
   })
   modeSel.onchange = () => {
     localStorage.setItem('botpilotMode', modeSel.value)
-    text.placeholder = { ai: 'e.g. get me 10 logs, then find somewhere flat near water',
+    text.placeholder = { ai: 'e.g. save this spot as my cave · get 10 logs then go back to my cave',
       cmd: 'goto 10 64 -20 · come · follow Steve · mine oak_log · stop · pos',
       chat: 'Message to send in game chat (/commands work too)' }[modeSel.value]
   }
@@ -196,19 +197,25 @@
     if ($('keyDialog').returnValue === 'save' && key) await post('/apikey', { apiKey: key })
   })
 
-  // Map side panel, refreshed every few seconds while open.
-  let mapTimer
+  // Side panel: live map, or what it remembers. Refreshed every few seconds while open.
+  let mapTimer, view = null
   async function loadMap () {
     try {
-      const r = await fetch(`${base}/map?token=${encodeURIComponent(token)}`)
+      const r = await fetch(`${base}/map?token=${encodeURIComponent(token)}&view=${view}`)
       $('map').textContent = await r.text()
     } catch { $('map').textContent = "Can't reach BotPilot." }
   }
-  $('toggleMap').onclick = () => {
-    const open = $('side').classList.toggle('open')
+  function openSide (v) {
     clearInterval(mapTimer)
-    if (open) { loadMap(); mapTimer = setInterval(loadMap, 3000) }
+    view = view === v ? null : v
+    $('side').classList.toggle('open', !!view)
+    if (!view) return
+    $('sideTitle').textContent = view === 'map' ? 'Map around you (north is up)' : 'What it remembers in this world'
+    $('map').textContent = 'Loading…'
+    loadMap(); mapTimer = setInterval(loadMap, view === 'map' ? 3000 : 8000)
   }
+  $('toggleMap').onclick = () => openSide('map')
+  $('toggleMemory').onclick = () => openSide('memory')
   $('refreshMap').onclick = loadMap
   connect()
 </script>

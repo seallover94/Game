@@ -1,0 +1,43 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+// repo.maven.apache.org often rate-limits builds (HTTP 429); use Maven Central's repo1 mirror instead.
+repositories.configureEach { r ->
+	if (r instanceof MavenArtifactRepository && r.url.toString().startsWith('https://repo.maven.apache.org'))
+		r.url = 'https://repo1.maven.org/maven2/'
+}
+
+configurations {
+	// Libraries bundled inside the mod jar (Fabric jar-in-jar).
+	bundled
+	implementation.extendsFrom bundled
+}
+
+dependencies {
+	bundled "com.anthropic:anthropic-java:3.22.0"
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	// Baritone is optional and loaded by reflection at runtime, so no compile dependency.
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+	filesMatching("fabric.mod.json") { expand "version": version }
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 25 }
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+// Bundle the Claude SDK and every library it needs into the mod jar.
+afterEvaluate {
+	configurations.bundled.resolvedConfiguration.resolvedArtifacts.each { a ->
+		dependencies.add("include", "${a.moduleVersion.id.group}:${a.moduleVersion.id.name}:${a.moduleVersion.id.version}")
+	}
+}

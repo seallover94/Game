@@ -18,7 +18,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - run: ./gradlew build --no-daemon
+          cache: gradle   # reuse downloads between runs so Maven Central rate limits (429) bite less
+      # Maven Central sometimes answers 429 Too Many Requests; wait and try again before failing.
+      - run: |
+          for i in 1 2 3; do
+            ./gradlew build --no-daemon && exit 0
+            echo "Build failed (attempt $i); retrying in 60s"; sleep 60
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: botpilot-mod

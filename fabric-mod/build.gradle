@@ -2,8 +2,10 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
-repositories {
-	maven { url = 'https://repo1.maven.org/maven2/' }
+// repo.maven.apache.org often rate-limits builds (HTTP 429); use Maven Central's repo1 mirror instead.
+repositories.configureEach { r ->
+	if (r instanceof MavenArtifactRepository && r.url.toString().startsWith('https://repo.maven.apache.org'))
+		r.url = 'https://repo1.maven.org/maven2/'
 }
 
 configurations {

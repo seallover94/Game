@@ -66,6 +66,11 @@ final class WebPanel {
 		return t;
 	}
 
+	/** Private link to the panel served by the mod itself (no website setup needed). */
+	String localLink() {
+		return "http://127.0.0.1:" + port + "/#port=" + port + "&token=" + token;
+	}
+
 	void start() throws IOException {
 		server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
 		server.setExecutor(Executors.newCachedThreadPool(r -> {

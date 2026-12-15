@@ -5,7 +5,10 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import java.net.URI;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -34,9 +37,13 @@ public final class BotPilot implements ClientModInitializer {
 			if (client.player == null) { announced = false; return; }
 			if (!announced) {
 				announced = true;
-				client.player.sendSystemMessage(Component.literal(
-					"[BotPilot] Panel ready. The private link is in your Minecraft log (latest.log)."
-						+ (Baritone.available() ? " Baritone found." : " Baritone not installed: using simple walking.")));
+				// One click opens the private panel in your browser.
+				client.player.sendSystemMessage(Component.literal("[BotPilot] ")
+					.append(Component.literal("[Click to open your control panel]").withStyle(s -> s
+						.withColor(ChatFormatting.GREEN).withUnderlined(true)
+						.withClickEvent(new ClickEvent.OpenUrl(URI.create(panel.localLink())))))
+					.append(Component.literal(Baritone.available() ? " (Baritone found)" : " (simple walking: install Baritone for full pathfinding)")
+						.withStyle(ChatFormatting.GRAY)));
 			}
 			if (client.player.tickCount % 10 == 0) panel.broadcastStatus(pilot.status(client));
 		});

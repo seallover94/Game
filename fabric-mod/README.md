@@ -8,10 +8,8 @@ Drives **your own character** from a private web panel: go to coordinates, come 
 3. Optional but recommended: install **Baritone** for 26.2. With it, BotPilot gets real pathfinding (around walls, up hills, through caves) and `mine`. Without it, BotPilot walks in straight lines, sprints, and hops up 1-block steps.
 
 ## Use
-1. Start Minecraft. Open `.minecraft/logs/latest.log` and search for `[BotPilot]`. You'll see a private link like
-   `https://seallover94.github.io/Game/#port=3100&token=...`
-2. Open it once in Chrome/Edge/Firefox on the same PC (allow "local network access" if asked). The token is saved in that browser, then hidden from the address bar.
-3. Join a world and use the buttons or type:
+1. Join a world. A green **[Click to open your control panel]** link appears in chat: click it (confirm "Yes"). Your browser opens the private panel. That's it.
+2. Use the buttons or type:
 
 | Command | What it does |
 |---|---|

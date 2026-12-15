@@ -23,6 +23,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executors;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 /**
@@ -41,13 +42,15 @@ final class WebPanel {
 	private final int port;
 	private final String token;
 	private final Set<String> allowedOrigins;
-	private final Consumer<String> onMessage;
+	private final BiConsumer<String, String> onMessage; // (mode, text)
+	private final Consumer<String> onApiKey;
 	private final List<BlockingQueue<String>> clients = new CopyOnWriteArrayList<>();
 	private HttpServer server;
 
-	WebPanel(int port, Path configDir, Consumer<String> onMessage) throws IOException {
+	WebPanel(int port, Path configDir, BiConsumer<String, String> onMessage, Consumer<String> onApiKey) throws IOException {
 		this.port = port;
 		this.onMessage = onMessage;
+		this.onApiKey = onApiKey;
 		this.allowedOrigins = Set.of(PAGES_ORIGIN, "http://127.0.0.1:" + port, "http://localhost:" + port);
 		this.token = loadOrCreateToken(configDir.resolve("botpilot-token.txt"));
 	}
@@ -126,17 +129,40 @@ final class WebPanel {
 				streamEvents(ex);
 				return;
 			}
+			if (method.equals("GET") && path.equals("/map")) {
+				if (!tokenOk(queryParam(ex, "token"))) { send(ex, 401, "bad token"); return; }
+				String map;
+				try {
+					var mc = net.minecraft.client.Minecraft.getInstance();
+					map = mc.submit(() -> mc.player == null ? "Not in a world yet." : WorldScan.map(mc, 24)).get(5, TimeUnit.SECONDS);
+				} catch (Exception e) { map = "Map unavailable: " + e.getMessage(); }
+				ex.getResponseHeaders().set("Content-Type", "text/plain; charset=utf-8");
+				byte[] b = map.getBytes(StandardCharsets.UTF_8);
+				ex.sendResponseHeaders(200, b.length);
+				ex.getResponseBody().write(b);
+				return;
+			}
 			if (method.equals("POST") && path.equals("/send")) {
 				String auth = ex.getRequestHeaders().getFirst("Authorization");
 				if (auth == null || !auth.startsWith("Bearer ") || !tokenOk(auth.substring(7))) { send(ex, 401, "bad token"); return; }
-				String body = new String(ex.getRequestBody().readNBytes(2048), StandardCharsets.UTF_8);
-				String text = extractText(body);
+				String body = new String(ex.getRequestBody().readNBytes(4096), StandardCharsets.UTF_8);
+				String text = extractField(body, "text");
+				String mode = extractField(body, "mode");
 				if (text != null && !text.isBlank()) {
 					text = text.strip();
-					if (text.length() > 256) text = text.substring(0, 256);
+					if (text.length() > 1000) text = text.substring(0, 1000);
 					log("web", "> " + text);
-					onMessage.accept(text);
+					onMessage.accept(mode == null ? "cmd" : mode, text);
 				}
+				send(ex, 204, null);
+				return;
+			}
+			if (method.equals("POST") && path.equals("/apikey")) {
+				String auth = ex.getRequestHeaders().getFirst("Authorization");
+				if (auth == null || !auth.startsWith("Bearer ") || !tokenOk(auth.substring(7))) { send(ex, 401, "bad token"); return; }
+				String key = extractField(new String(ex.getRequestBody().readNBytes(1024), StandardCharsets.UTF_8), "apiKey");
+				if (key == null || key.isBlank()) { send(ex, 400, "missing key"); return; }
+				onApiKey.accept(key.strip());
 				send(ex, 204, null);
 				return;
 			}
@@ -202,9 +228,9 @@ final class WebPanel {
 		ex.getResponseBody().write(b);
 	}
 
-	/** Pulls "text" out of {"text":"..."} without a JSON library. */
-	static String extractText(String body) {
-		int k = body.indexOf("\"text\"");
+	/** Pulls a string field out of a small JSON object without a JSON library. */
+	static String extractField(String body, String name) {
+		int k = body.indexOf("\"" + name + "\"");
 		if (k < 0) return null;
 		int i = body.indexOf('"', body.indexOf(':', k) + 1);
 		if (i < 0) return null;

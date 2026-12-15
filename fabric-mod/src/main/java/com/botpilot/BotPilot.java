@@ -19,13 +19,18 @@ public final class BotPilot implements ClientModInitializer {
 
 	private static WebPanel panel;
 	private static Pilot pilot;
+	private static AiAgent ai;
 	private boolean announced;
 
 	@Override
 	public void onInitializeClient() {
 		pilot = new Pilot();
 		try {
-			panel = new WebPanel(PORT, FabricLoader.getInstance().getConfigDir(), BotPilot::onPanelMessage);
+			ai = new AiAgent(pilot, FabricLoader.getInstance().getConfigDir(), (kind, text) -> panel.log(kind, text));
+			panel = new WebPanel(PORT, FabricLoader.getInstance().getConfigDir(), BotPilot::onPanelMessage, key -> {
+				try { ai.saveKey(key); panel.log("system", "Claude API key saved on this PC. AI is ready."); }
+				catch (Exception e) { panel.log("system", "Couldn't save the key: " + e.getMessage()); }
+			});
 			panel.start();
 		} catch (Exception e) {
 			LOG.error("Could not start the BotPilot web panel on port {}", PORT, e);
@@ -45,7 +50,12 @@ public final class BotPilot implements ClientModInitializer {
 					.append(Component.literal(Baritone.available() ? " (Baritone found)" : " (simple walking: install Baritone for full pathfinding)")
 						.withStyle(ChatFormatting.GRAY)));
 			}
-			if (client.player.tickCount % 10 == 0) panel.broadcastStatus(pilot.status(client));
+			if (client.player.tickCount % 10 == 0) {
+				var status = pilot.status(client);
+				status.put("aiReady", ai.ready());
+				status.put("aiRunning", ai.running());
+				panel.broadcastStatus(status);
+			}
 		});
 
 		ClientReceiveMessageEvents.CHAT.register((message, signed, sender, params, time) ->
@@ -55,12 +65,28 @@ public final class BotPilot implements ClientModInitializer {
 		});
 	}
 
-	/** Called on a web-server thread; hop onto the game thread before touching Minecraft. */
-	private static void onPanelMessage(String text) {
+	/** Called on a web-server thread. mode: "ai" (plain-English goal), "cmd" (direct command), "chat". */
+	private static void onPanelMessage(String mode, String text) {
 		Minecraft mc = Minecraft.getInstance();
+		String first = text.trim().split("\\s+")[0].toLowerCase();
+		if (first.equals("stop")) ai.cancel();          // stop always wins
+		if (mode.equals("ai") && !first.equals("stop")) {
+			if (!ai.ready()) { panel.log("system", "AI needs a Claude API key first: open AI settings in the panel."); return; }
+			if (text.equalsIgnoreCase("reset") || text.equalsIgnoreCase("forget")) { ai.reset(); return; }
+			if (ai.running()) { ai.cancel(); panel.log("system", "Switching to the new goal."); }
+			ai.submit(text);
+			return;
+		}
 		mc.execute(() -> {
-			String reply = pilot.handle(mc, text);
+			String reply = mode.equals("chat") ? chat(mc, text) : pilot.handle(mc, text);
 			if (reply != null) panel.log("bot", reply);
 		});
+	}
+
+	private static String chat(Minecraft mc, String text) {
+		if (mc.player == null) return "Not in a world yet.";
+		if (text.startsWith("/")) mc.player.connection.sendCommand(text.substring(1));
+		else mc.player.connection.sendChat(text);
+		return null;
 	}
 }

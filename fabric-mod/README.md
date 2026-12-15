@@ -1,6 +1,6 @@
 # BotPilot (Fabric mod, Minecraft 26.2)
 
-Drives **your own character** from a private web panel: go to coordinates, come to / follow a player, mine blocks, and chat. Head turning is smooth and eased, like a real player.
+Drives **your own character** from a private web panel. Tell the AI broad goals in plain English ("get me 10 logs, then find flat land near water") and it scans the area, reads the map, and carries them out. Direct commands (goto, come, follow, mine) work too. Head turning is smooth and eased, like a real player.
 
 ## Install
 1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft **26.2** and put **Fabric API** in `.minecraft/mods`.
@@ -19,7 +19,15 @@ Drives **your own character** from a private web panel: go to coordinates, come 
 | `mine <block>` | Mine that block type (needs Baritone) |
 | `stop` | Stop |
 | `pos` | Show your position |
-| anything else | Sent as chat (`/commands` work too) |
+
+### AI mode ("Tell the AI")
+Click **AI settings** in the panel and paste a Claude API key (from platform.claude.com → Settings → API keys). The key is stored only on your PC in `.minecraft/config/botpilot-ai-key.txt`. Then type goals like:
+- "chop 16 logs and bring them back here"
+- "look around and tell me what's nearby"
+- "find a cave entrance and mine any iron you see"
+- "follow Steve" / "stop"
+
+The AI looks around (blocks, ores, mobs, inventory), reads a top-down map of the terrain or caves, then walks, mines and runs Baritone commands step by step, reporting in the log. **Stop** cancels it; **New AI chat** makes it forget the conversation. Each goal uses your Claude account (Claude Opus 5.5). Click **Map** to see the same map the AI sees.
 
 **Press S, A or D (or W/space while idle) to take back control instantly.**
 

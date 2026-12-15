@@ -121,6 +121,20 @@ final class Pilot {
 		return best;
 	}
 
+	/** True while walking/following or while Baritone is working. */
+	boolean isBusy() {
+		return mode != Mode.IDLE || baritoneBusy;
+	}
+
+	/** Runs any Baritone command (e.g. "mine 16 oak_log", "explore", "farm"). Game thread only. */
+	String baritone(Minecraft mc, String command) {
+		if (!Baritone.available()) return "Baritone is not installed, so that isn't available.";
+		stop(mc);
+		if (!Baritone.execute(command)) return "Baritone rejected: " + command;
+		startBaritone(mc);
+		return "Baritone: " + command;
+	}
+
 	void stop(Minecraft mc) {
 		if (baritoneBusy) { Baritone.execute("stop"); baritoneBusy = false; }
 		mode = Mode.IDLE;

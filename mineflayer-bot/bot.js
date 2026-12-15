@@ -21,7 +21,7 @@ const app = express()
 const server = http.createServer(app)
 // The panel is hosted on GitHub Pages and talks to this bot on your own computer.
 // Only that site (or this machine) may connect, and only with your secret token.
-const PAGES_URL = 'https://seallover94.github.io/Game/'
+const PAGES_URL = 'https://seallover94.github.io/Game/mineflayer/'
 const ALLOWED_ORIGINS = ['https://seallover94.github.io', `http://localhost:${webPort}`, `http://127.0.0.1:${webPort}`]
 
 // Secret token: generated once, kept in .panel-token (git-ignored). Delete the file to make a new one.

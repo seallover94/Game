@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "botpilot",
+	"version": "${version}",
+	"name": "BotPilot",
+	"description": "Drive your own character from a private web panel: walk, follow, mine, with smooth human-like turning. Uses Baritone for pathfinding when it is installed.",
+	"authors": ["seallover94"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["com.botpilot.BotPilot"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"baritone": "*"
+	}
+}

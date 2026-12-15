@@ -1,8 +1,8 @@
-# Publishes the bot control panel (mineflayer-bot/public) to GitHub Pages.
+# Publishes the control panels to GitHub Pages.
 name: Deploy bot panel to GitHub Pages
 on:
   push:
-    paths: ['mineflayer-bot/public/**', '.github/workflows/pages.yml']
+    paths: ['mineflayer-bot/public/**', 'fabric-mod/src/main/resources/botpilot-web/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,8 +20,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Site root = BotPilot (Fabric mod) panel; /mineflayer/ = the Mineflayer bot panel.
+      - run: |
+          mkdir -p _site/mineflayer
+          cp fabric-mod/src/main/resources/botpilot-web/index.html _site/index.html
+          cp -r mineflayer-bot/public/. _site/mineflayer/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: mineflayer-bot/public
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

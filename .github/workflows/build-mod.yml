@@ -1,0 +1,25 @@
+# Builds the BotPilot Fabric mod. Download the jar from the run's "Artifacts" section.
+name: Build BotPilot mod
+on:
+  push:
+    paths: ['fabric-mod/**', '.github/workflows/build-mod.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fabric-mod
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: ./gradlew build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: botpilot-mod
+          path: fabric-mod/build/libs/botpilot-*.jar

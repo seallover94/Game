@@ -29,6 +29,12 @@ Click **AI settings** in the panel and paste a Claude API key (from platform.cla
 
 The AI looks around (blocks, ores, mobs, inventory), reads a top-down map of the terrain or caves, then walks, mines and runs Baritone commands step by step, reporting in the log. **Stop** cancels it; **New AI chat** makes it forget the conversation. Each goal uses your Claude account (Claude Opus 5.5). Click **Map** to see the same map the AI sees.
 
+### It can see your screen
+The AI can take a look at your game screen when it needs to (the 3D view, hotbar, chat, and any minimap
+mod you run, such as Xaero's Minimap or JourneyMap). Put a waypoint ping on your minimap and tell it
+"go to the ping" or "go to the waypoint called Cave": it reads the marker off the screen and heads there.
+Each look costs a bit more than a normal step, so it only does it when the picture matters.
+
 ### Memory
 BotPilot remembers each world (saved in `.minecraft/config/botpilot-memory/`), even after you quit:
 - **Saved places**: say "save this spot as my cave" or "remember this as home". Then "go back to my cave" works later.

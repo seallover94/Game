@@ -50,6 +50,9 @@ final class AiAgent {
 		How to work:
 		- Start by calling look_around, and call map when the layout matters (finding a path, water, caves, open land).
 		  Look again after moving: the world changes and your memory of it goes stale.
+		- look_at_screen shows you the actual game screen. If the user has a minimap mod, its map and waypoint pings
+		  appear there: read waypoint names, directions and distances from it, and combine that with coordinates
+		  from look_around/map to decide where to walk.
 		- Coordinates: x grows east, z grows south, y is height. North is -z.
 		- goto/come/follow/mine move the player for real. Prefer short hops (under ~60 blocks) and re-check.
 		- If Baritone is available, mine and baritone can do mining, exploring and farming on their own.
@@ -191,6 +194,26 @@ final class AiAgent {
 		Map<String, Object> in = use._input().convert(Map.class);
 		String output;
 		boolean error = false;
+		if (use.name().equals("look_at_screen") && !cancelled) {
+			log.accept("tool", "look_at_screen");
+			try {
+				String jpeg = ScreenGrab.captureBase64();
+				return BetaContentBlockParam.ofToolResult(BetaToolResultBlockParam.builder()
+					.toolUseId(use.id())
+					.contentOfBlocks(List.of(
+						BetaToolResultBlockParam.Content.Block.ofImage(com.anthropic.models.beta.messages.BetaBase64ImageSource.builder()
+							.mediaType(com.anthropic.models.beta.messages.BetaBase64ImageSource.MediaType.IMAGE_JPEG)
+							.data(jpeg)
+							.build()),
+						BetaToolResultBlockParam.Content.Block.ofText(onGame(() -> pilot.handle(Minecraft.getInstance(), "pos")))))
+					.build());
+			} catch (Exception e) {
+				output = "Couldn't capture the screen: " + e.getMessage();
+				error = true;
+				return BetaContentBlockParam.ofToolResult(BetaToolResultBlockParam.builder()
+					.toolUseId(use.id()).content(output).isError(true).build());
+			}
+		}
 		try {
 			log.accept("tool", describe(use.name(), in));
 			output = cancelled ? "Cancelled by the user." : execute(use.name(), in);
@@ -356,6 +379,9 @@ final class AiAgent {
 		,
 		tool("baritone", "Run any Baritone command for advanced tasks, e.g. 'explore', 'farm', 'tunnel', 'goto village', 'follow entity cow', 'get 16 cobblestone' (if supported), 'surface'. Waits while it works.",
 			Map.of("command", strProp("Baritone command without the # prefix"), "wait_seconds", intProp("How long to wait before returning, 5-300. Default 60.")), "command")
+		,
+		tool("look_at_screen", "See exactly what is on the player's game screen right now: the 3D view, hotbar, health, chat, and any minimap or waypoint markers from other mods (e.g. a ping showing where to go). Use it to read on-screen info, recognise structures, or check a minimap. Costs more than look_around, so use it when the picture matters.",
+			Map.of())
 		,
 		tool("recall", "Read long-term memory for this world: saved places plus things noticed while exploring (storage, furnaces, crafting tables, beds, portals, spawners, ore veins) with coordinates, nearest first.",
 			Map.of("filter", strProp("Optional word to filter by, e.g. 'iron', 'cave', 'chest'")))

@@ -23,6 +23,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.image.Image;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -44,6 +45,7 @@ import java.util.concurrent.Executors;
  */
 public final class VisionApp extends Application {
     private static final Logger LOG = LoggerFactory.getLogger(VisionApp.class);
+    private static final int[] ICON_SIZES = {16, 24, 32, 48, 64, 128, 256, 512};
     private AppContext ctx;
     private final ExecutorService background = Executors.newSingleThreadExecutor(r -> {
         Thread t = new Thread(r, "ui-background");
@@ -95,6 +97,10 @@ public final class VisionApp extends Application {
         var css = VisionApp.class.getResource("/ui/dashboard.css");
         if (css != null) scene.getStylesheets().add(css.toExternalForm());
         stage.setTitle("SkyBlock Vision AI");
+        for (int size : ICON_SIZES) {
+            var icon = VisionApp.class.getResource("/ui/icons/icon-" + size + ".png");
+            if (icon != null) stage.getIcons().add(new Image(icon.toExternalForm()));
+        }
         stage.setScene(scene);
         stage.show();
 
